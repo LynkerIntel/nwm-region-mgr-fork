@@ -363,7 +363,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         """Determine the VPUs of the donor basins."""
         df_cwt = self.gage_crosswalk
         return (
-            df_cwt[df_cwt["gage_id"].isin(self.donor_basins)]["vpu_id"]
+            df_cwt[df_cwt[self.gage_col].isin(self.donor_basins)][self.vpu_col]
             .unique()
             .tolist()
         )
@@ -400,8 +400,8 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         )
 
         # filter by vpu
-        if "vpu_id" in df_cwt.columns:
-            df_cwt = df_cwt[df_cwt["vpu_id"] == vpu]
+        if self.vpu_col in df_cwt.columns:
+            df_cwt = df_cwt[df_cwt[self.vpu_col] == vpu]
             donors = df_cwt[self.gage_col].unique().tolist()
 
             # further filter donors to those that are in the donor_basins_all list
@@ -419,7 +419,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             )
         else:
             raise ValueError(
-                f"Column 'vpu_id' not found in {self.config.general.gage_divide_cwt_file}. Cannot filter by VPU."
+                f"Column '{self.vpu_col}' not found in {self.config.general.gage_divide_cwt_file}. Cannot filter by VPU."
             )
 
         if not donors:
@@ -702,7 +702,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         df_attrs_all = []
         for dataset_name in self.datasets:
             dataset = getattr(self.config.attr_datasets, dataset_name)
-            df_attrs = dataset.get_attr_data()
+            df_attrs = dataset.get_attr_data(id_name=self.div_col)
 
             df_attrs = df_attrs.rename(
                 columns=lambda x: x if x == self.div_col else f"{dataset_name}_{x}"
