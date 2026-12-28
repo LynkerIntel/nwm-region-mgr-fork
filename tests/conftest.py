@@ -77,6 +77,11 @@ def patched_config_dir(tmp_path, monkeypatch):
         # (attr_dataset_list doesn't include hydroatlas), so disable it rather than
         # fight a dataset-level inconsistency.
         parreg_cfg["snow_cover"]["consider_snowness"] = False
+        # The local sample data has no "_nhf" manual pairs file; its own file holds
+        # divide_id pairs that match the local hydrofabric.
+        parreg_cfg["general"]["manual_pairings_file"] = parreg_cfg["general"][
+            "manual_pairings_file"
+        ].replace("_nhf.csv", ".csv")
         parreg_cfg_file.write_text(yaml.safe_dump(parreg_cfg))
 
     return cfg_dir
