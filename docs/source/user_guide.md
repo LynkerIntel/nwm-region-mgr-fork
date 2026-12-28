@@ -365,6 +365,14 @@ pip install -e .[parreg]
 pip install -e .[parreg,docs,dev]
 ```
 
+These commands install the newest versions that `pyproject.toml` allows, so results can differ between installations. To get the same results as others, install the exact versions in `uv.lock` with [uv](https://docs.astral.sh/uv/) instead:
+
+```bash
+uv sync --locked --python 3.11 --extra parreg
+```
+
+This installs into `.venv`, in editable mode, and removes packages from it that are not in `uv.lock`. Add `--extra docs` or `--extra dev` for those tools. After changing the dependencies in `pyproject.toml`, run `uv lock` and commit the updated `uv.lock`.
+
 ### STEP 1: Run regionalization to produce regionalized formulations and parameters
 
 #### 1) Set up configuration yaml files
