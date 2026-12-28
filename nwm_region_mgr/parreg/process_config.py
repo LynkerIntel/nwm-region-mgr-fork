@@ -149,9 +149,9 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             raise ValueError(
                 f"Donor gage file must contain 'longitude' and 'latitude' columns: {gage_file}"
             )
-        if "gage_id" not in donors.columns:
+        if self.gage_col not in donors.columns:
             raise ValueError(
-                f"Donor gage file must contain 'gage_id' column: {gage_file}"
+                f"Donor gage file must contain '{self.gage_col}' column: {gage_file}"
             )
 
         # validate coordinates (skip NaNs)
@@ -254,7 +254,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         # Find donors in the buffered VPU
         donor_basins = self.donor_gdf_3857[
             self.donor_gdf_3857.geometry.within(self.hydrofabric_buffered_polygon)
-        ]["gage_id"].tolist()
+        ][self.gage_col].tolist()
 
         if not donor_basins:
             logger.warning(
