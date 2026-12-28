@@ -6,7 +6,6 @@ from pathlib import Path
 import pytest
 import yaml
 
-
 # Local sample static data (synced via ~/noaa/regionalization/ngwpc-dev/setup_data.sh),
 # used by the `slow` CLI tests when present. Its hydrofabric/crosswalk files use the
 # divide_id/vpuid/areasqkm naming convention rather than this repo's div_id/vpu_id/area_sqkm
@@ -32,6 +31,8 @@ def patched_config_dir(tmp_path, monkeypatch):
     general_cfg_file = cfg_dir / "config_general.yaml"
     general_cfg = yaml.safe_load(general_cfg_file.read_text())
     general_cfg["general"]["n_procs"] = 2
+    # write to tmp_path, so no run finds, skips or replaces the files of another
+    general_cfg["general"]["base_dir"] = str(tmp_path)
 
     if LOCAL_STATIC_DATA_DIR.is_dir():
         general_cfg["general"]["static_data_dir"] = str(LOCAL_STATIC_DATA_DIR)
@@ -56,7 +57,12 @@ def patched_config_dir(tmp_path, monkeypatch):
         # calval_stats columns in the local sample data are lowercase (csi/kge/nse)
         # rather than the sample configs' uppercase keys, and use "peak_bias" rather
         # than "PKBIAS".
-        metric_rename = {"CSI": "csi", "KGE": "kge", "NSE": "nse", "PKBIAS": "peak_bias"}
+        metric_rename = {
+            "CSI": "csi",
+            "KGE": "kge",
+            "NSE": "nse",
+            "PKBIAS": "peak_bias",
+        }
 
         formreg_cfg = yaml.safe_load(formreg_cfg_file.read_text())
         formreg_cfg["summary_score"]["metrics"] = {
