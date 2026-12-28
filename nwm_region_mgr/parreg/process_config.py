@@ -606,10 +606,22 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
 
     def compute_donor_receiver_spatial_distance(self):
         """Compute spatial distance."""
+        df_spatial_dist = None
         if self.dist_file.exists():
             logger.info(f"Spatial distance file already exists: {self.dist_file}")
             df_spatial_dist = read_table(self.dist_file)
+            reused_donors = df_spatial_dist.columns.intersection(
+                self.gdf_donors[self.div_col]
+            )
+            if utils_algo.has_impossible_distances(df_spatial_dist[reused_donors]):
+                logger.warning(
+                    f"{self.dist_file} has impossible distances, written by an older version. "
+                    "All distances are computed again. Pairs made with that file may be wrong and are "
+                    "not computed again: delete them, or use a new run_name."
+                )
+                df_spatial_dist = None
 
+        if df_spatial_dist is not None:
             # check if the spatial distance data includes all donors and receivers
             # if not, identify the missing donors and receivers, compute the distance for them and add to the existing dataframe
             logger.info(

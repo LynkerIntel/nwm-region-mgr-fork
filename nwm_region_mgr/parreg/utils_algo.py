@@ -14,6 +14,18 @@ from sklearn.preprocessing import StandardScaler
 warnings.filterwarnings("ignore", category=FutureWarning, module="sklearn")
 logger = logging.getLogger(__name__)
 
+# Half the Earth's circumference (km). No two places are farther apart.
+MAX_DISTANCE_KM = 20_038
+
+
+def has_impossible_distances(distances: pd.DataFrame) -> bool:
+    """Whether any distance (km) is larger than half the Earth's circumference.
+
+    Older versions wrote about 65,500 km between places on either side of a zero coordinate of
+    EPSG:5070, which are 96 degrees W and a line of northing through Puerto Rico.
+    """
+    return bool((distances > MAX_DISTANCE_KM).to_numpy().any())
+
 
 def compute_pairwise_centroid_distances(
     group_a: gpd.GeoDataFrame,
@@ -52,7 +64,8 @@ def compute_pairwise_centroid_distances(
     y = np.array([centroids_b.x.values, centroids_b.y.values]).T / 1000
     del centroids_b
 
-    # whole km; signed, because x is negative west of 96 degrees W in EPSG:5070
+    # whole km; signed, because in EPSG:5070 x is negative west of 96 degrees W, and y in the south
+    # of Puerto Rico
     x = x.round()
     y = y.round()
     data = pairwise_distances_chunked(x, y, metric="sqeuclidean")
@@ -151,7 +164,10 @@ def get_valid_attrs(
 
 
 def apply_pca(data0: pd.DataFrame, min_var: float | None) -> pd.DataFrame:
-    """Apply Principal Component Analysis to the attributes."""
+    """Apply Principal Component Analysis to the attributes.
+
+    Keeps the components that explain at least the fraction min_var of the variance, or all if it is None.
+    """
     # standardize the data
     scaled_data = StandardScaler().fit_transform(data0)
 
