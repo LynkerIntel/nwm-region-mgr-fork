@@ -746,14 +746,17 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
 
     @cached_property
     def get_base_attr_list_all(self) -> list:
-        """Get the base attribute list from all datasets."""
+        """Get the base attribute list from all datasets, in the order of the config.
+
+        The order matters: the random forest of urf gives other distances for another order.
+        """
         base_attr_list = []
         for dataset_name in self.datasets:
             attrs = getattr(self.config.attr_datasets, dataset_name).base_attr_list
             if attrs is not None:
                 base_attr_list.extend([dataset_name + "_" + x for x in attrs])
 
-        return list(set(base_attr_list))
+        return list(dict.fromkeys(base_attr_list))
 
     def check_missing_attrs(self, ids: list, list_type: str):
         """Check for missing attributes."""
@@ -1247,12 +1250,12 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             form_values: list of div_ids in the formulation
 
         Returns:
-            donors_in_form: list of donors in the formulation
-            receivers_in_form: list of receivers in the formulation
+            donors_in_form: sorted list of donors in the formulation
+            receivers_in_form: sorted list of receivers in the formulation
 
         """
-        donors_in_form = list(set(self.donors) & set(form_values))
-        receivers_in_form = list(set(self.receivers) & set(form_values))
+        donors_in_form = sorted(set(self.donors) & set(form_values))
+        receivers_in_form = sorted(set(self.receivers) & set(form_values))
 
         form_no = list(self.formulation_dict).index(form_key) + 1
         if not receivers_in_form:
