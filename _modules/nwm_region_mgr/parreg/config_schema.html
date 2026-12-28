@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nwm_region_mgr.parreg.config_schema &#8212; nwm_region_mgr  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d1833e3e" />
+  
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/nwm_region_mgr/parreg/config_schema';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/form2yaml.js?v=4b298b11"></script>
+    <script src="../../../_static/components/form-field.js?v=f85f97bb"></script>
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="https://unpkg.com/tippy.js@6"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><a class="navbar-brand logo" href="../../../index.html">
+    <span class="logo" style="font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: bold; font-size: 24px; color: var(--pst-color-secondary);">
+        nwm_region_mgr
+      </span>
+  </a></div>
+    
+      <div class="navbar-item">0.1.0</div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user_guide.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../config_builder/index.html">
+    Configuration
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tech_reference/index.html">
+    Technical Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../API/index.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user_guide.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../config_builder/index.html">
+    Configuration
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tech_reference/index.html">
+    Technical Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../API/index.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">nwm_region_mgr.parreg.config_schema</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for nwm_region_mgr.parreg.config_schema</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Defines classes for validating the configuration for parameter regionalization.</span>
+
+<span class="sd">Classes:</span>
+<span class="sd">    - GeneralConfig: General configuration settings specific to parameter regionalization.</span>
+<span class="sd">    - DonorConfig: Configuration for donor selection.</span>
+<span class="sd">    - AttrDatasetConfig: Configuration for attribute datasets used in the regionalization process.</span>
+<span class="sd">    - AvailableAttrsConfig: Configuration for available attribute datasets for use in the regionalization process.</span>
+<span class="sd">    - SnowCoverConfig: Configuration for snow cover data.</span>
+<span class="sd">    - AlgorithmConfig: Algorithm configuration class.</span>
+<span class="sd">    - ParameterOutputConfig: Configuration for parameter regionalization output.</span>
+<span class="sd">    - Config: Top-level configuration class for parameter regionalization.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">get_args</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow.parquet</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">model_validator</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">nwm_region_mgr.utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BaseConfig</span><span class="p">,</span>
+    <span class="n">BaseGeneralConfig</span><span class="p">,</span>
+    <span class="n">BaseOutputConfig</span><span class="p">,</span>
+    <span class="n">read_table</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="GeneralConfig">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.GeneralConfig.html#nwm_region_mgr.parreg.config_schema.GeneralConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GeneralConfig</span><span class="p">(</span><span class="n">BaseGeneralConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""General configuration settings specific to parameter regionalization."""</span>
+
+    <span class="n">attr_dataset_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Literal</span><span class="p">[</span><span class="s2">"ngen"</span><span class="p">,</span> <span class="s2">"hlr"</span><span class="p">,</span> <span class="s2">"streamcat"</span><span class="p">,</span> <span class="s2">"hydroatlas"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"List of attribute dataset names to use. Valid options include 'ngen', 'hlr', 'streamcat', 'hydroatlas'."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"ngen"</span><span class="p">,</span> <span class="s2">"streamcat"</span><span class="p">],</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">[</span><span class="s2">"ngen"</span><span class="p">],</span>
+    <span class="p">)</span>
+
+    <span class="n">algorithm_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span>
+        <span class="n">Literal</span><span class="p">[</span><span class="s2">"gower"</span><span class="p">,</span> <span class="s2">"urf"</span><span class="p">,</span> <span class="s2">"kmeans"</span><span class="p">,</span> <span class="s2">"kmedoids"</span><span class="p">,</span> <span class="s2">"hdbscan"</span><span class="p">,</span> <span class="s2">"birch"</span><span class="p">,</span> <span class="s2">"proximity"</span><span class="p">]</span>
+    <span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Algorithms to use. Valid options ('gower', 'urf', 'kmeans', 'kmedoids', 'hdbscan', 'birch', 'proximity')."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"gower"</span><span class="p">,</span> <span class="s2">"kmeans"</span><span class="p">],</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">[</span><span class="s2">"gower"</span><span class="p">],</span>
+    <span class="p">)</span>
+
+    <span class="n">manual_pairings_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]</span> <span class="o">|</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Path to the manual pairings file. If provided, this file will be used to specify "</span>
+            <span class="s2">"manual donor-receiver pairings, overriding the algorithmic selections."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="s2">"</span><span class="si">{static_data_dir}</span><span class="s2">/region/manual_pairings/manual_pairs_</span><span class="si">{vpu}</span><span class="s2">.csv"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="MetricEvalPeriod">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.MetricEvalPeriod.html#nwm_region_mgr.parreg.config_schema.MetricEvalPeriod">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MetricEvalPeriod</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configuration for the evaluation period of metrics to be used for screening donors."""</span>
+
+    <span class="n">col_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Name of the column in the donor stats file that contains the evaluation period. "</span>
+            <span class="s2">"No filtering by evaluation period if None."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="s2">"evalPeriod"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Value of the evaluation period to filter donor stats. No filtering by evaluation period if None."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="MetricThreshold">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.MetricThreshold.html#nwm_region_mgr.parreg.config_schema.MetricThreshold">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MetricThreshold</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configuration for the thresholds of metrics to be used for screening donors."""</span>
+
+    <span class="nb">min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Minimum threshold for the metric. If None, no minimum threshold is applied."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="nb">max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Maximum threshold for the metric. If None, no maximum threshold is applied."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">absolute</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"If True, apply the absolute value of the metric before applying the thresholds."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_either_field_exists</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Validate that at least one of 'min' or 'max' is provided."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"At least one of 'min' or 'max' must be provided."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+
+<div class="viewcode-block" id="DonorConfig">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.DonorConfig.html#nwm_region_mgr.parreg.config_schema.DonorConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DonorConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configuration for donor selection."""</span>
+
+    <span class="n">buffer_km</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Size of buffer (in km) around current VPU to identify qualified donors."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">metric_eval_period</span><span class="p">:</span> <span class="n">MetricEvalPeriod</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Evaluation period of metrics to be used for screening donors."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span><span class="s2">"col_name"</span><span class="p">:</span> <span class="s2">"eval_period"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"full"</span><span class="p">},</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">metric_threshold</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">MetricThreshold</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Dictionary of metric thresholds to be used for screening donors. Each key is a metric name, and "</span>
+            <span class="s2">"metric names must match columns in the calibration/validation stats file (case sensitive). "</span>
+            <span class="s2">"The value is a MetricThreshold object specifying the min, max, and absolute settings. "</span>
+            <span class="s2">"Refer to schema of MetricThreshold for details."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"cor"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"absolute"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+            <span class="s2">"kge"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"absolute"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+        <span class="p">},</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_qualified_donors</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">BaseModel</span><span class="p">,</span>
+        <span class="n">donors0</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">init_donor_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Screen donors based on the metric thresholds and evaluation period."""</span>
+        <span class="n">div_col</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">general</span><span class="o">.</span><span class="n">id_col</span><span class="p">,</span> <span class="s2">"divide"</span><span class="p">,</span> <span class="s2">"div_id"</span><span class="p">)</span>
+        <span class="n">gage_col</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">general</span><span class="o">.</span><span class="n">id_col</span><span class="p">,</span> <span class="s2">"gage"</span><span class="p">,</span> <span class="s2">"gage_id"</span><span class="p">)</span>
+
+        <span class="c1"># initial donors</span>
+        <span class="n">donors</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">init_donor_df</span><span class="p">[</span><span class="n">gage_col</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="k">if</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">donors0</span><span class="p">]</span>
+        <span class="n">donor_cats</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">init_donor_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">init_donor_df</span><span class="p">[</span><span class="n">gage_col</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">donors</span><span class="p">),</span> <span class="n">div_col</span><span class="p">]</span>
+            <span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="c1"># read the donor stats file</span>
+        <span class="n">stats_file</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">general</span><span class="o">.</span><span class="n">calval_stats_file</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">read_table</span><span class="p">(</span><span class="n">stats_file</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="n">gage_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">})</span>
+
+        <span class="c1"># filter based on initial donors</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="n">gage_col</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">donors</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">df</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"No matching gages found in </span><span class="si">{</span><span class="n">stats_file</span><span class="si">}</span><span class="s2"> for the initial donors. Returning the initial list."</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="p">{</span><span class="n">gage_col</span><span class="p">:</span> <span class="n">donors</span><span class="p">,</span> <span class="n">div_col</span><span class="p">:</span> <span class="n">donor_cats</span><span class="p">}</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">gages_stat</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">gage_col</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+            <span class="n">gages_missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">donors</span> <span class="k">if</span> <span class="n">g</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">gages_stat</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">gages_missing</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Some gages in the initial list are not found in the stats file: </span><span class="si">{</span><span class="n">stats_file</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing gages: </span><span class="si">{</span><span class="n">gages_missing</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># filter based on the evaluation period</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">metric_eval_period</span><span class="p">:</span>
+            <span class="n">periods</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">metric_eval_period</span><span class="o">.</span><span class="n">col_name</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">metric_eval_period</span><span class="o">.</span><span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">periods</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Column </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">metric_eval_period</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> not found in </span><span class="si">{</span><span class="n">stats_file</span><span class="si">}</span><span class="s2">."</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Filter the DataFrame based on the evaluation period</span>
+                <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span>
+                    <span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">metric_eval_period</span><span class="o">.</span><span class="n">col_name</span><span class="p">]</span>
+                    <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">metric_eval_period</span><span class="o">.</span><span class="n">value</span>
+                <span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"No evaluation period provided. Using all periods in </span><span class="si">{</span><span class="n">stats_file</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+
+        <span class="c1"># build mapping of lower-case column names to actual column names to allow case-insensitive matching of metric names</span>
+        <span class="n">col_map</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span> <span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">}</span>
+
+        <span class="c1"># filter based on metric thresholds</span>
+        <span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="n">threshold</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">metric_threshold</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">col_key</span> <span class="o">=</span> <span class="n">col</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+            <span class="k">if</span> <span class="n">col_key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">col_map</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Column '</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">' not found in </span><span class="si">{</span><span class="n">stats_file</span><span class="si">}</span><span class="s2"> (case-insensitive match failed)."</span>
+                <span class="p">)</span>
+
+            <span class="n">actual_col</span> <span class="o">=</span> <span class="n">col_map</span><span class="p">[</span><span class="n">col_key</span><span class="p">]</span>
+
+            <span class="k">if</span> <span class="n">threshold</span><span class="o">.</span><span class="n">absolute</span><span class="p">:</span>
+                <span class="n">df</span><span class="p">[</span><span class="n">actual_col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">actual_col</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">threshold</span><span class="o">.</span><span class="n">min</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="n">actual_col</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="o">.</span><span class="n">min</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">threshold</span><span class="o">.</span><span class="n">max</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="n">actual_col</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">threshold</span><span class="o">.</span><span class="n">max</span><span class="p">]</span>
+
+        <span class="n">donors</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">gage_col</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="n">donor_cats</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">init_donor_df</span><span class="p">[</span><span class="n">init_donor_df</span><span class="p">[</span><span class="n">gage_col</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">donors</span><span class="p">)][</span><span class="n">div_col</span><span class="p">]</span>
+            <span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Number of donors after filtering: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">donors</span><span class="p">)</span><span class="si">}</span><span class="s2"> gages, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">donor_cats</span><span class="p">)</span><span class="si">}</span><span class="s2"> catchments"</span>
+        <span class="p">)</span>
+
+        <span class="c1"># check if any donors are left after filtering</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">donors</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                <span class="s2">"No donors left after filtering. Check the metric thresholds and evaluation period."</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="p">{</span><span class="n">gage_col</span><span class="p">:</span> <span class="n">donors</span><span class="p">,</span> <span class="n">div_col</span><span class="p">:</span> <span class="n">donor_cats</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="AttrDatasetConfig">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.AttrDatasetConfig.html#nwm_region_mgr.parreg.config_schema.AttrDatasetConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AttrDatasetConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configuration for attribute datasets used in the regionalization process."""</span>
+
+    <span class="n">attr_list</span><span class="p">:</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"List of attributes to use from this dataset. If not provided, attributes will be determined "</span>
+            <span class="s2">"from attr_select_file. Either this field or attr_select_file must be provided."</span>
+            <span class="s2">"If both are provided, attr_list takes priority."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">attr_select_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Path to file where selection of attributes to use during regionalization may be found."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"attr_selection_ngen.csv"</span><span class="p">],</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">attr_data_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Path to file where attribute data may be found."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"attr_ngen_</span><span class="si">{domain}</span><span class="s2">.parquet"</span><span class="p">],</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">base_attr_list</span><span class="p">:</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Small list of basic attributes during a 2nd round of pairing if no donor is found using "</span>
+            <span class="s2">"the full set of selected attributes during the first round."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"elevation"</span><span class="p">,</span> <span class="s2">"slope"</span><span class="p">,</span> <span class="s2">"aspect"</span><span class="p">],</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_either_field_exists</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Validate that at least one of 'attr_list' or 'attr_select_file' is provided."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">attr_list</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">attr_select_file</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"At least one of 'attr_list' or 'attr_select_file' must be provided."</span>
+                <span class="s2">" If both are provided, 'attr_list' takes priority."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_selected_attrs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Private method to load the list of selected attributes."""</span>
+        <span class="c1"># determine list of attributes to use from either attr_list or attr_select_file</span>
+        <span class="c1"># if both are provided, attr_list takes priority</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">attr_list</span><span class="p">:</span>
+            <span class="n">attr_select_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_select_file</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">attr_select_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Select file not found: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_select_file</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span>
+
+            <span class="n">df_attrs</span> <span class="o">=</span> <span class="n">read_table</span><span class="p">(</span><span class="n">attr_select_path</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="s2">"select"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df_attrs</span><span class="o">.</span><span class="n">columns</span> <span class="ow">or</span> <span class="s2">"attr_name"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df_attrs</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Missing required columns 'select' and/or 'attr_name' in file: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_select_file</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">attr_list</span> <span class="o">=</span> <span class="n">df_attrs</span><span class="p">[</span><span class="n">df_attrs</span><span class="p">[</span><span class="s2">"select"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][</span><span class="s2">"attr_name"</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
+
+        <span class="c1"># check if attrs in attr_list are present in the attr_data_file</span>
+        <span class="n">attrs1</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">x</span>
+            <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">attr_list</span>
+            <span class="k">if</span> <span class="n">x</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">pq</span><span class="o">.</span><span class="n">ParquetFile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_data_file</span><span class="p">)</span><span class="o">.</span><span class="n">schema</span><span class="o">.</span><span class="n">names</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="n">attrs1</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"The following attributes are not found in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_data_file</span><span class="si">}</span><span class="s2"> and will be ignored: </span><span class="si">{</span><span class="n">attrs1</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">attr_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">attr_list</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">attrs1</span><span class="p">]</span>
+
+        <span class="c1"># if final attr_list is empty after filtering, raise an error</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">attr_list</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">"No valid attributes found based on the following configurations:</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="sa">f</span><span class="s2">"attr_list: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_list</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="sa">f</span><span class="s2">"attr_select_file: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_select_file</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="sa">f</span><span class="s2">"attr_data_file: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_data_file</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_attr_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">id_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"div_id"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load attribute data filtered by selected attributes."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_get_selected_attrs</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">attr_data_file</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="s2">"No attr_data_file provided."</span><span class="p">)</span>
+
+        <span class="n">attr_data_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_data_file</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">attr_data_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Attribute data file not found: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_data_file</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">df_data</span> <span class="o">=</span> <span class="n">read_table</span><span class="p">(</span><span class="n">attr_data_path</span><span class="p">)</span>
+
+        <span class="n">missing_cols</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_list</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">df_data</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">missing_cols</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing attributes in data file: </span><span class="si">{</span><span class="n">missing_cols</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">df_data</span><span class="p">[[</span><span class="n">id_name</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">attr_list</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="AvailableAttrsConfig">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.AvailableAttrsConfig.html#nwm_region_mgr.parreg.config_schema.AvailableAttrsConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AvailableAttrsConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configuration for available attribute datasets for use in the regionalization process."""</span>
+
+    <span class="n">ngen</span><span class="p">:</span> <span class="n">AttrDatasetConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Configuration for NGEN attribute dataset."</span>
+            <span class="s2">"(https://lynker-spatial.s3-us-west-2.amazonaws.com/hydrofabric/v2.2/hfv2.2-data_model.html)."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"attr_list"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">"attr_select_file"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{static_data_dir}</span><span class="s2">/inputs/attr_config/attr_selection_ngen.csv"</span><span class="p">,</span>
+            <span class="s2">"attr_data_file"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{static_data_dir}</span><span class="s2">/inputs/attr_datasets/ngen/attr_ngen_</span><span class="si">{domain}</span><span class="s2">.parquet"</span><span class="p">,</span>
+            <span class="s2">"base_attr_list"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"elevation"</span><span class="p">,</span> <span class="s2">"slope"</span><span class="p">,</span> <span class="s2">"aspect"</span><span class="p">],</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="n">hlr</span><span class="p">:</span> <span class="n">AttrDatasetConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Configuration for Hydrologic Landscape Regions (HLR) attribute dataset "</span>
+            <span class="s2">"(https://www.usgs.gov/publications/hydrologic-landscape-regions-united-states)."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"attr_list"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">"attr_select_file"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{static_data_dir}</span><span class="s2">/inputs/attr_config/attr_selection_hlr.csv"</span><span class="p">,</span>
+            <span class="s2">"attr_data_file"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{static_data_dir}</span><span class="s2">/inputs/attr_datasets/hlr/attr_hlr_</span><span class="si">{domain}</span><span class="s2">.parquet"</span><span class="p">,</span>
+            <span class="s2">"base_attr_list"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"PPT"</span><span class="p">,</span> <span class="s2">"SAND"</span><span class="p">],</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="n">streamcat</span><span class="p">:</span> <span class="n">AttrDatasetConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Configuration for StreamCat attribute dataset "</span>
+            <span class="s2">"(https://www.epa.gov/national-aquatic-resource-surveys/streamcat-dataset)."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"attr_list"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">"attr_select_file"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{static_data_dir}</span><span class="s2">/inputs/attr_config/attr_selection_streamcat.csv"</span><span class="p">,</span>
+            <span class="s2">"attr_data_file"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{static_data_dir}</span><span class="s2">/inputs/attr_datasets/streamcat/attr_streamcat_</span><span class="si">{domain}</span><span class="s2">.parquet"</span><span class="p">,</span>
+            <span class="s2">"base_attr_list"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Precip_Minus_EVT"</span><span class="p">,</span> <span class="s2">"Elev"</span><span class="p">,</span> <span class="s2">"BFI"</span><span class="p">],</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="n">hydroatlas</span><span class="p">:</span> <span class="n">AttrDatasetConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Configuration for HydroATLAS attribute dataset "</span>
+            <span class="s2">"(https://www.hydrosheds.org/hydroatlas)."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"attr_list"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">"attr_select_file"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{static_data_dir}</span><span class="s2">/inputs/attr_config/attr_selection_hydroatlas.csv"</span><span class="p">,</span>
+            <span class="s2">"attr_data_file"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{static_data_dir}</span><span class="s2">/inputs/attr_datasets/hydroatlas/attr_hydroatlas_</span><span class="si">{domain}</span><span class="s2">.parquet"</span><span class="p">,</span>
+            <span class="s2">"base_attr_list"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ele_mt_sav"</span><span class="p">,</span> <span class="s2">"dis_m3_pyr"</span><span class="p">,</span> <span class="s2">"run_mm_syr"</span><span class="p">,</span> <span class="s2">"pre_mm_syr"</span><span class="p">],</span>
+        <span class="p">},</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="SnowCoverConfig">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.SnowCoverConfig.html#nwm_region_mgr.parreg.config_schema.SnowCoverConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SnowCoverConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configuration for snow cover."""</span>
+
+    <span class="n">consider_snowness</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Whether to consider snow driven and non-snow driven catchments separately "</span>
+            <span class="s2">"in the regionalization process. If True, snow-driven receivers will only consider "</span>
+            <span class="s2">"snow-driven donors and non-snow-driven receivers will only consider non-snow-driven donors."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">snow_cover_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Path to the snow cover data file, or a dictionary with VPU as keys and file paths as values."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="s2">"</span><span class="si">{base_dir}</span><span class="s2">/inputs/attr_datasets/hydroatlas/attr_hydroatlas_</span><span class="si">{domain}</span><span class="s2">.parquet"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Column name in the snow cover data file that contains the snow cover percentage."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="s2">"snw_pc_syr"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"snw_pc_syr"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Threshold value for snow cover percentage to determine if a catchment is considered snow-driven."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="s2">"20"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_snow_cover_config</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Validate the snow cover configuration."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">consider_snowness</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">snow_cover_file</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">column</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"When 'consider_snowness' is True, 'snow_cover_file', 'column', and 'threshold' must be provided."</span>
+                <span class="p">)</span>
+
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+
+<div class="viewcode-block" id="AlgoGeneral">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.AlgoGeneral.html#nwm_region_mgr.parreg.config_schema.AlgoGeneral">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AlgoGeneral</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""General configurations shared by all regionalization algorithms."""</span>
+
+    <span class="n">max_spa_dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">1000.0</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Maximum spatial distance (km) to consider a donor suitable"</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">1500.0</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">n_donor_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Maximum number of donors to keep that satisfy all criteria"</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">min_var_pca</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Minimum total variance explained by chosen PCA components"</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Gower">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.Gower.html#nwm_region_mgr.parreg.config_schema.Gower">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Gower</span><span class="p">(</span><span class="n">AlgoGeneral</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configurations for the distance-based algorithm Gower."""</span>
+
+    <span class="n">min_attr_dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Minimum attribute distance. If one or more donors have a distance to receiver "</span>
+            <span class="s2">"smaller than this threshold, stop searching."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">max_attr_dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">0.20</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Maximum attribute distance. Donors with distance to receiver larger than this value are discarded, "</span>
+            <span class="s2">"unless no donor smaller than this threshold is available."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">min_spa_dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Starting distance (km) to iteratively search for donors in the neighborhood"</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">200.0</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">zero_spa_dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Distance threshold (in km) where receiver adopts a donor directly "</span>
+            <span class="s2">"(i.e., donor/receiver are considered overlapping each other)"</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="URF">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.URF.html#nwm_region_mgr.parreg.config_schema.URF">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">URF</span><span class="p">(</span><span class="n">AlgoGeneral</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Unsupervised Random Forest (URF) algorithm class."""</span>
+
+    <span class="n">pca</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Whether to perform PCA on the attribute data before building the forest. "</span>
+            <span class="s2">"Preliminary testing indicates limited difference in results with/without PCA."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">n_trees</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Number of trees in the random forest."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Maximum depth of each tree. If None, nodes are expanded until all leaves are pure."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">min_attr_dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Minimum attribute distance. If one or more donors have a distance to "</span>
+            <span class="s2">"receiver smaller than this threshold, stop searching."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">max_attr_dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Maximum attribute distance. Donors with distance to receiver larger than this value are discarded, "</span>
+            <span class="s2">"unless no donor smaller than this threshold is available."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">min_spa_dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Starting distance (km) to iteratively search for donors in the neighborhood"</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">200.0</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">zero_spa_dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Distance threshold (in km) where receiver adopts a donor directly "</span>
+            <span class="s2">"(i.e., donor/receiver are considered overlapping each other)"</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="KMeans">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.KMeans.html#nwm_region_mgr.parreg.config_schema.KMeans">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">KMeans</span><span class="p">(</span><span class="n">AlgoGeneral</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""K-means algorithm class."""</span>
+
+    <span class="n">n_iter_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Maximum number of iterations for the algorithm."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">init</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"k-means++"</span><span class="p">,</span> <span class="s2">"random"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"k-means++"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Method for initialization."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="s2">"k-means++"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">n_init</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Number of times the k-means algorithm will be run with different centroid seeds."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="KMedoids">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.KMedoids.html#nwm_region_mgr.parreg.config_schema.KMedoids">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">KMedoids</span><span class="p">(</span><span class="n">AlgoGeneral</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""K-medoids algorithm class."""</span>
+
+    <span class="n">n_iter_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Maximum number of iterations for the algorithm."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">init</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"random"</span><span class="p">,</span> <span class="s2">"heuristic"</span><span class="p">,</span> <span class="s2">"k-medoids++"</span><span class="p">,</span> <span class="s2">"build"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"heuristic"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Method for initialization."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="s2">"heuristic"</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="HDBSCAN">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.HDBSCAN.html#nwm_region_mgr.parreg.config_schema.HDBSCAN">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">HDBSCAN</span><span class="p">(</span><span class="n">AlgoGeneral</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Hierarchical Density Based Spatial Clustering of Applications with Noise (HDBSCAN) algorithm class."""</span>
+
+    <span class="n">n_donor_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Maximum number of donors to keep that satisfy all criteria."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">min_cluster_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Minimum size of clusters (to avoid being considered noise)"</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Birch">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.Birch.html#nwm_region_mgr.parreg.config_schema.Birch">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Birch</span><span class="p">(</span><span class="n">AlgoGeneral</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Balanced Iterative Reducing and Clustering using Hierarchies (BIRCH) algorithm class."""</span>
+
+    <span class="n">branching_factor</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Branching factor for the BIRCH algorithm."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">min_thresh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Minimum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds "</span>
+            <span class="s2">"between min_thresh and max_thresh to identify a suitable threshold."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">max_thresh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Maximum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds "</span>
+            <span class="s2">"between min_thresh and max_thresh to identify a suitable threshold."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">max_resample</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Maximum number of resamples."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="AlgorithmConfig">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.AlgorithmConfig.html#nwm_region_mgr.parreg.config_schema.AlgorithmConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AlgorithmConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Algorithm configuration class."""</span>
+
+    <span class="n">algo_general</span><span class="p">:</span> <span class="n">AlgoGeneral</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"General configurations shared by all regionalization algorithms."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">AlgoGeneral</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">gower</span><span class="p">:</span> <span class="n">Gower</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configurations for the distance-based algorithm Gower."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">Gower</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">urf</span><span class="p">:</span> <span class="n">URF</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configurations for the distance-based algorithm Unsupervised Random Forest (URF)"</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">URF</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">kmeans</span><span class="p">:</span> <span class="n">KMeans</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configurations for the clustering algorithm K-means"</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">KMeans</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">kmedoids</span><span class="p">:</span> <span class="n">KMedoids</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configurations for the clustering algorithm K-medoids"</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">KMedoids</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">hdbscan</span><span class="p">:</span> <span class="n">HDBSCAN</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Configurations for the clustering algorithm Hierarchical Density Based Spatial Clustering of Applications with Noise (HDBSCAN)"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">HDBSCAN</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">birch</span><span class="p">:</span> <span class="n">Birch</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Configurations for the clustering algorithm Balanced Iterative Reducing and Clustering using Hierarchies (BIRCH)"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">Birch</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"before"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">merge_algo_general</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Merge general algorithm parameters with specific algorithm parameters."""</span>
+        <span class="n">general</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"algo_general"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">general</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">values</span>
+
+        <span class="c1"># dynamically find all optional algorithm fields (excluding 'algo_general')</span>
+        <span class="n">algo_fields</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">field</span>
+            <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">annotation</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__annotations__</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">field</span> <span class="o">!=</span> <span class="s2">"algo_general"</span>
+            <span class="ow">and</span> <span class="p">(</span>
+                <span class="c1"># either directly the class or Optional[class]</span>
+                <span class="nb">isinstance</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="p">(</span><span class="n">get_args</span><span class="p">(</span><span class="n">annotation</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">get_args</span><span class="p">(</span><span class="n">annotation</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">type</span><span class="p">))</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+
+        <span class="c1"># merge general parameters into each algorithm's parameters</span>
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">algo_fields</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">values</span> <span class="ow">and</span> <span class="n">values</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">values</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">general</span><span class="p">,</span> <span class="o">**</span><span class="n">values</span><span class="p">[</span><span class="n">key</span><span class="p">]}</span>
+
+        <span class="k">return</span> <span class="n">values</span></div>
+
+
+
+<div class="viewcode-block" id="ParameterOutputConfig">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.ParameterOutputConfig.html#nwm_region_mgr.parreg.config_schema.ParameterOutputConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ParameterOutputConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configuration for parameter regionalization output."""</span>
+
+    <span class="n">pairs</span><span class="p">:</span> <span class="n">BaseOutputConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configuration for saving donor-receiver pairs."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">BaseOutputConfig</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"save"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"path"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{base_dir}</span><span class="s2">/outputs/</span><span class="si">{run_name}</span><span class="s2">/pairs"</span><span class="p">,</span>
+            <span class="s2">"stem"</span><span class="p">:</span> <span class="s2">"pairs_</span><span class="si">{algorithm_list}</span><span class="s2">_</span><span class="si">{domain}</span><span class="s2">_vpu</span><span class="si">{vpu}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"stem_suffix"</span><span class="p">:</span> <span class="s2">"_mswm"</span><span class="p">,</span>  <span class="c1"># suffix for the pairs file to be used by MSWM</span>
+            <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"parquet"</span><span class="p">,</span>
+            <span class="s2">"plots"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"spatial_map"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">"histogram"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">"columns_to_plot"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"distSpatial"</span><span class="p">,</span> <span class="s2">"distAttr"</span><span class="p">],</span>  <span class="c1"># columns to plot</span>
+            <span class="p">},</span>
+            <span class="s2">"plot_path"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{base_dir}</span><span class="s2">/outputs/</span><span class="si">{run_name}</span><span class="s2">/pairs/plots"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="n">params</span><span class="p">:</span> <span class="n">BaseOutputConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configuration for saving regionalized parameters."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">BaseOutputConfig</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"save"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"path"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{base_dir}</span><span class="s2">/outputs/</span><span class="si">{run_name}</span><span class="s2">/params"</span><span class="p">,</span>
+            <span class="s2">"stem"</span><span class="p">:</span> <span class="s2">"formulation_params_</span><span class="si">{algorithm_list}</span><span class="s2">_</span><span class="si">{domain}</span><span class="s2">_vpu</span><span class="si">{vpu}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"csv"</span><span class="p">,</span>
+            <span class="s2">"plots"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"spatial_map"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">"columns_to_plot"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"MP"</span><span class="p">,</span> <span class="s2">"MFSNO"</span><span class="p">,</span> <span class="s2">"uztwm"</span><span class="p">,</span> <span class="s2">"uzfwm"</span><span class="p">,</span> <span class="s2">"pxtemp"</span><span class="p">,</span> <span class="s2">"plwhc"</span><span class="p">],</span>
+            <span class="p">},</span>
+            <span class="s2">"plot_path"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{base_dir}</span><span class="s2">/outputs/</span><span class="si">{run_name}</span><span class="s2">/params/plots"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="n">attr_data_final</span><span class="p">:</span> <span class="n">BaseOutputConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Configuration for saving and plotting final attribute data used in regionalization. "</span>
+            <span class="s2">"Note only selected attributes are saved, and attribute names are prefixed with "</span>
+            <span class="s2">"the name of the corresponding attribute source (e.g., 'Elev' in StreamCat becomes 'streamcat_Elev')."</span>
+        <span class="p">),</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">BaseOutputConfig</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"save"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"path"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{base_dir}</span><span class="s2">/outputs/</span><span class="si">{run_name}</span><span class="s2">/attr_data_final"</span><span class="p">,</span>
+            <span class="s2">"stem"</span><span class="p">:</span> <span class="s2">"attr_</span><span class="si">{domain}</span><span class="s2">_vpu</span><span class="si">{vpu}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"parquet"</span><span class="p">,</span>
+            <span class="s2">"plots"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"spatial_map"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">"histogram"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">"columns_to_plot"</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="s2">"streamcat_Elev"</span><span class="p">,</span>
+                    <span class="s2">"streamcat_BFI"</span><span class="p">,</span>
+                    <span class="s2">"streamcat_Precip_Minus_EVT"</span><span class="p">,</span>
+                    <span class="s2">"hlr_PMPE"</span><span class="p">,</span>
+                    <span class="s2">"hlr_SAND"</span><span class="p">,</span>
+                    <span class="s2">"hlr_TAVE"</span><span class="p">,</span>
+                <span class="p">],</span>  <span class="c1"># attributes to plot</span>
+            <span class="p">},</span>
+            <span class="s2">"plot_path"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{base_dir}</span><span class="s2">/outputs/</span><span class="si">{run_name}</span><span class="s2">/attr_data_final/plots"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="n">config_final</span><span class="p">:</span> <span class="n">BaseOutputConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configuration for saving final configuration file used in regionalization."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">BaseOutputConfig</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"save"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"path"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{base_dir}</span><span class="s2">/outputs/</span><span class="si">{run_name}</span><span class="s2">/config_parreg_final.yaml"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="n">spatial_distance</span><span class="p">:</span> <span class="n">BaseOutputConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configuration for saving spatial distance data."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">BaseOutputConfig</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"save"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"path"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{base_dir}</span><span class="s2">/outputs/</span><span class="si">{run_name}</span><span class="s2">/spatial_distance"</span><span class="p">,</span>
+            <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"parquet"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Config">
+<a class="viewcode-back" href="../../../API/_autosummary/nwm_region_mgr.parreg.config_schema.Config.html#nwm_region_mgr.parreg.config_schema.Config">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Config</span><span class="p">(</span><span class="n">BaseConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configuration class."""</span>
+
+    <span class="n">general</span><span class="p">:</span> <span class="n">GeneralConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"General configuration settings specific to parameter regionalization."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">GeneralConfig</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">donor</span><span class="p">:</span> <span class="n">DonorConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configuration for donor selection."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">DonorConfig</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">attr_datasets</span><span class="p">:</span> <span class="n">AvailableAttrsConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configuration for attribute datasets available for use in regionalization."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">AvailableAttrsConfig</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">snow_cover</span><span class="p">:</span> <span class="n">SnowCoverConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configuration for snow cover data to be used in determining whether catchments are snow-driven."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">SnowCoverConfig</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">algorithms</span><span class="p">:</span> <span class="n">AlgorithmConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Algorithm configuration class.  See specific algorithms for additional arguments."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">AlgorithmConfig</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">output</span><span class="p">:</span> <span class="n">ParameterOutputConfig</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Configuration for parameter regionalization output."</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="n">ParameterOutputConfig</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_required_algorithms_present</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check if required algorithms are present."""</span>
+        <span class="n">required</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">general</span><span class="o">.</span><span class="n">algorithm_list</span><span class="p">)</span>
+        <span class="n">defined</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">algorithms</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">exclude_unset</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+
+        <span class="n">missing</span> <span class="o">=</span> <span class="n">required</span> <span class="o">-</span> <span class="n">defined</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">missing</span> <span class="k">if</span> <span class="n">m</span> <span class="o">!=</span> <span class="s2">"proximity"</span>
+        <span class="p">}</span>  <span class="c1"># "proximity" appproch does not need algorithm parameters</span>
+
+        <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"The following algorithms are listed in 'general.algorithm_list' "</span>
+                <span class="sa">f</span><span class="s2">"but missing from the 'algorithms' section: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_required_attr_datasets_present</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check that the required attributes are present."""</span>
+        <span class="n">required</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">general</span><span class="o">.</span><span class="n">attr_dataset_list</span><span class="p">)</span>
+        <span class="n">defined</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attr_datasets</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">exclude_unset</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+
+        <span class="n">missing</span> <span class="o">=</span> <span class="n">required</span> <span class="o">-</span> <span class="n">defined</span>
+        <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"The following attribute datasets are listed in 'general.attr_dataset_list' "</span>
+                <span class="sa">f</span><span class="s2">"but missing from the 'attr_datasets' section: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025, RTX.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

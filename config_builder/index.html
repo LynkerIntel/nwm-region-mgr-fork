@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Regionalization Configuration &#8212; nwm_region_mgr  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d1833e3e" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'config_builder/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/form2yaml.js?v=4b298b11"></script>
+    <script src="../_static/components/form-field.js?v=f85f97bb"></script>
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="https://unpkg.com/tippy.js@6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="General Configuration File" href="general.html" />
+    <link rel="prev" title="Frequently Asked Questions" href="../faq.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><a class="navbar-brand logo" href="../index.html">
+    <span class="logo" style="font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: bold; font-size: 24px; color: var(--pst-color-secondary);">
+        nwm_region_mgr
+      </span>
+  </a></div>
+    
+      <div class="navbar-item">0.1.0</div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Configuration
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tech_reference/index.html">
+    Technical Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../API/index.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Configuration
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tech_reference/index.html">
+    Technical Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../API/index.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="general.html">General</a></li>
+<li class="toctree-l1"><a class="reference internal" href="formreg.html">Formulation Regionalization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parreg.html">Parameter Regionalization</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Regionalization Configuration</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="regionalization-configuration">
+<h1>Regionalization Configuration<a class="headerlink" href="#regionalization-configuration" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>This section provides detailed documentation for the configuration files used in the NWM Regionalization Manager (nwm-region-mgr) tool. The configuration files define the parameters and settings for both formulation and parameter regionalization processes.</p>
+<p>Example files and schemas for all configuration fields and subfields are included below. You can navigate to each config file or schema section using the tabs on the right or the table of contents below.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The tabs on the left will take you to the builder for each of the specific config files. Currently, only the general configuration builder is available. The builders for formulation and parameter regionalizations are still under development. In the builder, you will be prompted to enter setup information for your regionalization run, or you can scroll to the bottom to fill in default values. Once done, hit ‘download’ to save the generated configuration YAML file to your local system.</p>
+</div>
+</section>
+<section id="table-of-contents">
+<h2>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="#general-configuration">General Configuration</a></p>
+<ul>
+<li><p><a class="reference internal" href="#general-configuration-example-file">Example File</a></p></li>
+<li><p><a class="reference internal" href="#general-configuration-schemas">Schemas</a></p>
+<ul>
+<li><p><a class="reference internal" href="#general-configuration-schemas-general">general</a></p></li>
+<li><p><a class="reference internal" href="#general-configuration-schemas-id-col">id_col</a></p></li>
+<li><p><a class="reference internal" href="#general-configuration-schemas-layer-name">layer_name</a></p></li>
+<li><p><a class="reference internal" href="#general-configuration-schemas-logging">logging</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#formulation-regionalization">Formulation Regionalization</a></p>
+<ul>
+<li><p><a class="reference internal" href="#formulation-regionalization-example-file">Example File</a></p></li>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas">Schemas</a></p>
+<ul>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas-general">general</a></p></li>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas-general-logging">general.logging</a></p></li>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas-spatial-unit">spatial_unit</a></p></li>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas-spatial-unit-best-formulation">spatial_unit.best_formulation</a></p></li>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas-summary-score">summary_score</a></p></li>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas-summary-score-metric-eval-period">summary_score.metric_eval_period</a></p></li>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas-summary-score-metrics">summary_score.metrics</a></p></li>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas-formulation-cost">formulation_cost</a></p></li>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas-output">output</a></p></li>
+<li><p><a class="reference internal" href="#formulation-regionalization-schemas-type-baseoutputconfig">Type: BaseOutputConfig</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#parameter-regionalization">Parameter Regionalization</a></p>
+<ul>
+<li><p><a class="reference internal" href="#parameter-regionalization-example-file">Example File</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas">Schemas</a></p>
+<ul>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-general">general</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-general-logging">general.logging</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-donor">donor</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-donor-metric-eval-period">donor.metric_eval_period</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-donor-metric-threshold">donor.metric_threshold</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-attr-datasets">attr_datasets</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-class-attrdatasetconfig">Class: AttrDatasetConfig</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-snow-cover">snow_cover</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-algorithms">algorithms</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-algorithms-algo-general">algorithms.algo_general</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-algorithms-gower">algorithms.gower</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-algorithms-kmeans">algorithms.kmeans</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-algorithms-kmedoids">algorithms.kmedoids</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-algorithms-birch">algorithms.birch</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-algorithms-hdbscan">algorithms.hdbscan</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-output">output</a></p></li>
+<li><p><a class="reference internal" href="#parameter-regionalization-schemas-class-baseoutputconfig">Class: BaseOutputConfig</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#ngen-simulation">NGEN Simulation</a></p>
+<ul>
+<li><p><a class="reference internal" href="#ngen-simulation-example-file">Example File</a></p></li>
+<li><p><a class="reference internal" href="#ngen-simulation-schemas">Schemas</a></p>
+<ul>
+<li><p><a class="reference internal" href="#ngen-simulation-schemas-general">general</a></p></li>
+<li><p><a class="reference internal" href="#ngen-simulation-schemas-general-logging">general.logging</a></p></li>
+<li><p><a class="reference internal" href="#ngen-simulation-schemas-output">output</a></p></li>
+<li><p><a class="reference internal" href="#ngen-simulation-schemas-type-baseoutputconfig">Type: BaseOutputConfig</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#evaluation">Evaluation</a></p></li>
+</ul>
+</section>
+<section id="general-configuration">
+<span id="id1"></span><h2>General Configuration<a class="headerlink" href="#general-configuration" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">config_general.yaml</span></code>: General configurations (shared by formulation &amp; parameter regionalizations)</p>
+<section id="general-configuration-example-file">
+<span id="example-file"></span><h3>Example File<a class="headerlink" href="#general-configuration-example-file" title="Link to this heading">#</a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">general</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">run_name</span><span class="p">:</span><span class="w"> </span><span class="s">'test'</span><span class="w">     </span><span class="c1"># Name of the run, used to create output folders and files.</span>
+<span class="w">  </span><span class="nt">domain</span><span class="p">:</span><span class="w"> </span><span class="s">'conus'</span><span class="w">     </span><span class="c1"># Which National Water Model Domain this run uses.</span>
+<span class="w">  </span><span class="nt">vpu</span><span class="p">:</span><span class="w"> </span><span class="s">'03S'</span><span class="w">     </span><span class="c1"># Vector processing unit (VPU) to be processed within the domain. Valid VPUs for conus include 01,02,03N,03S,03W,04,05,06,07,08,09,10L,10U,11,12,13,14,15,16,17,18. Valid VPUs for ak, hi, prvi are 19, 20, 21, respectively.</span>
+<span class="w">  </span><span class="nt">n_procs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">     </span><span class="c1"># Number of processors to use for parallel processing. Set to -1 to use all available processors.</span>
+<span class="w">  </span><span class="nt">base_dir</span><span class="p">:</span><span class="w"> </span><span class="s">'~/run_region'</span><span class="w">     </span><span class="c1"># Path to base directory for input/output files.</span>
+<span class="w">  </span><span class="nt">static_data_dir</span><span class="p">:</span><span class="w"> </span><span class="s">'/ngencerf-app/nwm-region-mgr/data/inputs'</span><span class="w">     </span><span class="c1"># Path to static data directory containing hydrofabric and other static input files.</span>
+<span class="w">  </span><span class="nt">ngen_hydrofabric_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/region/hydrofabric/gpkg_vpu/vpu_03S.gpkg'</span><span class="w">     </span><span class="c1"># Path to NextGen hydrofabric file. Can be: 1) a single file path (Path or str), e.g., 'vpu_01.gpkg' or 2) a dictionary mapping VPU strings to file paths, e.g., {'01': 'vpu_01.gpkg'}.If providing a string with placeholders like {vpu}, they will be substituted accordingly and expanded to a dictionary mapping each VPU to its corresponding file. This file must include columns 'div_id', 'vpu_id' and 'geometry'.</span>
+<span class="w">  </span><span class="nt">gage_divide_cwt_file</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'{static_data_dir}/region/cwt_divide_gage/calib_gage_divide_{domain}.parquet'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># Path to CSV or parquet file with gage divide CWTs, with columns 'div_id' and 'gage_id'.</span>
+<span class="w">  </span><span class="nt">donor_gage_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/region/gages_nwm4_calib_all.csv'</span><span class="w">     </span><span class="c1"># Path to CSV file with donor gage information, including 'gage_id', 'longitude', and 'latitude'.</span>
+<span class="w">  </span><span class="nt">calval_stats_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/region/calval_stats/stat_calval_all_{domain}.parquet'</span><span class="w">     </span><span class="c1"># Path to CSV or parquet file with calibration/validation statistics for all calibration gages and formulations, e.g., 'stat_calval_all_conus.parquet', 'stat_calval_all_conus.csv'. Must include columns for 'gage_id', 'formulation', and relevant metrics to be used for formulation and parameter regionalization.</span>
+<span class="w">  </span><span class="nt">calib_param_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/region/pseudo_calib_params/sampled_params_{domain}.csv'</span><span class="w">     </span><span class="c1"># Path to CSV or parquet file containing calibrated parameters for all calibration gages and formulations in the domain. Must include columns for 'gage_id', 'formulation', and calibrated parameters.</span>
+<span class="w">  </span><span class="nt">approach_calib_basins</span><span class="p">:</span><span class="w"> </span><span class="s">'summary_score'</span><span class="w">     </span><span class="c1"># Strategy for assigning formulations to calibrated basins. Valid options are 'regionalization' (assign the formulation chosen for the region) or 'summary_score' (assign based on formulation summary scores for the calibrated basin).</span>
+<span class="w">  </span><span class="nt">id_col</span><span class="p">:</span><span class="w">     </span><span class="c1"># Dictionary mapping column names for unique identifiers in all applicable files.</span>
+<span class="w">    </span><span class="nt">divide</span><span class="p">:</span><span class="w"> </span><span class="s">'div_id'</span><span class="w">     </span><span class="c1"># Column name for divide (catchment) ID.</span>
+<span class="w">    </span><span class="nt">gage</span><span class="p">:</span><span class="w"> </span><span class="s">'gage_id'</span><span class="w">     </span><span class="c1"># Column name for gage (basin) ID.</span>
+<span class="w">    </span><span class="nt">huc12</span><span class="p">:</span><span class="w"> </span><span class="s">'huc_12'</span><span class="w">     </span><span class="c1"># Column name for HUC12 ID.</span>
+<span class="w">    </span><span class="nt">vpu</span><span class="p">:</span><span class="w"> </span><span class="s">'vpu_id'</span><span class="w">     </span><span class="c1"># Column name for VPU ID.</span>
+<span class="w">    </span><span class="nt">drainage_area</span><span class="p">:</span><span class="w"> </span><span class="s">'area_sqkm'</span><span class="w">     </span><span class="c1"># Column name for drainage area.</span>
+<span class="w">  </span><span class="nt">layer_name</span><span class="p">:</span><span class="w">     </span><span class="c1"># Dictionary mapping layer names for hydrofabric files. Identifies the layer in each hydrofabric file to be used during regionalization.</span>
+<span class="w">    </span><span class="nt">huc12</span><span class="p">:</span><span class="w"> </span><span class="s">'WBDSnapshot_National'</span><span class="w">     </span><span class="c1"># Layer name for HUC12 hydrofabric file.</span>
+<span class="w">    </span><span class="nt">ngen</span><span class="p">:</span><span class="w"> </span><span class="s">'divides'</span><span class="w">     </span><span class="c1"># Layer name for NextGen hydrofabric file.</span>
+<span class="w">  </span><span class="nt">logging</span><span class="p">:</span><span class="w">     </span><span class="c1"># Logging configuration for the application.</span>
+<span class="w">    </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="s">'info'</span><span class="w">     </span><span class="c1"># Logging level.</span>
+<span class="w">    </span><span class="nt">log_to_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to log to a file. If set to True, logging messages will be written to the specified log file, in addition to the console.</span>
+<span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="s">'logs/{run_name}.log'</span><span class="w">     </span><span class="c1"># Path to the log file. If not provided, logging will be written to console only.</span>
+</pre></div>
+</div>
+</section>
+<section id="general-configuration-schemas">
+<span id="schemas"></span><h3>Schemas<a class="headerlink" href="#general-configuration-schemas" title="Link to this heading">#</a></h3>
+<section id="general-configuration-schemas-general">
+<span id="general"></span><h4>general<a class="headerlink" href="#general-configuration-schemas-general" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">BaseGeneralConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>run_name</p></td>
+<td><p>str</p></td>
+<td><p>Name of the run, used to create output folders and files.</p></td>
+<td><p>test</p></td>
+<td><p>test</p></td>
+</tr>
+<tr class="row-odd"><td><p>domain</p></td>
+<td><p>str = conus | ak | hi | prvi</p></td>
+<td><p>Which National Water Model Domain this run uses.</p></td>
+<td><p>conus</p></td>
+<td><p>conus</p></td>
+</tr>
+<tr class="row-even"><td><p>vpu</p></td>
+<td><p>str</p></td>
+<td><p>Vector processing unit (VPU) to be processed within the domain. Valid VPUs for conus include 01,02,03N,03S,03W,04,05,06,07,08,09,10L,10U,11,12,13,14,15,16,17,18. Valid VPUs for ak, hi, prvi are 19, 20, 21, respectively.</p></td>
+<td><p>03S</p></td>
+<td><p>03S</p></td>
+</tr>
+<tr class="row-odd"><td><p>n_procs</p></td>
+<td><p>int</p></td>
+<td><p>Number of processors to use for parallel processing. Set to -1 to use all available processors.</p></td>
+<td><p>-1</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>base_dir</p></td>
+<td><p>str</p></td>
+<td><p>Path to base directory for input/output files.</p></td>
+<td><p>None</p></td>
+<td><p>~/run_region</p></td>
+</tr>
+<tr class="row-odd"><td><p>static_data_dir</p></td>
+<td><p>str</p></td>
+<td><p>Path to static data directory containing hydrofabric and other static input files.</p></td>
+<td><p>None</p></td>
+<td><p>/ngencerf-app/nwm-region-mgr/data/inputs</p></td>
+</tr>
+<tr class="row-even"><td><p>ngen_hydrofabric_file</p></td>
+<td><p>Path | str | dict[str, Path] | dict[str, str]</p></td>
+<td><p>Path to NextGen hydrofabric file. Can be: 1) a single file path (Path or str), e.g., ‘vpu_01.gpkg’ or 2) a dictionary mapping VPU strings to file paths, e.g., {‘01’: ‘vpu_01.gpkg’}.If providing a string with placeholders like {vpu}, they will be substituted accordingly and expanded to a dictionary mapping each VPU to its corresponding file. This file must include columns ‘div_id’, ‘vpu_id’ and ‘geometry’.</p></td>
+<td><p>None</p></td>
+<td><p>{static_data_dir}/region/hydrofabric/gpkg_vpu/vpu_03S.gpkg</p></td>
+</tr>
+<tr class="row-odd"><td><p>gage_divide_cwt_file</p></td>
+<td><p>Path | str</p></td>
+<td><p>Path to CSV or parquet file with gage divide CWTs, with columns ‘div_id’ and ‘gage_id’.</p></td>
+<td><p>None</p></td>
+<td><p>[‘{static_data_dir}/region/cwt_divide_gage/calib_gage_divide_{domain}.parquet’]</p></td>
+</tr>
+<tr class="row-even"><td><p>donor_gage_file</p></td>
+<td><p>Path | str</p></td>
+<td><p>Path to CSV file with donor gage information, including ‘gage_id’, ‘longitude’, and ‘latitude’.</p></td>
+<td><p>None</p></td>
+<td><p>{static_data_dir}/region/gages_nwm4_calib_all.csv</p></td>
+</tr>
+<tr class="row-odd"><td><p>calval_stats_file</p></td>
+<td><p>Path | str</p></td>
+<td><p>Path to CSV or parquet file with calibration/validation statistics for all calibration gages and formulations, e.g., ‘stat_calval_all_conus.parquet’, ‘stat_calval_all_conus.csv’. Must include columns for ‘gage_id’, ‘formulation’, and relevant metrics to be used for formulation and parameter regionalization.</p></td>
+<td><p>None</p></td>
+<td><p>{static_data_dir}/region/calval_stats/stat_calval_all_{domain}.parquet</p></td>
+</tr>
+<tr class="row-even"><td><p>calib_param_file</p></td>
+<td><p>Path | str</p></td>
+<td><p>Path to CSV or parquet file containing calibrated parameters for all calibration gages and formulations in the domain. Must include columns for ‘gage_id’, ‘formulation’, and calibrated parameters.</p></td>
+<td><p>None</p></td>
+<td><p>{static_data_dir}/region/pseudo_calib_params/sampled_params_{domain}.csv</p></td>
+</tr>
+<tr class="row-odd"><td><p>approach_calib_basins</p></td>
+<td><p>str = regionalization | summary_score</p></td>
+<td><p>Strategy for assigning formulations to calibrated basins. Valid options are ‘regionalization’ (assign the formulation chosen for the region) or ‘summary_score’ (assign based on formulation summary scores for the calibrated basin).</p></td>
+<td><p>summary_score</p></td>
+<td><p>summary_score</p></td>
+</tr>
+<tr class="row-even"><td><p>id_col</p></td>
+<td><p>FieldCrosswalk</p></td>
+<td><p>Dictionary mapping column names for unique identifiers in all applicable files.</p></td>
+<td><p>divide=’div_id’ gage=’gage_id’ huc12=’huc_12’ vpu=’vpu_id’ drainage_area=’area_sqkm’</p></td>
+<td><p>{‘divide’: ‘div_id’, ‘gage’: ‘gage_id’, ‘huc12’: ‘huc_12’, ‘vpu’: ‘vpu_id’, ‘drainage_area’: ‘area_sqkm’}</p></td>
+</tr>
+<tr class="row-odd"><td><p>layer_name</p></td>
+<td><p>LayerCrosswalk</p></td>
+<td><p>Dictionary mapping layer names for hydrofabric files. Identifies the layer in each hydrofabric file to be used during regionalization.</p></td>
+<td><p>huc12=’WBDSnapshot_National’ ngen=’divides’</p></td>
+<td><p>{‘huc12’: ‘WBDSnapshot_National’, ‘ngen’: ‘divides’}</p></td>
+</tr>
+<tr class="row-even"><td><p>logging</p></td>
+<td><p>LoggingConfig</p></td>
+<td><p>Logging configuration for the application.</p></td>
+<td><p>level=’info’ log_to_file=False file=None</p></td>
+<td><p>{‘level’: ‘info’, ‘log_to_file’: True, ‘file’: ‘logs/{run_name}.log’}</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="general-configuration-schemas-id-col">
+<span id="id-col"></span><h4>id_col<a class="headerlink" href="#general-configuration-schemas-id-col" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">FieldCrosswalk</span></code>. Inherits <code class="docutils literal notranslate"><span class="pre">PydanticDictLike</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>divide</p></td>
+<td><p>str</p></td>
+<td><p>Column name for divide (catchment) ID.</p></td>
+<td><p>div_id</p></td>
+<td><p>div_id</p></td>
+</tr>
+<tr class="row-odd"><td><p>gage</p></td>
+<td><p>str</p></td>
+<td><p>Column name for gage (basin) ID.</p></td>
+<td><p>gage_id</p></td>
+<td><p>gage_id</p></td>
+</tr>
+<tr class="row-even"><td><p>huc12</p></td>
+<td><p>str</p></td>
+<td><p>Column name for HUC12 ID.</p></td>
+<td><p>huc_12</p></td>
+<td><p>huc_12</p></td>
+</tr>
+<tr class="row-odd"><td><p>vpu</p></td>
+<td><p>str</p></td>
+<td><p>Column name for VPU ID.</p></td>
+<td><p>vpu_id</p></td>
+<td><p>vpu_id</p></td>
+</tr>
+<tr class="row-even"><td><p>drainage_area</p></td>
+<td><p>str</p></td>
+<td><p>Column name for drainage area.</p></td>
+<td><p>area_sqkm</p></td>
+<td><p>area_sqkm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="general-configuration-schemas-layer-name">
+<span id="layer-name"></span><h4>layer_name<a class="headerlink" href="#general-configuration-schemas-layer-name" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">LayerCrosswalk</span></code>. Inherits <code class="docutils literal notranslate"><span class="pre">PydanticDictLike</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>huc12</p></td>
+<td><p>str</p></td>
+<td><p>Layer name for HUC12 hydrofabric file.</p></td>
+<td><p>WBDSnapshot_National</p></td>
+<td><p>WBDSnapshot_National</p></td>
+</tr>
+<tr class="row-odd"><td><p>ngen</p></td>
+<td><p>str</p></td>
+<td><p>Layer name for NextGen hydrofabric file.</p></td>
+<td><p>divides</p></td>
+<td><p>divides</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="general-configuration-schemas-logging">
+<span id="logging"></span><h4>logging<a class="headerlink" href="#general-configuration-schemas-logging" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">LoggingConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>level</p></td>
+<td><p>str = debug | info | warning | error | critical</p></td>
+<td><p>Logging level.</p></td>
+<td><p>info</p></td>
+<td><p>debug</p></td>
+</tr>
+<tr class="row-odd"><td><p>log_to_file</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to log to a file. If set to True, logging messages will be written to the specified log file, in addition to the console.</p></td>
+<td><p>False</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>file</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Path to the log file. If not provided, logging will be written to console only.</p></td>
+<td><p>None</p></td>
+<td><p>logfile.log</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+<section id="formulation-regionalization">
+<span id="id2"></span><h2>Formulation Regionalization<a class="headerlink" href="#formulation-regionalization" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">config_formreg.yaml</span></code>: specific configurations for formulation regionalization (formreg)</p>
+<section id="formulation-regionalization-example-file">
+<span id="id3"></span><h3>Example File<a class="headerlink" href="#formulation-regionalization-example-file" title="Link to this heading">#</a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">general</span><span class="p">:</span><span class="w">     </span><span class="c1"># General settings for formulation regionalization</span>
+<span class="w">  </span><span class="nt">logging</span><span class="p">:</span><span class="w">     </span><span class="c1"># Logging configuration for the application.</span>
+<span class="w">    </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="s">'info'</span><span class="w">     </span><span class="c1"># Logging level.</span>
+<span class="w">    </span><span class="nt">log_to_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to log to a file. If set to True, logging messages will be written to the specified log file, in addition to the console.</span>
+<span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="s">'logs/{run_name}.log'</span><span class="w">     </span><span class="c1"># Path to the log file. If not provided, logging will be written to console only.</span>
+<span class="w">  </span><span class="nt">huc12_hydrofabric_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/region/NHDPlusV21/NHDPlusNationalData/NationalWBDSnapshot.gdb'</span><span class="w">     </span><span class="c1"># Path to HUC12 hydrofabric file containing HUC12 polygons for spatial discretization.</span>
+<span class="w">  </span><span class="nt">divide_huc12_cwt_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/region/cwt_divide_huc12/cwt_divide_huc12_{domain}.csv'</span><span class="w">     </span><span class="c1"># Path to crosswalk file between HUC12 basins and NextGen catchments, with columns 'div_id' and 'huc_12'.</span>
+<span class="w">  </span><span class="nt">calib_basins_only</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span><span class="w">     </span><span class="c1"># Whether to run formulation selection only for calibrated basins (based on summary score). Set to True to limit formulation selection to calibrated basins only; in such cases, parameter regionalization for uncalibrated catchments will not consider preferred formulations.</span>
+<span class="w">  </span><span class="nt">formulation_to_include</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'noah-owp-modular</span><span class="nv"> </span><span class="s">cfe-x</span><span class="nv"> </span><span class="s">t-route'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'noah-owp-modular</span><span class="nv"> </span><span class="s">ueb</span><span class="nv"> </span><span class="s">cfe-x</span><span class="nv"> </span><span class="s">t-route'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># List of formulations to consider. If None, all available formulations are considered.  If 'all', all formulations are included.</span>
+<span class="w">  </span><span class="nt">formulation_to_exclude</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'noah-owp-modular</span><span class="nv"> </span><span class="s">cfe-s</span><span class="nv"> </span><span class="s">t-route'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># List of formulations to exclude. If None, no formulations are excluded from available options.</span>
+<span class="w">  </span><span class="nt">consider_cost</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span><span class="w">     </span><span class="c1"># Whether to consider computational costs of formulations in the regionalization process.</span>
+<span class="nt">spatial_unit</span><span class="p">:</span><span class="w">     </span><span class="c1"># Spatial discretization settings for formulation regionalization.</span>
+<span class="w">  </span><span class="nt">huc_level</span><span class="p">:</span><span class="w"> </span><span class="s">'huc8'</span><span class="w">     </span><span class="c1"># USGS HUC level used for spatial discretization (e.g., 'huc8'). Valid options are HUC2, HUC4, HUC6, HUC8, HUC10, and HUC12.A single formulation is selected per spatial unit given the spatial discretization level. Accepted formats: 'huc8', 'HUC8', 'huc-8'.</span>
+<span class="w">  </span><span class="nt">nmin_calib_basin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span><span class="w">     </span><span class="c1"># Minimum number of calibration basins required per spatial unit for valid formulation selection.</span>
+<span class="w">  </span><span class="nt">basin_fill_method</span><span class="p">:</span><span class="w"> </span><span class="s">'upscaling'</span><span class="w">     </span><span class="c1"># Method to handle spatial units with too few calibration basins. Options: 'upscaling' (by upscaling to a coarser spatial unit), and 'nearest-neighbor' (by pooling basins from neighboring units).</span>
+<span class="w">  </span><span class="nt">best_formulation</span><span class="p">:</span><span class="w">     </span><span class="c1"># Strategy to determine the best formulation for each spatial unit.</span>
+<span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">'total_score'</span><span class="w">     </span><span class="c1"># Method to determine the best formulation, options: 'total_score', 'average_score', which selects the formulation with the highest total or average summary score across all subdivisions (e.g., basins or divides as specified by the 'type' field), respectively.</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">'divide'</span><span class="w">     </span><span class="c1"># Type of subdivision to use for computing total or average score, options: 'basin', 'divide'.</span>
+<span class="w">    </span><span class="nt">tolerance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span><span class="w">     </span><span class="c1"># Tolerance (on scale of 0.0 to 1.0) for the summary score. Formulations within this tolerance of the best score are considered equally good.</span>
+<span class="nt">summary_score</span><span class="p">:</span><span class="w">     </span><span class="c1"># Summary score computation configuration for formulation regionalization.</span>
+<span class="w">  </span><span class="nt">metric_eval_period</span><span class="p">:</span><span class="w">     </span><span class="c1"># Evaluation period of metrics to be used for screening donors.</span>
+<span class="w">    </span><span class="nt">col_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evalPeriod</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valid</span>
+<span class="w">  </span><span class="nt">metrics</span><span class="p">:</span><span class="w">     </span><span class="c1"># Dictionary of metrics used in the summary score, keyed by metric name. Metric names must match columns in the calibration/validation stats file (case sensitive). Weights must sum to 1.0. Refer to schema of MetricConfig for individual metric settings.</span>
+<span class="w">    </span><span class="nt">cor</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">upper</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">lower</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-0.5</span>
+<span class="w">      </span><span class="nt">orientation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">positive</span>
+<span class="w">      </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<span class="w">    </span><span class="nt">kge</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">upper</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">lower</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-0.5</span>
+<span class="w">      </span><span class="nt">orientation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">positive</span>
+<span class="w">      </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<span class="nt">formulation_cost</span><span class="p">:</span><span class="w">     </span><span class="c1"># Computational cost configuration for each formulation.</span>
+<span class="w">  </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/region/formulation_costs_secs_per_catchment.csv'</span><span class="w">     </span><span class="c1"># Path to CSV file with formulation costs. If provided, costs will be read from this file.</span>
+<span class="w">  </span><span class="nt">costs</span><span class="p">:</span><span class="w">     </span><span class="c1"># Dictionary of formulation costs, keyed by formulation name. If `file` is provided, this is ignored.</span>
+<span class="w">    </span><span class="nt">noah-owp-modular ueb cfe-x t-route</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">    </span><span class="nt">noah-owp-modular snow-17 sac-sma t-route</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="nt">output</span><span class="p">:</span><span class="w">     </span><span class="c1"># Output configuration for formulation regionalization.</span>
+<span class="w">  </span><span class="nt">formulation</span><span class="p">:</span><span class="w">     </span><span class="c1"># Output configurations for the selected formulations.</span>
+<span class="w">    </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to save output files</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/formulations'</span><span class="w">     </span><span class="c1"># Path to save output file or files. If a directory, the 'stem' and 'format' must be specified.</span>
+<span class="w">    </span><span class="nt">stem</span><span class="p">:</span><span class="w"> </span><span class="s">'form_{domain}_vpu{vpu}'</span><span class="w">     </span><span class="c1"># File stem for output files, used to create unique file names based on the path.</span>
+<span class="w">    </span><span class="nt">stem_suffix</span><span class="p">:</span><span class="w"> </span><span class="s">'_pars'</span><span class="w">     </span><span class="c1"># Suffix for the file stem, used to create unique file names based on the path for specific needs.</span>
+<span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="s">'parquet'</span><span class="w">     </span><span class="c1"># File format for output files, e.g., 'parquet', 'csv', 'yaml'. If not specified, the path must be a file.</span>
+<span class="w">    </span><span class="nt">plots</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for output plots, if applicable.</span>
+<span class="w">      </span><span class="nt">spatial_map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">      </span><span class="nt">histogram</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">    </span><span class="nt">plot_path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/formulations/plots'</span><span class="w">     </span><span class="c1"># Path to save output plots, if applicable. If not specified, plots will be saved in a subfolder 'plots' in the defined output path.</span>
+<span class="w">  </span><span class="nt">config_final</span><span class="p">:</span><span class="w">     </span><span class="c1"># Output configuration for the final configuration file after processing, with placeholders resolved.</span>
+<span class="w">    </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to save output files</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/config_formreg_final.yaml'</span><span class="w">     </span><span class="c1"># Path to save output file or files. If a directory, the 'stem' and 'format' must be specified.</span>
+<span class="w">  </span><span class="nt">summary_score</span><span class="p">:</span><span class="w">     </span><span class="c1"># Output configurations for the summary score.</span>
+<span class="w">    </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to save output files</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/summary_score'</span><span class="w">     </span><span class="c1"># Path to save output file or files. If a directory, the 'stem' and 'format' must be specified.</span>
+<span class="w">    </span><span class="nt">stem</span><span class="p">:</span><span class="w"> </span><span class="s">'score_{domain}_vpu{vpu}'</span><span class="w">     </span><span class="c1"># File stem for output files, used to create unique file names based on the path.</span>
+<span class="w">    </span><span class="nt">stem_suffix</span><span class="p">:</span><span class="w"> </span><span class="s">'_all_gages'</span><span class="w">     </span><span class="c1"># Suffix for the file stem, used to create unique file names based on the path for specific needs.</span>
+<span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="s">'parquet'</span><span class="w">     </span><span class="c1"># File format for output files, e.g., 'parquet', 'csv', 'yaml'. If not specified, the path must be a file.</span>
+<span class="w">    </span><span class="nt">plots</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for output plots, if applicable.</span>
+<span class="w">      </span><span class="nt">histogram</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">      </span><span class="nt">spatial_map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">    </span><span class="nt">plot_path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/summary_score/plots'</span><span class="w">     </span><span class="c1"># Path to save output plots, if applicable. If not specified, plots will be saved in a subfolder 'plots' in the defined output path.</span>
+</pre></div>
+</div>
+</section>
+<section id="formulation-regionalization-schemas">
+<span id="id4"></span><h3>Schemas<a class="headerlink" href="#formulation-regionalization-schemas" title="Link to this heading">#</a></h3>
+<section id="formulation-regionalization-schemas-general">
+<span id="id5"></span><h4>general<a class="headerlink" href="#formulation-regionalization-schemas-general" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">FormulationGeneralSettings</span></code>. Inherits <code class="docutils literal notranslate"><span class="pre">BaseGeneralConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>huc12_hydrofabric_file</p></td>
+<td><p>str | Path | NoneType</p></td>
+<td><p>Path to HUC12 hydrofabric file containing HUC12 polygons for spatial discretization.</p></td>
+<td><p>None</p></td>
+<td><p>{static_data_dir}/region/NHDPlusV21/NHDPlusNationalData/NationalWBDSnapshot.gdb</p></td>
+</tr>
+<tr class="row-odd"><td><p>divide_huc12_cwt_file</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Path to crosswalk file between HUC12 basins and NextGen catchments, with columns ‘div_id’ and ‘huc_12’.</p></td>
+<td><p>None</p></td>
+<td><p>{static_data_dir}/region/cwt_divide_huc12/cwt_divide_huc12_{domain}.csv</p></td>
+</tr>
+<tr class="row-even"><td><p>calib_basins_only</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to run formulation selection only for calibrated basins (based on summary score). Set to True to limit formulation selection to calibrated basins only; in such cases, parameter regionalization for uncalibrated catchments will not consider preferred formulations.</p></td>
+<td><p>False</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-odd"><td><p>formulation_to_include</p></td>
+<td><p>list[str] | NoneType</p></td>
+<td><p>List of formulations to consider. If None, all available formulations are considered.  If ‘all’, all formulations are included.</p></td>
+<td><p>None</p></td>
+<td><p>[‘noah-owp-modular cfe-x t-route’, ‘noah-owp-modular ueb cfe-x t-route’]</p></td>
+</tr>
+<tr class="row-even"><td><p>formulation_to_exclude</p></td>
+<td><p>list[str] | NoneType</p></td>
+<td><p>List of formulations to exclude. If None, no formulations are excluded from available options.</p></td>
+<td><p>None</p></td>
+<td><p>[‘noah-owp-modular cfe-s t-route’]</p></td>
+</tr>
+<tr class="row-odd"><td><p>consider_cost</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to consider computational costs of formulations in the regionalization process.</p></td>
+<td><p>True</p></td>
+<td><p>False</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="formulation-regionalization-schemas-general-logging">
+<span id="general-logging"></span><h4>general.logging<a class="headerlink" href="#formulation-regionalization-schemas-general-logging" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">LoggingConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>level</p></td>
+<td><p>str = debug | info | warning | error | critical</p></td>
+<td><p>Logging level.</p></td>
+<td><p>info</p></td>
+<td><p>debug</p></td>
+</tr>
+<tr class="row-odd"><td><p>log_to_file</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to log to a file. If set to True, logging messages will be written to the specified log file, in addition to the console.</p></td>
+<td><p>False</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>file</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Path to the log file. If not provided, logging will be written to console only.</p></td>
+<td><p>None</p></td>
+<td><p>logfile.log</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="formulation-regionalization-schemas-spatial-unit">
+<span id="spatial-unit"></span><h4>spatial_unit<a class="headerlink" href="#formulation-regionalization-schemas-spatial-unit" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">FormulationSpatialUnitConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>huc_level</p></td>
+<td><p>str</p></td>
+<td><p>USGS HUC level used for spatial discretization (e.g., ‘huc8’). Valid options are HUC2, HUC4, HUC6, HUC8, HUC10, and HUC12.A single formulation is selected per spatial unit given the spatial discretization level. Accepted formats: ‘huc8’, ‘HUC8’, ‘huc-8’.</p></td>
+<td><p>huc8</p></td>
+<td><p>huc8</p></td>
+</tr>
+<tr class="row-odd"><td><p>nmin_calib_basin</p></td>
+<td><p>int</p></td>
+<td><p>Minimum number of calibration basins required per spatial unit for valid formulation selection.</p></td>
+<td><p>3</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>basin_fill_method</p></td>
+<td><p>str = upscaling | nearest-neighbor</p></td>
+<td><p>Method to handle spatial units with too few calibration basins. Options: ‘upscaling’ (by upscaling to a coarser spatial unit), and ‘nearest-neighbor’ (by pooling basins from neighboring units).</p></td>
+<td><p>upscaling</p></td>
+<td><p>upscaling</p></td>
+</tr>
+<tr class="row-odd"><td><p>best_formulation</p></td>
+<td><p>BestFormulation</p></td>
+<td><p>Strategy to determine the best formulation for each spatial unit.</p></td>
+<td><p><factory></p></td>
+<td><p>{‘method’: ‘total_score’, ‘type’: ‘divide’, ‘tolerance’: 0.05}</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="formulation-regionalization-schemas-spatial-unit-best-formulation">
+<span id="spatial-unit-best-formulation"></span><h4>spatial_unit.best_formulation<a class="headerlink" href="#formulation-regionalization-schemas-spatial-unit-best-formulation" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">BestFormulation</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>method</p></td>
+<td><p>str = total_score | average_score</p></td>
+<td><p>Method to determine the best formulation, options: ‘total_score’, ‘average_score’, which selects the formulation with the highest total or average summary score across all subdivisions (e.g., basins or divides as specified by the ‘type’ field), respectively.</p></td>
+<td><p>total_score</p></td>
+<td><p>total_score</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>str = basin | divide</p></td>
+<td><p>Type of subdivision to use for computing total or average score, options: ‘basin’, ‘divide’.</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>basin</p></td>
+</tr>
+<tr class="row-even"><td><p>tolerance</p></td>
+<td><p>float</p></td>
+<td><p>Tolerance (on scale of 0.0 to 1.0) for the summary score. Formulations within this tolerance of the best score are considered equally good.</p></td>
+<td><p>0.05</p></td>
+<td><p>0.05</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="formulation-regionalization-schemas-summary-score">
+<span id="summary-score"></span><h4>summary_score<a class="headerlink" href="#formulation-regionalization-schemas-summary-score" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">FormulationSummaryScoreConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>metric_eval_period</p></td>
+<td><p>MetricEvalPeriod | NoneType</p></td>
+<td><p>Evaluation period of metrics to be used for screening donors.</p></td>
+<td><p>None</p></td>
+<td><p>{‘col_name’: ‘evalPeriod’, ‘value’: ‘valid’}</p></td>
+</tr>
+<tr class="row-odd"><td><p>metrics</p></td>
+<td><p>dict[str, MetricConfig]</p></td>
+<td><p>Dictionary of metrics used in the summary score, keyed by metric name. Metric names must match columns in the calibration/validation stats file (case sensitive). Weights must sum to 1.0. Refer to schema of MetricConfig for individual metric settings.</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>{‘cor’: {‘upper’: 1.0, ‘lower’: -0.5, ‘orientation’: ‘positive’, ‘weight’: 0.5}, ‘kge’: {‘upper’: 1.0, ‘lower’: -0.5, ‘orientation’: ‘positive’, ‘weight’: 0.5}}</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="formulation-regionalization-schemas-summary-score-metric-eval-period">
+<span id="summary-score-metric-eval-period"></span><h4>summary_score.metric_eval_period<a class="headerlink" href="#formulation-regionalization-schemas-summary-score-metric-eval-period" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">MetricEvalPeriod</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>col_name</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Name of the column in the donor stats file that contains the evaluation period. No filtering by evaluation period if None.</p></td>
+<td><p>None</p></td>
+<td><p>evalPeriod</p></td>
+</tr>
+<tr class="row-odd"><td><p>value</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Value of the evaluation period to filter donor stats. No filtering by evaluation period if None.</p></td>
+<td><p>None</p></td>
+<td><p>full</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="formulation-regionalization-schemas-summary-score-metrics">
+<span id="summary-score-metrics"></span><h4>summary_score.metrics<a class="headerlink" href="#formulation-regionalization-schemas-summary-score-metrics" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">MetricConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>upper</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Upper bound for scaling and normalization, must be greater than lower bound.</p></td>
+<td><p>None</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>lower</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Lower bound for scaling and normalization, must be less than upper bound.</p></td>
+<td><p>None</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>orientation</p></td>
+<td><p>str = positive | negative</p></td>
+<td><p>Orientation of the metric, either ‘positive’ or ‘negative’.</p></td>
+<td><p>positive</p></td>
+<td><p>positive</p></td>
+</tr>
+<tr class="row-odd"><td><p>weight</p></td>
+<td><p>float</p></td>
+<td><p>Weight of the metric in the summary score, must be between 0.0 and 1.0. If 0.0, the metric is ignored.</p></td>
+<td><p>0.0</p></td>
+<td><p>0.25</p></td>
+</tr>
+<tr class="row-even"><td><p>absolute</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to use the absolute value of the metric (e.g., for bias) for normalization.</p></td>
+<td><p>False</p></td>
+<td><p>False</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="formulation-regionalization-schemas-formulation-cost">
+<span id="formulation-cost"></span><h4>formulation_cost<a class="headerlink" href="#formulation-regionalization-schemas-formulation-cost" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">FormulationCostConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>file</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Path to CSV file with formulation costs. If provided, costs will be read from this file.</p></td>
+<td><p>None</p></td>
+<td><p>{static_data_dir}/region/formulation_costs_secs_per_catchment.csv</p></td>
+</tr>
+<tr class="row-odd"><td><p>costs</p></td>
+<td><p>dict[str, float] | NoneType</p></td>
+<td><p>Dictionary of formulation costs, keyed by formulation name. If <code class="docutils literal notranslate"><span class="pre">file</span></code> is provided, this is ignored.</p></td>
+<td><p>None</p></td>
+<td><p>{‘noah-owp-modular ueb cfe-x t-route’: 10, ‘noah-owp-modular snow-17 sac-sma t-route’: 5}</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="formulation-regionalization-schemas-output">
+<span id="output"></span><h4>output<a class="headerlink" href="#formulation-regionalization-schemas-output" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">FormulationOutputConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>formulation</p></td>
+<td><p>BaseOutputConfig</p></td>
+<td><p>Output configurations for the selected formulations.</p></td>
+<td><p>save=True path=None stem=None stem_suffix=None format=None plots=None plot_path=’None/plots’</p></td>
+<td><p>{‘save’: True, ‘path’: ‘{base_dir}/outputs/{run_name}/formulations’, ‘stem’: ‘form_{domain}_vpu{vpu}’, ‘stem_suffix’: ‘_pars’, ‘format’: ‘parquet’, ‘plots’: {‘spatial_map’: True, ‘histogram’: True}, ‘plot_path’: ‘{base_dir}/outputs/{run_name}/formulations/plots’}</p></td>
+</tr>
+<tr class="row-odd"><td><p>config_final</p></td>
+<td><p>BaseOutputConfig</p></td>
+<td><p>Output configuration for the final configuration file after processing, with placeholders resolved.</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>{‘save’: True, ‘path’: ‘{base_dir}/outputs/{run_name}/config_formreg_final.yaml’}</p></td>
+</tr>
+<tr class="row-even"><td><p>summary_score</p></td>
+<td><p>BaseOutputConfig</p></td>
+<td><p>Output configurations for the summary score.</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>{‘save’: True, ‘path’: ‘{base_dir}/outputs/{run_name}/summary_score’, ‘stem’: ‘score_{domain}_vpu{vpu}’, ‘stem_suffix’: ‘_all_gages’, ‘format’: ‘parquet’, ‘plots’: {‘histogram’: True, ‘spatial_map’: True}, ‘plot_path’: ‘{base_dir}/outputs/{run_name}/summary_score/plots’}</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="formulation-regionalization-schemas-type-baseoutputconfig">
+<span id="type-baseoutputconfig"></span><h4>Type: BaseOutputConfig<a class="headerlink" href="#formulation-regionalization-schemas-type-baseoutputconfig" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">BaseOutputConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>save</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to save output files</p></td>
+<td><p>True</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>path</p></td>
+<td><p>Path | str</p></td>
+<td><p>Path to save output file or files. If a directory, the ‘stem’ and ‘format’ must be specified.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>stem</p></td>
+<td><p>str | dict[str, str] | NoneType</p></td>
+<td><p>File stem for output files, used to create unique file names based on the path.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-odd"><td><p>stem_suffix</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Suffix for the file stem, used to create unique file names based on the path for specific needs.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>format</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>File format for output files, e.g., ‘parquet’, ‘csv’, ‘yaml’. If not specified, the path must be a file.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-odd"><td><p>plots</p></td>
+<td><p>dict[str, Any] | NoneType</p></td>
+<td><p>Configuration for output plots, if applicable.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>plot_path</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Path to save output plots, if applicable. If not specified, plots will be saved in a subfolder ‘plots’ in the defined output path.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+<section id="parameter-regionalization">
+<span id="id6"></span><h2>Parameter Regionalization<a class="headerlink" href="#parameter-regionalization" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">config_parreg.yaml</span></code>: specific configurations for parameter regionalization (parreg)</p>
+<section id="parameter-regionalization-example-file">
+<span id="id7"></span><h3>Example File<a class="headerlink" href="#parameter-regionalization-example-file" title="Link to this heading">#</a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">general</span><span class="p">:</span><span class="w">     </span><span class="c1"># General configuration settings specific to parameter regionalization.</span>
+<span class="w">  </span><span class="nt">logging</span><span class="p">:</span><span class="w">     </span><span class="c1"># Logging configuration for the application.</span>
+<span class="w">    </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="s">'info'</span><span class="w">     </span><span class="c1"># Logging level.</span>
+<span class="w">    </span><span class="nt">log_to_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to log to a file. If set to True, logging messages will be written to the specified log file, in addition to the console.</span>
+<span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="s">'logs/{run_name}.log'</span><span class="w">     </span><span class="c1"># Path to the log file. If not provided, logging will be written to console only.</span>
+<span class="w">  </span><span class="nt">attr_dataset_list</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'ngen'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'streamcat'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># List of attribute dataset names to use. Valid options include 'ngen', 'hlr', 'streamcat', 'hydroatlas'.</span>
+<span class="w">  </span><span class="nt">algorithm_list</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'gower'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'kmeans'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># Algorithms to use. Valid options ('gower', 'urf', 'kmeans', 'kmedoids', 'hdbscan', 'birch', 'proximity').</span>
+<span class="w">  </span><span class="nt">manual_pairings_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/region/manual_pairings/manual_pairs_{vpu}.csv'</span><span class="w">     </span><span class="c1"># Path to the manual pairings file. If provided, this file will be used to specify manual donor-receiver pairings, overriding the algorithmic selections.</span>
+<span class="nt">donor</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for donor selection.</span>
+<span class="w">  </span><span class="nt">buffer_km</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100.0</span><span class="w">     </span><span class="c1"># Size of buffer (in km) around current VPU to identify qualified donors.</span>
+<span class="w">  </span><span class="nt">metric_eval_period</span><span class="p">:</span><span class="w">     </span><span class="c1"># Evaluation period of metrics to be used for screening donors.</span>
+<span class="w">    </span><span class="nt">col_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eval_period</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">full</span>
+<span class="w">  </span><span class="nt">metric_threshold</span><span class="p">:</span><span class="w">     </span><span class="c1"># Dictionary of metric thresholds to be used for screening donors. Each key is a metric name, and metric names must match columns in the calibration/validation stats file (case sensitive). The value is a MetricThreshold object specifying the min, max, and absolute settings. Refer to schema of MetricThreshold for details.</span>
+<span class="w">    </span><span class="nt">cor</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">min</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">      </span><span class="nt">max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">None</span>
+<span class="w">      </span><span class="nt">absolute</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="w">    </span><span class="nt">kge</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">min</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+<span class="w">      </span><span class="nt">max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">None</span>
+<span class="w">      </span><span class="nt">absolute</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span>
+<span class="nt">attr_datasets</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for attribute datasets available for use in regionalization.</span>
+<span class="w">  </span><span class="nt">ngen</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for NGEN attribute dataset.(https://lynker-spatial.s3-us-west-2.amazonaws.com/hydrofabric/v2.2/hfv2.2-data_model.html).</span>
+<span class="w">    </span><span class="nt">attr_select_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/inputs/attr_config/attr_selection_ngen.csv'</span><span class="w">     </span><span class="c1"># Path to file where selection of attributes to use during regionalization may be found.</span>
+<span class="w">    </span><span class="nt">attr_data_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/inputs/attr_datasets/ngen/attr_ngen_{domain}.parquet'</span><span class="w">     </span><span class="c1"># Path to file where attribute data may be found.</span>
+<span class="w">    </span><span class="nt">base_attr_list</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'elevation'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'slope'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'aspect'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># Small list of basic attributes during a 2nd round of pairing if no donor is found using the full set of selected attributes during the first round.</span>
+<span class="w">  </span><span class="nt">hlr</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for Hydrologic Landscape Regions (HLR) attribute dataset (https://www.usgs.gov/publications/hydrologic-landscape-regions-united-states).</span>
+<span class="w">    </span><span class="nt">attr_select_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/inputs/attr_config/attr_selection_hlr.csv'</span><span class="w">     </span><span class="c1"># Path to file where selection of attributes to use during regionalization may be found.</span>
+<span class="w">    </span><span class="nt">attr_data_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/inputs/attr_datasets/hlr/attr_hlr_{domain}.parquet'</span><span class="w">     </span><span class="c1"># Path to file where attribute data may be found.</span>
+<span class="w">    </span><span class="nt">base_attr_list</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'PPT'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'SAND'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># Small list of basic attributes during a 2nd round of pairing if no donor is found using the full set of selected attributes during the first round.</span>
+<span class="w">  </span><span class="nt">streamcat</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for StreamCat attribute dataset (https://www.epa.gov/national-aquatic-resource-surveys/streamcat-dataset).</span>
+<span class="w">    </span><span class="nt">attr_select_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/inputs/attr_config/attr_selection_streamcat.csv'</span><span class="w">     </span><span class="c1"># Path to file where selection of attributes to use during regionalization may be found.</span>
+<span class="w">    </span><span class="nt">attr_data_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/inputs/attr_datasets/streamcat/attr_streamcat_{domain}.parquet'</span><span class="w">     </span><span class="c1"># Path to file where attribute data may be found.</span>
+<span class="w">    </span><span class="nt">base_attr_list</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'Precip_Minus_EVT'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'Elev'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'BFI'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># Small list of basic attributes during a 2nd round of pairing if no donor is found using the full set of selected attributes during the first round.</span>
+<span class="w">  </span><span class="nt">hydroatlas</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for HydroATLAS attribute dataset (https://www.hydrosheds.org/hydroatlas).</span>
+<span class="w">    </span><span class="nt">attr_select_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/inputs/attr_config/attr_selection_hydroatlas.csv'</span><span class="w">     </span><span class="c1"># Path to file where selection of attributes to use during regionalization may be found.</span>
+<span class="w">    </span><span class="nt">attr_data_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{static_data_dir}/inputs/attr_datasets/hydroatlas/attr_hydroatlas_{domain}.parquet'</span><span class="w">     </span><span class="c1"># Path to file where attribute data may be found.</span>
+<span class="w">    </span><span class="nt">base_attr_list</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'ele_mt_sav'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'dis_m3_pyr'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'run_mm_syr'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'pre_mm_syr'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># Small list of basic attributes during a 2nd round of pairing if no donor is found using the full set of selected attributes during the first round.</span>
+<span class="nt">snow_cover</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for snow cover data to be used in determining whether catchments are snow-driven.</span>
+<span class="w">  </span><span class="nt">consider_snowness</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to consider snow driven and non-snow driven catchments separately in the regionalization process. If True, snow-driven receivers will only consider snow-driven donors and non-snow-driven receivers will only consider non-snow-driven donors.</span>
+<span class="w">  </span><span class="nt">snow_cover_file</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/inputs/attr_datasets/hydroatlas/attr_hydroatlas_{domain}.parquet'</span><span class="w">     </span><span class="c1"># Path to the snow cover data file, or a dictionary with VPU as keys and file paths as values.</span>
+<span class="w">  </span><span class="nt">column</span><span class="p">:</span><span class="w"> </span><span class="s">'snw_pc_syr'</span><span class="w">     </span><span class="c1"># Column name in the snow cover data file that contains the snow cover percentage.</span>
+<span class="w">  </span><span class="nt">threshold</span><span class="p">:</span><span class="w"> </span><span class="s">'20'</span><span class="w">     </span><span class="c1"># Threshold value for snow cover percentage to determine if a catchment is considered snow-driven.</span>
+<span class="nt">output</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for parameter regionalization output.</span>
+<span class="w">  </span><span class="nt">pairs</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for saving donor-receiver pairs.</span>
+<span class="w">    </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to save output files</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/pairs'</span><span class="w">     </span><span class="c1"># Path to save output file or files. If a directory, the 'stem' and 'format' must be specified.</span>
+<span class="w">    </span><span class="nt">stem</span><span class="p">:</span><span class="w"> </span><span class="s">'pairs_{algorithm_list}_{domain}_vpu{vpu}'</span><span class="w">     </span><span class="c1"># File stem for output files, used to create unique file names based on the path.</span>
+<span class="w">    </span><span class="nt">stem_suffix</span><span class="p">:</span><span class="w"> </span><span class="s">'_mswm'</span><span class="w">     </span><span class="c1"># Suffix for the file stem, used to create unique file names based on the path for specific needs.</span>
+<span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="s">'parquet'</span><span class="w">     </span><span class="c1"># File format for output files, e.g., 'parquet', 'csv', 'yaml'. If not specified, the path must be a file.</span>
+<span class="w">    </span><span class="nt">plots</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for output plots, if applicable.</span>
+<span class="w">      </span><span class="nt">spatial_map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">      </span><span class="nt">histogram</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">      </span><span class="nt">columns_to_plot</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'distSpatial'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'distAttr'</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">plot_path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/pairs/plots'</span><span class="w">     </span><span class="c1"># Path to save output plots, if applicable. If not specified, plots will be saved in a subfolder 'plots' in the defined output path.</span>
+<span class="w">  </span><span class="nt">params</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for saving regionalized parameters.</span>
+<span class="w">    </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to save output files</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/params'</span><span class="w">     </span><span class="c1"># Path to save output file or files. If a directory, the 'stem' and 'format' must be specified.</span>
+<span class="w">    </span><span class="nt">stem</span><span class="p">:</span><span class="w"> </span><span class="s">'formulation_params_{algorithm_list}_{domain}_vpu{vpu}'</span><span class="w">     </span><span class="c1"># File stem for output files, used to create unique file names based on the path.</span>
+<span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="s">'csv'</span><span class="w">     </span><span class="c1"># File format for output files, e.g., 'parquet', 'csv', 'yaml'. If not specified, the path must be a file.</span>
+<span class="w">    </span><span class="nt">plots</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for output plots, if applicable.</span>
+<span class="w">      </span><span class="nt">spatial_map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">      </span><span class="nt">columns_to_plot</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'MP'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'MFSNO'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'uztwm'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'uzfwm'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'pxtemp'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'plwhc'</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">plot_path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/params/plots'</span><span class="w">     </span><span class="c1"># Path to save output plots, if applicable. If not specified, plots will be saved in a subfolder 'plots' in the defined output path.</span>
+<span class="w">  </span><span class="nt">attr_data_final</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for saving and plotting final attribute data used in regionalization. Note only selected attributes are saved, and attribute names are prefixed with the name of the corresponding attribute source (e.g., 'Elev' in StreamCat becomes 'streamcat_Elev').</span>
+<span class="w">    </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to save output files</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/attr_data_final'</span><span class="w">     </span><span class="c1"># Path to save output file or files. If a directory, the 'stem' and 'format' must be specified.</span>
+<span class="w">    </span><span class="nt">stem</span><span class="p">:</span><span class="w"> </span><span class="s">'attr_{domain}_vpu{vpu}'</span><span class="w">     </span><span class="c1"># File stem for output files, used to create unique file names based on the path.</span>
+<span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="s">'parquet'</span><span class="w">     </span><span class="c1"># File format for output files, e.g., 'parquet', 'csv', 'yaml'. If not specified, the path must be a file.</span>
+<span class="w">    </span><span class="nt">plots</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for output plots, if applicable.</span>
+<span class="w">      </span><span class="nt">spatial_map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">      </span><span class="nt">histogram</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<span class="w">      </span><span class="nt">columns_to_plot</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'streamcat_Elev'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'streamcat_BFI'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'streamcat_Precip_Minus_EVT'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'hlr_PMPE'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'hlr_SAND'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'hlr_TAVE'</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">plot_path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/attr_data_final/plots'</span><span class="w">     </span><span class="c1"># Path to save output plots, if applicable. If not specified, plots will be saved in a subfolder 'plots' in the defined output path.</span>
+<span class="w">  </span><span class="nt">config_final</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for saving final configuration file used in regionalization.</span>
+<span class="w">    </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to save output files</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/config_parreg_final.yaml'</span><span class="w">     </span><span class="c1"># Path to save output file or files. If a directory, the 'stem' and 'format' must be specified.</span>
+<span class="w">    </span><span class="nt">plot_path</span><span class="p">:</span><span class="w"> </span><span class="s">'None/plots'</span><span class="w">     </span><span class="c1"># Path to save output plots, if applicable. If not specified, plots will be saved in a subfolder 'plots' in the defined output path.</span>
+<span class="w">  </span><span class="nt">spatial_distance</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configuration for saving spatial distance data.</span>
+<span class="w">    </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to save output files</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/spatial_distance'</span><span class="w">     </span><span class="c1"># Path to save output file or files. If a directory, the 'stem' and 'format' must be specified.</span>
+<span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="s">'parquet'</span><span class="w">     </span><span class="c1"># File format for output files, e.g., 'parquet', 'csv', 'yaml'. If not specified, the path must be a file.</span>
+<span class="w">    </span><span class="nt">plot_path</span><span class="p">:</span><span class="w"> </span><span class="s">'None/plots'</span><span class="w">     </span><span class="c1"># Path to save output plots, if applicable. If not specified, plots will be saved in a subfolder 'plots' in the defined output path.</span>
+<span class="nt">algorithms</span><span class="p">:</span><span class="w">     </span><span class="c1"># Algorithm configuration class.  See specific algorithms for additional arguments.</span>
+<span class="w">  </span><span class="nt">algo_general</span><span class="p">:</span><span class="w">     </span><span class="c1"># General configurations shared by all regionalization algorithms.</span>
+<span class="w">    </span><span class="nt">max_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1500.0</span><span class="w">     </span><span class="c1"># Maximum spatial distance (km) to consider a donor suitable</span>
+<span class="w">    </span><span class="nt">n_donor_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span><span class="w">     </span><span class="c1"># Maximum number of donors to keep that satisfy all criteria</span>
+<span class="w">    </span><span class="nt">min_var_pca</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">     </span><span class="c1"># Minimum total variance explained by chosen PCA components</span>
+<span class="w">  </span><span class="nt">gower</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configurations for the distance-based algorithm Gower.</span>
+<span class="w">    </span><span class="nt">max_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1500.0</span><span class="w">     </span><span class="c1"># Maximum spatial distance (km) to consider a donor suitable</span>
+<span class="w">    </span><span class="nt">n_donor_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span><span class="w">     </span><span class="c1"># Maximum number of donors to keep that satisfy all criteria</span>
+<span class="w">    </span><span class="nt">min_var_pca</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">     </span><span class="c1"># Minimum total variance explained by chosen PCA components</span>
+<span class="w">    </span><span class="nt">min_attr_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span><span class="w">     </span><span class="c1"># Minimum attribute distance. If one or more donors have a distance to receiver smaller than this threshold, stop searching.</span>
+<span class="w">    </span><span class="nt">max_attr_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.25</span><span class="w">     </span><span class="c1"># Maximum attribute distance. Donors with distance to receiver larger than this value are discarded, unless no donor smaller than this threshold is available.</span>
+<span class="w">    </span><span class="nt">min_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200.0</span><span class="w">     </span><span class="c1"># Starting distance (km) to iteratively search for donors in the neighborhood</span>
+<span class="w">    </span><span class="nt">zero_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span><span class="w">     </span><span class="c1"># Distance threshold (in km) where receiver adopts a donor directly (i.e., donor/receiver are considered overlapping each other)</span>
+<span class="w">  </span><span class="nt">urf</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configurations for the distance-based algorithm Unsupervised Random Forest (URF)</span>
+<span class="w">    </span><span class="nt">max_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1500.0</span><span class="w">     </span><span class="c1"># Maximum spatial distance (km) to consider a donor suitable</span>
+<span class="w">    </span><span class="nt">n_donor_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span><span class="w">     </span><span class="c1"># Maximum number of donors to keep that satisfy all criteria</span>
+<span class="w">    </span><span class="nt">min_var_pca</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">     </span><span class="c1"># Minimum total variance explained by chosen PCA components</span>
+<span class="w">    </span><span class="nt">pca</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span><span class="w">     </span><span class="c1"># Whether to perform PCA on the attribute data before building the forest. Preliminary testing indicates limited difference in results with/without PCA.</span>
+<span class="w">    </span><span class="nt">n_trees</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">500</span><span class="w">     </span><span class="c1"># Number of trees in the random forest.</span>
+<span class="w">    </span><span class="nt">max_depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span><span class="w">     </span><span class="c1"># Maximum depth of each tree. If None, nodes are expanded until all leaves are pure.</span>
+<span class="w">    </span><span class="nt">min_attr_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span><span class="w">     </span><span class="c1"># Minimum attribute distance. If one or more donors have a distance to receiver smaller than this threshold, stop searching.</span>
+<span class="w">    </span><span class="nt">max_attr_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.25</span><span class="w">     </span><span class="c1"># Maximum attribute distance. Donors with distance to receiver larger than this value are discarded, unless no donor smaller than this threshold is available.</span>
+<span class="w">    </span><span class="nt">min_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200.0</span><span class="w">     </span><span class="c1"># Starting distance (km) to iteratively search for donors in the neighborhood</span>
+<span class="w">    </span><span class="nt">zero_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span><span class="w">     </span><span class="c1"># Distance threshold (in km) where receiver adopts a donor directly (i.e., donor/receiver are considered overlapping each other)</span>
+<span class="w">  </span><span class="nt">kmeans</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configurations for the clustering algorithm K-means</span>
+<span class="w">    </span><span class="nt">max_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1500.0</span><span class="w">     </span><span class="c1"># Maximum spatial distance (km) to consider a donor suitable</span>
+<span class="w">    </span><span class="nt">n_donor_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span><span class="w">     </span><span class="c1"># Maximum number of donors to keep that satisfy all criteria</span>
+<span class="w">    </span><span class="nt">min_var_pca</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">     </span><span class="c1"># Minimum total variance explained by chosen PCA components</span>
+<span class="w">    </span><span class="nt">n_iter_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span><span class="w">     </span><span class="c1"># Maximum number of iterations for the algorithm.</span>
+<span class="w">    </span><span class="nt">init</span><span class="p">:</span><span class="w"> </span><span class="s">'k-means++'</span><span class="w">     </span><span class="c1"># Method for initialization.</span>
+<span class="w">    </span><span class="nt">n_init</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span><span class="w">     </span><span class="c1"># Number of times the k-means algorithm will be run with different centroid seeds.</span>
+<span class="w">  </span><span class="nt">kmedoids</span><span class="p">:</span><span class="w">     </span><span class="c1"># Configurations for the clustering algorithm K-medoids</span>
+<span class="w">    </span><span class="nt">max_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1500.0</span><span class="w">     </span><span class="c1"># Maximum spatial distance (km) to consider a donor suitable</span>
+<span class="w">    </span><span class="nt">n_donor_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span><span class="w">     </span><span class="c1"># Maximum number of donors to keep that satisfy all criteria</span>
+<span class="w">    </span><span class="nt">min_var_pca</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">     </span><span class="c1"># Minimum total variance explained by chosen PCA components</span>
+<span class="w">    </span><span class="nt">n_iter_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span><span class="w">     </span><span class="c1"># Maximum number of iterations for the algorithm.</span>
+<span class="w">    </span><span class="nt">init</span><span class="p">:</span><span class="w"> </span><span class="s">'heuristic'</span><span class="w">     </span><span class="c1"># Method for initialization.</span>
+<span class="w">  </span><span class="nt">hdbscan</span><span class="p">:</span><span class="w">     </span><span class="c1"># ('Configurations for the clustering algorithm Hierarchical Density Based Spatial Clustering of Applications with Noise (HDBSCAN)',)</span>
+<span class="w">    </span><span class="nt">max_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1500.0</span><span class="w">     </span><span class="c1"># Maximum spatial distance (km) to consider a donor suitable</span>
+<span class="w">    </span><span class="nt">n_donor_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span><span class="w">     </span><span class="c1"># Maximum number of donors to keep that satisfy all criteria.</span>
+<span class="w">    </span><span class="nt">min_var_pca</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">     </span><span class="c1"># Minimum total variance explained by chosen PCA components</span>
+<span class="w">    </span><span class="nt">min_cluster_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span><span class="w">     </span><span class="c1"># Minimum size of clusters (to avoid being considered noise)</span>
+<span class="w">  </span><span class="nt">birch</span><span class="p">:</span><span class="w">     </span><span class="c1"># ('Configurations for the clustering algorithm Balanced Iterative Reducing and Clustering using Hierarchies (BIRCH)',)</span>
+<span class="w">    </span><span class="nt">max_spa_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1500.0</span><span class="w">     </span><span class="c1"># Maximum spatial distance (km) to consider a donor suitable</span>
+<span class="w">    </span><span class="nt">n_donor_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span><span class="w">     </span><span class="c1"># Maximum number of donors to keep that satisfy all criteria</span>
+<span class="w">    </span><span class="nt">min_var_pca</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">     </span><span class="c1"># Minimum total variance explained by chosen PCA components</span>
+<span class="w">    </span><span class="nt">branching_factor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span><span class="w">     </span><span class="c1"># Branching factor for the BIRCH algorithm.</span>
+<span class="w">    </span><span class="nt">min_thresh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.5</span><span class="w">     </span><span class="c1"># Minimum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds between min_thresh and max_thresh to identify a suitable threshold.</span>
+<span class="w">    </span><span class="nt">max_thresh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4.0</span><span class="w">     </span><span class="c1"># Maximum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds between min_thresh and max_thresh to identify a suitable threshold.</span>
+<span class="w">    </span><span class="nt">max_resample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span><span class="w">     </span><span class="c1"># Maximum number of resamples.</span>
+</pre></div>
+</div>
+</section>
+<section id="parameter-regionalization-schemas">
+<span id="id8"></span><h3>Schemas<a class="headerlink" href="#parameter-regionalization-schemas" title="Link to this heading">#</a></h3>
+<section id="parameter-regionalization-schemas-general">
+<span id="id9"></span><h4>general<a class="headerlink" href="#parameter-regionalization-schemas-general" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">GeneralConfig</span></code>. Inherits <code class="docutils literal notranslate"><span class="pre">BaseGeneralConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>attr_dataset_list</p></td>
+<td><p>list[str = ngen | hlr | streamcat | hydroatlas]</p></td>
+<td><p>List of attribute dataset names to use. Valid options include ‘ngen’, ‘hlr’, ‘streamcat’, ‘hydroatlas’.</p></td>
+<td><p>[‘ngen’]</p></td>
+<td><p>[‘ngen’, ‘streamcat’]</p></td>
+</tr>
+<tr class="row-odd"><td><p>algorithm_list</p></td>
+<td><p>list[str = gower | urf | kmeans | kmedoids | hdbscan | birch | proximity]</p></td>
+<td><p>Algorithms to use. Valid options (‘gower’, ‘urf’, ‘kmeans’, ‘kmedoids’, ‘hdbscan’, ‘birch’, ‘proximity’).</p></td>
+<td><p>[‘gower’]</p></td>
+<td><p>[‘gower’, ‘kmeans’]</p></td>
+</tr>
+<tr class="row-even"><td><p>manual_pairings_file</p></td>
+<td><p>Path | str | dict[str, Path] | dict[str, str] | NoneType</p></td>
+<td><p>Path to the manual pairings file. If provided, this file will be used to specify manual donor-receiver pairings, overriding the algorithmic selections.</p></td>
+<td><p>None</p></td>
+<td><p>{static_data_dir}/region/manual_pairings/manual_pairs_{vpu}.csv</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-general-logging">
+<span id="id10"></span><h4>general.logging<a class="headerlink" href="#parameter-regionalization-schemas-general-logging" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">LoggingConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>level</p></td>
+<td><p>str = debug | info | warning | error | critical</p></td>
+<td><p>Logging level.</p></td>
+<td><p>info</p></td>
+<td><p>debug</p></td>
+</tr>
+<tr class="row-odd"><td><p>log_to_file</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to log to a file. If set to True, logging messages will be written to the specified log file, in addition to the console.</p></td>
+<td><p>False</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>file</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Path to the log file. If not provided, logging will be written to console only.</p></td>
+<td><p>None</p></td>
+<td><p>logfile.log</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-donor">
+<span id="donor"></span><h4>donor<a class="headerlink" href="#parameter-regionalization-schemas-donor" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">DonorConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>buffer_km</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Size of buffer (in km) around current VPU to identify qualified donors.</p></td>
+<td><p>0.0</p></td>
+<td><p>100.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>metric_eval_period</p></td>
+<td><p>MetricEvalPeriod | NoneType</p></td>
+<td><p>Evaluation period of metrics to be used for screening donors.</p></td>
+<td><p>None</p></td>
+<td><p>{‘col_name’: ‘eval_period’, ‘value’: ‘full’}</p></td>
+</tr>
+<tr class="row-even"><td><p>metric_threshold</p></td>
+<td><p>dict[str, MetricThreshold]</p></td>
+<td><p>Dictionary of metric thresholds to be used for screening donors. Each key is a metric name, and metric names must match columns in the calibration/validation stats file (case sensitive). The value is a MetricThreshold object specifying the min, max, and absolute settings. Refer to schema of MetricThreshold for details.</p></td>
+<td><p>None</p></td>
+<td><p>{‘cor’: {‘min’: 0.4, ‘max’: None, ‘absolute’: False}, ‘kge’: {‘min’: 0.2, ‘max’: None, ‘absolute’: False}}</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-donor-metric-eval-period">
+<span id="donor-metric-eval-period"></span><h4>donor.metric_eval_period<a class="headerlink" href="#parameter-regionalization-schemas-donor-metric-eval-period" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">MetricEvalPeriod</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>col_name</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Name of the column in the donor stats file that contains the evaluation period. No filtering by evaluation period if None.</p></td>
+<td><p>None</p></td>
+<td><p>evalPeriod</p></td>
+</tr>
+<tr class="row-odd"><td><p>value</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Value of the evaluation period to filter donor stats. No filtering by evaluation period if None.</p></td>
+<td><p>None</p></td>
+<td><p>full</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-donor-metric-threshold">
+<span id="donor-metric-threshold"></span><h4>donor.metric_threshold<a class="headerlink" href="#parameter-regionalization-schemas-donor-metric-threshold" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">MetricThreshold</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>min</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Minimum threshold for the metric. If None, no minimum threshold is applied.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-odd"><td><p>max</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Maximum threshold for the metric. If None, no maximum threshold is applied.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>absolute</p></td>
+<td><p>bool | NoneType</p></td>
+<td><p>If True, apply the absolute value of the metric before applying the thresholds.</p></td>
+<td><p>False</p></td>
+<td><p>False</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-attr-datasets">
+<span id="attr-datasets"></span><h4>attr_datasets<a class="headerlink" href="#parameter-regionalization-schemas-attr-datasets" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">AvailableAttrsConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ngen</p></td>
+<td><p>AttrDatasetConfig</p></td>
+<td><p>Configuration for NGEN attribute dataset.(https://lynker-spatial.s3-us-west-2.amazonaws.com/hydrofabric/v2.2/hfv2.2-data_model.html).</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>{‘attr_list’: None, ‘attr_select_file’: ‘{static_data_dir}/inputs/attr_config/attr_selection_ngen.csv’, ‘attr_data_file’: ‘{static_data_dir}/inputs/attr_datasets/ngen/attr_ngen_{domain}.parquet’, ‘base_attr_list’: [‘elevation’, ‘slope’, ‘aspect’]}</p></td>
+</tr>
+<tr class="row-odd"><td><p>hlr</p></td>
+<td><p>AttrDatasetConfig</p></td>
+<td><p>Configuration for Hydrologic Landscape Regions (HLR) attribute dataset (https://www.usgs.gov/publications/hydrologic-landscape-regions-united-states).</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>{‘attr_list’: None, ‘attr_select_file’: ‘{static_data_dir}/inputs/attr_config/attr_selection_hlr.csv’, ‘attr_data_file’: ‘{static_data_dir}/inputs/attr_datasets/hlr/attr_hlr_{domain}.parquet’, ‘base_attr_list’: [‘PPT’, ‘SAND’]}</p></td>
+</tr>
+<tr class="row-even"><td><p>streamcat</p></td>
+<td><p>AttrDatasetConfig</p></td>
+<td><p>Configuration for StreamCat attribute dataset (https://www.epa.gov/national-aquatic-resource-surveys/streamcat-dataset).</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>{‘attr_list’: None, ‘attr_select_file’: ‘{static_data_dir}/inputs/attr_config/attr_selection_streamcat.csv’, ‘attr_data_file’: ‘{static_data_dir}/inputs/attr_datasets/streamcat/attr_streamcat_{domain}.parquet’, ‘base_attr_list’: [‘Precip_Minus_EVT’, ‘Elev’, ‘BFI’]}</p></td>
+</tr>
+<tr class="row-odd"><td><p>hydroatlas</p></td>
+<td><p>AttrDatasetConfig</p></td>
+<td><p>Configuration for HydroATLAS attribute dataset (https://www.hydrosheds.org/hydroatlas).</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>{‘attr_list’: None, ‘attr_select_file’: ‘{static_data_dir}/inputs/attr_config/attr_selection_hydroatlas.csv’, ‘attr_data_file’: ‘{static_data_dir}/inputs/attr_datasets/hydroatlas/attr_hydroatlas_{domain}.parquet’, ‘base_attr_list’: [‘ele_mt_sav’, ‘dis_m3_pyr’, ‘run_mm_syr’, ‘pre_mm_syr’]}</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-class-attrdatasetconfig">
+<span id="class-attrdatasetconfig"></span><h4>Class: AttrDatasetConfig<a class="headerlink" href="#parameter-regionalization-schemas-class-attrdatasetconfig" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">AttrDatasetConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>attr_list</p></td>
+<td><p>list | NoneType</p></td>
+<td><p>List of attributes to use from this dataset. If not provided, attributes will be determined from attr_select_file. Either this field or attr_select_file must be provided.If both are provided, attr_list takes priority.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-odd"><td><p>attr_select_file</p></td>
+<td><p>Path | str | NoneType</p></td>
+<td><p>Path to file where selection of attributes to use during regionalization may be found.</p></td>
+<td><p>None</p></td>
+<td><p>[‘attr_selection_ngen.csv’]</p></td>
+</tr>
+<tr class="row-even"><td><p>attr_data_file</p></td>
+<td><p>Path | str | NoneType</p></td>
+<td><p>Path to file where attribute data may be found.</p></td>
+<td><p>None</p></td>
+<td><p>[‘attr_ngen_{domain}.parquet’]</p></td>
+</tr>
+<tr class="row-odd"><td><p>base_attr_list</p></td>
+<td><p>list | NoneType</p></td>
+<td><p>Small list of basic attributes during a 2nd round of pairing if no donor is found using the full set of selected attributes during the first round.</p></td>
+<td><p>None</p></td>
+<td><p>[‘elevation’, ‘slope’, ‘aspect’]</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-snow-cover">
+<span id="snow-cover"></span><h4>snow_cover<a class="headerlink" href="#parameter-regionalization-schemas-snow-cover" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">SnowCoverConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>consider_snowness</p></td>
+<td><p>bool | NoneType</p></td>
+<td><p>Whether to consider snow driven and non-snow driven catchments separately in the regionalization process. If True, snow-driven receivers will only consider snow-driven donors and non-snow-driven receivers will only consider non-snow-driven donors.</p></td>
+<td><p>True</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>snow_cover_file</p></td>
+<td><p>Path | str | dict[str, Path | str] | NoneType</p></td>
+<td><p>Path to the snow cover data file, or a dictionary with VPU as keys and file paths as values.</p></td>
+<td><p>None</p></td>
+<td><p>{base_dir}/inputs/attr_datasets/hydroatlas/attr_hydroatlas_{domain}.parquet</p></td>
+</tr>
+<tr class="row-even"><td><p>column</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Column name in the snow cover data file that contains the snow cover percentage.</p></td>
+<td><p>snw_pc_syr</p></td>
+<td><p>snw_pc_syr</p></td>
+</tr>
+<tr class="row-odd"><td><p>threshold</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Threshold value for snow cover percentage to determine if a catchment is considered snow-driven.</p></td>
+<td><p>None</p></td>
+<td><p>20</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-algorithms">
+<span id="algorithms"></span><h4>algorithms<a class="headerlink" href="#parameter-regionalization-schemas-algorithms" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">AlgorithmConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>algo_general</p></td>
+<td><p>AlgoGeneral</p></td>
+<td><p>General configurations shared by all regionalization algorithms.</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>gower</p></td>
+<td><p>Gower</p></td>
+<td><p>Configurations for the distance-based algorithm Gower.</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 min_attr_dist=0.1 max_attr_dist=0.2 min_spa_dist=100.0 zero_spa_dist=1.0</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 min_attr_dist=0.1 max_attr_dist=0.2 min_spa_dist=100.0 zero_spa_dist=1.0</p></td>
+</tr>
+<tr class="row-even"><td><p>urf</p></td>
+<td><p>URF</p></td>
+<td><p>Configurations for the distance-based algorithm Unsupervised Random Forest (URF)</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 pca=False n_trees=500 max_depth=3 min_attr_dist=None max_attr_dist=None min_spa_dist=None zero_spa_dist=None</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 pca=False n_trees=500 max_depth=3 min_attr_dist=None max_attr_dist=None min_spa_dist=None zero_spa_dist=None</p></td>
+</tr>
+<tr class="row-odd"><td><p>kmeans</p></td>
+<td><p>KMeans</p></td>
+<td><p>Configurations for the clustering algorithm K-means</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 n_iter_max=100 init=’k-means++’ n_init=None</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 n_iter_max=100 init=’k-means++’ n_init=None</p></td>
+</tr>
+<tr class="row-even"><td><p>kmedoids</p></td>
+<td><p>KMedoids</p></td>
+<td><p>Configurations for the clustering algorithm K-medoids</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 n_iter_max=None init=’heuristic’</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 n_iter_max=None init=’heuristic’</p></td>
+</tr>
+<tr class="row-odd"><td><p>hdbscan</p></td>
+<td><p>HDBSCAN</p></td>
+<td><p>(‘Configurations for the clustering algorithm Hierarchical Density Based Spatial Clustering of Applications with Noise (HDBSCAN)’,)</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=20 min_var_pca=0.9 min_cluster_size=3</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=20 min_var_pca=0.9 min_cluster_size=3</p></td>
+</tr>
+<tr class="row-even"><td><p>birch</p></td>
+<td><p>Birch</p></td>
+<td><p>(‘Configurations for the clustering algorithm Balanced Iterative Reducing and Clustering using Hierarchies (BIRCH)’,)</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 branching_factor=50 min_thresh=1.5 max_thresh=4.0 max_resample=20</p></td>
+<td><p>max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 branching_factor=50 min_thresh=1.5 max_thresh=4.0 max_resample=20</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-algorithms-algo-general">
+<span id="algorithms-algo-general"></span><h4>algorithms.algo_general<a class="headerlink" href="#parameter-regionalization-schemas-algorithms-algo-general" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">AlgoGeneral</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>max_spa_dist</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Maximum spatial distance (km) to consider a donor suitable</p></td>
+<td><p>1000.0</p></td>
+<td><p>1500.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>n_donor_max</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Maximum number of donors to keep that satisfy all criteria</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>min_var_pca</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Minimum total variance explained by chosen PCA components</p></td>
+<td><p>0.9</p></td>
+<td><p>0.8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-algorithms-gower">
+<span id="algorithms-gower"></span><h4>algorithms.gower<a class="headerlink" href="#parameter-regionalization-schemas-algorithms-gower" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">Gower</span></code>. Inherits <code class="docutils literal notranslate"><span class="pre">AlgoGeneral</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>max_spa_dist</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Maximum spatial distance (km) to consider a donor suitable</p></td>
+<td><p>1000.0</p></td>
+<td><p>1500.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>n_donor_max</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Maximum number of donors to keep that satisfy all criteria</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>min_var_pca</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Minimum total variance explained by chosen PCA components</p></td>
+<td><p>0.9</p></td>
+<td><p>0.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>min_attr_dist</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Minimum attribute distance. If one or more donors have a distance to receiver smaller than this threshold, stop searching.</p></td>
+<td><p>0.1</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>max_attr_dist</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Maximum attribute distance. Donors with distance to receiver larger than this value are discarded, unless no donor smaller than this threshold is available.</p></td>
+<td><p>0.2</p></td>
+<td><p>0.25</p></td>
+</tr>
+<tr class="row-odd"><td><p>min_spa_dist</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Starting distance (km) to iteratively search for donors in the neighborhood</p></td>
+<td><p>100.0</p></td>
+<td><p>200.0</p></td>
+</tr>
+<tr class="row-even"><td><p>zero_spa_dist</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Distance threshold (in km) where receiver adopts a donor directly (i.e., donor/receiver are considered overlapping each other)</p></td>
+<td><p>1.0</p></td>
+<td><p>1.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-algorithms-kmeans">
+<span id="algorithms-kmeans"></span><h4>algorithms.kmeans<a class="headerlink" href="#parameter-regionalization-schemas-algorithms-kmeans" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">KMeans</span></code>. Inherits <code class="docutils literal notranslate"><span class="pre">AlgoGeneral</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>max_spa_dist</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Maximum spatial distance (km) to consider a donor suitable</p></td>
+<td><p>1000.0</p></td>
+<td><p>1500.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>n_donor_max</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Maximum number of donors to keep that satisfy all criteria</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>min_var_pca</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Minimum total variance explained by chosen PCA components</p></td>
+<td><p>0.9</p></td>
+<td><p>0.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>n_iter_max</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Maximum number of iterations for the algorithm.</p></td>
+<td><p>100</p></td>
+<td><p>100</p></td>
+</tr>
+<tr class="row-even"><td><p>init</p></td>
+<td><p>str = k-means++ | random | NoneType</p></td>
+<td><p>Method for initialization.</p></td>
+<td><p>k-means++</p></td>
+<td><p>k-means++</p></td>
+</tr>
+<tr class="row-odd"><td><p>n_init</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Number of times the k-means algorithm will be run with different centroid seeds.</p></td>
+<td><p>None</p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-algorithms-kmedoids">
+<span id="algorithms-kmedoids"></span><h4>algorithms.kmedoids<a class="headerlink" href="#parameter-regionalization-schemas-algorithms-kmedoids" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">KMedoids</span></code>. Inherits <code class="docutils literal notranslate"><span class="pre">AlgoGeneral</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>max_spa_dist</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Maximum spatial distance (km) to consider a donor suitable</p></td>
+<td><p>1000.0</p></td>
+<td><p>1500.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>n_donor_max</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Maximum number of donors to keep that satisfy all criteria</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>min_var_pca</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Minimum total variance explained by chosen PCA components</p></td>
+<td><p>0.9</p></td>
+<td><p>0.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>n_iter_max</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Maximum number of iterations for the algorithm.</p></td>
+<td><p>None</p></td>
+<td><p>100</p></td>
+</tr>
+<tr class="row-even"><td><p>init</p></td>
+<td><p>str = random | heuristic | k-medoids++ | build | NoneType</p></td>
+<td><p>Method for initialization.</p></td>
+<td><p>heuristic</p></td>
+<td><p>heuristic</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-algorithms-birch">
+<span id="algorithms-birch"></span><h4>algorithms.birch<a class="headerlink" href="#parameter-regionalization-schemas-algorithms-birch" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">Birch</span></code>. Inherits <code class="docutils literal notranslate"><span class="pre">AlgoGeneral</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>max_spa_dist</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Maximum spatial distance (km) to consider a donor suitable</p></td>
+<td><p>1000.0</p></td>
+<td><p>1500.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>n_donor_max</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Maximum number of donors to keep that satisfy all criteria</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>min_var_pca</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Minimum total variance explained by chosen PCA components</p></td>
+<td><p>0.9</p></td>
+<td><p>0.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>branching_factor</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Branching factor for the BIRCH algorithm.</p></td>
+<td><p>50</p></td>
+<td><p>50</p></td>
+</tr>
+<tr class="row-even"><td><p>min_thresh</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Minimum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds between min_thresh and max_thresh to identify a suitable threshold.</p></td>
+<td><p>1.5</p></td>
+<td><p>1.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>max_thresh</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Maximum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds between min_thresh and max_thresh to identify a suitable threshold.</p></td>
+<td><p>4.0</p></td>
+<td><p>4.0</p></td>
+</tr>
+<tr class="row-even"><td><p>max_resample</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Maximum number of resamples.</p></td>
+<td><p>20</p></td>
+<td><p>20</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-algorithms-hdbscan">
+<span id="algorithms-hdbscan"></span><h4>algorithms.hdbscan<a class="headerlink" href="#parameter-regionalization-schemas-algorithms-hdbscan" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">HDBSCAN</span></code>. Inherits <code class="docutils literal notranslate"><span class="pre">AlgoGeneral</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>max_spa_dist</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Maximum spatial distance (km) to consider a donor suitable</p></td>
+<td><p>1000.0</p></td>
+<td><p>1500.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>n_donor_max</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Maximum number of donors to keep that satisfy all criteria.</p></td>
+<td><p>20</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p>min_var_pca</p></td>
+<td><p>float | NoneType</p></td>
+<td><p>Minimum total variance explained by chosen PCA components</p></td>
+<td><p>0.9</p></td>
+<td><p>0.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>min_cluster_size</p></td>
+<td><p>int | NoneType</p></td>
+<td><p>Minimum size of clusters (to avoid being considered noise)</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-output">
+<span id="id11"></span><h4>output<a class="headerlink" href="#parameter-regionalization-schemas-output" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">ParameterOutputConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>pairs</p></td>
+<td><p>BaseOutputConfig</p></td>
+<td><p>Configuration for saving donor-receiver pairs.</p></td>
+<td><p>save=True path=None stem=None stem_suffix=None format=None plots=None plot_path=’None/plots’</p></td>
+<td><p>{‘save’: True, ‘path’: ‘{base_dir}/outputs/{run_name}/pairs’, ‘stem’: ‘pairs_{algorithm_list}_{domain}_vpu{vpu}’, ‘stem_suffix’: ‘_mswm’, ‘format’: ‘parquet’, ‘plots’: {‘spatial_map’: True, ‘histogram’: True, ‘columns_to_plot’: [‘distSpatial’, ‘distAttr’]}, ‘plot_path’: ‘{base_dir}/outputs/{run_name}/pairs/plots’}</p></td>
+</tr>
+<tr class="row-odd"><td><p>params</p></td>
+<td><p>BaseOutputConfig</p></td>
+<td><p>Configuration for saving regionalized parameters.</p></td>
+<td><p>save=True path=None stem=None stem_suffix=None format=None plots=None plot_path=’None/plots’</p></td>
+<td><p>{‘save’: True, ‘path’: ‘{base_dir}/outputs/{run_name}/params’, ‘stem’: ‘formulation_params_{algorithm_list}_{domain}_vpu{vpu}’, ‘format’: ‘csv’, ‘plots’: {‘spatial_map’: True, ‘columns_to_plot’: [‘MP’, ‘MFSNO’, ‘uztwm’, ‘uzfwm’, ‘pxtemp’, ‘plwhc’]}, ‘plot_path’: ‘{base_dir}/outputs/{run_name}/params/plots’}</p></td>
+</tr>
+<tr class="row-even"><td><p>attr_data_final</p></td>
+<td><p>BaseOutputConfig</p></td>
+<td><p>Configuration for saving and plotting final attribute data used in regionalization. Note only selected attributes are saved, and attribute names are prefixed with the name of the corresponding attribute source (e.g., ‘Elev’ in StreamCat becomes ‘streamcat_Elev’).</p></td>
+<td><p>save=True path=None stem=None stem_suffix=None format=None plots=None plot_path=’None/plots’</p></td>
+<td><p>{‘save’: True, ‘path’: ‘{base_dir}/outputs/{run_name}/attr_data_final’, ‘stem’: ‘attr_{domain}_vpu{vpu}’, ‘format’: ‘parquet’, ‘plots’: {‘spatial_map’: True, ‘histogram’: True, ‘columns_to_plot’: [‘streamcat_Elev’, ‘streamcat_BFI’, ‘streamcat_Precip_Minus_EVT’, ‘hlr_PMPE’, ‘hlr_SAND’, ‘hlr_TAVE’]}, ‘plot_path’: ‘{base_dir}/outputs/{run_name}/attr_data_final/plots’}</p></td>
+</tr>
+<tr class="row-odd"><td><p>config_final</p></td>
+<td><p>BaseOutputConfig</p></td>
+<td><p>Configuration for saving final configuration file used in regionalization.</p></td>
+<td><p>save=True path=None stem=None stem_suffix=None format=None plots=None plot_path=’None/plots’</p></td>
+<td><p>{‘save’: True, ‘path’: ‘{base_dir}/outputs/{run_name}/config_parreg_final.yaml’}</p></td>
+</tr>
+<tr class="row-even"><td><p>spatial_distance</p></td>
+<td><p>BaseOutputConfig</p></td>
+<td><p>Configuration for saving spatial distance data.</p></td>
+<td><p>save=True path=None stem=None stem_suffix=None format=None plots=None plot_path=’None/plots’</p></td>
+<td><p>{‘save’: True, ‘path’: ‘{base_dir}/outputs/{run_name}/spatial_distance’, ‘format’: ‘parquet’}</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameter-regionalization-schemas-class-baseoutputconfig">
+<span id="class-baseoutputconfig"></span><h4>Class: BaseOutputConfig<a class="headerlink" href="#parameter-regionalization-schemas-class-baseoutputconfig" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">BaseOutputConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>save</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to save output files</p></td>
+<td><p>True</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>path</p></td>
+<td><p>Path | str</p></td>
+<td><p>Path to save output file or files. If a directory, the ‘stem’ and ‘format’ must be specified.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>stem</p></td>
+<td><p>str | dict[str, str] | NoneType</p></td>
+<td><p>File stem for output files, used to create unique file names based on the path.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-odd"><td><p>stem_suffix</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Suffix for the file stem, used to create unique file names based on the path for specific needs.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>format</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>File format for output files, e.g., ‘parquet’, ‘csv’, ‘yaml’. If not specified, the path must be a file.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-odd"><td><p>plots</p></td>
+<td><p>dict[str, Any] | NoneType</p></td>
+<td><p>Configuration for output plots, if applicable.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>plot_path</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Path to save output plots, if applicable. If not specified, plots will be saved in a subfolder ‘plots’ in the defined output path.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+<section id="ngen-simulation">
+<span id="id12"></span><h2>NGEN Simulation<a class="headerlink" href="#ngen-simulation" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">config_ngen.yaml</span></code>: specific configurations for NGEN simulation</p>
+<section id="ngen-simulation-example-file">
+<span id="id13"></span><h3>Example File<a class="headerlink" href="#ngen-simulation-example-file" title="Link to this heading">#</a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">general</span><span class="p">:</span><span class="w">     </span><span class="c1"># General settings for NGEN simulation</span>
+<span class="w">  </span><span class="nt">logging</span><span class="p">:</span><span class="w">     </span><span class="c1"># Logging configuration for the application.</span>
+<span class="w">    </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="s">'info'</span><span class="w">     </span><span class="c1"># Logging level.</span>
+<span class="w">    </span><span class="nt">log_to_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to log to a file. If set to True, logging messages will be written to the specified log file, in addition to the console.</span>
+<span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="s">'logs/{run_name}.log'</span><span class="w">     </span><span class="c1"># Path to the log file. If not provided, logging will be written to console only.</span>
+<span class="w">  </span><span class="nt">start_time</span><span class="p">:</span><span class="w"> </span><span class="s">'2022-10-01T00:00:00'</span><span class="w">     </span><span class="c1"># Start time for the NGEN simulation in ISO 8601 format (YYYY-MM-DDTHH:MM:SS).</span>
+<span class="w">  </span><span class="nt">end_time</span><span class="p">:</span><span class="w"> </span><span class="s">'2022-10-01T10:00:00'</span><span class="w">     </span><span class="c1"># End time for the NGEN simulation in ISO 8601 format (YYYY-MM-DDTHH:MM:SS).</span>
+<span class="w">  </span><span class="nt">algorithm_list</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'gower'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'kmeans'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># Algorithms to use. Valid options ('gower', 'urf', 'kmeans', 'kmedoids', 'hdbscan', 'birch', 'proximity').</span>
+<span class="w">  </span><span class="nt">par_file</span><span class="p">:</span><span class="w"> </span><span class="s">'outputs/region/{run_name}/params/formulation_params_{algorithm_list}_conus_vpu{vpu}.csv'</span><span class="w">     </span><span class="c1"># Path to the formulation parameters file for NGEN simulation.</span>
+<span class="w">  </span><span class="nt">pair_file</span><span class="p">:</span><span class="w"> </span><span class="s">'outputs/region/{run_name}/pairs/pairs_{algorithm_list}_conus_vpu{vpu}_mswm.csv'</span><span class="w">     </span><span class="c1"># Path to the pairing file for NGEN simulation.</span>
+<span class="w">  </span><span class="nt">config_template</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'default_mswm_template.txt'</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># Path to the MSWM configuration template file for NGEN simulation.</span>
+<span class="nt">output</span><span class="p">:</span><span class="w">     </span><span class="c1"># Output configuration for NGEN simulation.</span>
+<span class="w">  </span><span class="nt">ngen</span><span class="p">:</span><span class="w">     </span><span class="c1"># ("Root directory for the NGEN simulation inputs and outputs, under which sub-directories 'regionalization/{run_name}_{algorithm}/vpu_{vpu}/' will be created for each algorithm and VPU.",)</span>
+<span class="w">    </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to save output files</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/ngen'</span><span class="w">     </span><span class="c1"># Path to save output file or files. If a directory, the 'stem' and 'format' must be specified.</span>
+<span class="w">  </span><span class="nt">config_final</span><span class="p">:</span><span class="w">     </span><span class="c1"># Output configuration for the final configuration file after processing, with placeholders resolved.</span>
+<span class="w">    </span><span class="nt">save</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span><span class="w">     </span><span class="c1"># Whether to save output files</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'{base_dir}/outputs/{run_name}/config_ngen_final.yaml'</span><span class="w">     </span><span class="c1"># Path to save output file or files. If a directory, the 'stem' and 'format' must be specified.</span>
+</pre></div>
+</div>
+</section>
+<section id="ngen-simulation-schemas">
+<span id="id14"></span><h3>Schemas<a class="headerlink" href="#ngen-simulation-schemas" title="Link to this heading">#</a></h3>
+<section id="ngen-simulation-schemas-general">
+<span id="id15"></span><h4>general<a class="headerlink" href="#ngen-simulation-schemas-general" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">NgenGeneralSettings</span></code>. Inherits <code class="docutils literal notranslate"><span class="pre">BaseGeneralConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>start_time</p></td>
+<td><p>str | Path</p></td>
+<td><p>Start time for the NGEN simulation in ISO 8601 format (YYYY-MM-DDTHH:MM:SS).</p></td>
+<td><p>2022-10-01T00:00:00</p></td>
+<td><p>2022-10-01T00:00:00</p></td>
+</tr>
+<tr class="row-odd"><td><p>end_time</p></td>
+<td><p>str | Path</p></td>
+<td><p>End time for the NGEN simulation in ISO 8601 format (YYYY-MM-DDTHH:MM:SS).</p></td>
+<td><p>2022-10-02T00:00:00</p></td>
+<td><p>2022-10-01T10:00:00</p></td>
+</tr>
+<tr class="row-even"><td><p>algorithm_list</p></td>
+<td><p>list[str = gower | urf | kmeans | kmedoids | hdbscan | birch | proximity]</p></td>
+<td><p>Algorithms to use. Valid options (‘gower’, ‘urf’, ‘kmeans’, ‘kmedoids’, ‘hdbscan’, ‘birch’, ‘proximity’).</p></td>
+<td><p>[‘gower’]</p></td>
+<td><p>[‘gower’, ‘kmeans’]</p></td>
+</tr>
+<tr class="row-odd"><td><p>par_file</p></td>
+<td><p>Path | str | dict[str, Path] | dict[str, str]</p></td>
+<td><p>Path to the formulation parameters file for NGEN simulation.</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>outputs/region/{run_name}/params/formulation_params_{algorithm_list}_conus_vpu{vpu}.csv</p></td>
+</tr>
+<tr class="row-even"><td><p>pair_file</p></td>
+<td><p>Path | str | dict[str, Path] | dict[str, str]</p></td>
+<td><p>Path to the pairing file for NGEN simulation.</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>outputs/region/{run_name}/pairs/pairs_{algorithm_list}_conus_vpu{vpu}_mswm.csv</p></td>
+</tr>
+<tr class="row-odd"><td><p>config_template</p></td>
+<td><p>Path | str</p></td>
+<td><p>Path to the MSWM configuration template file for NGEN simulation.</p></td>
+<td><p>default_mswm_template.txt</p></td>
+<td><p>[‘default_mswm_template.txt’]</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="ngen-simulation-schemas-general-logging">
+<span id="id16"></span><h4>general.logging<a class="headerlink" href="#ngen-simulation-schemas-general-logging" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">LoggingConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>level</p></td>
+<td><p>str = debug | info | warning | error | critical</p></td>
+<td><p>Logging level.</p></td>
+<td><p>info</p></td>
+<td><p>debug</p></td>
+</tr>
+<tr class="row-odd"><td><p>log_to_file</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to log to a file. If set to True, logging messages will be written to the specified log file, in addition to the console.</p></td>
+<td><p>False</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>file</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Path to the log file. If not provided, logging will be written to console only.</p></td>
+<td><p>None</p></td>
+<td><p>logfile.log</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="ngen-simulation-schemas-output">
+<span id="id17"></span><h4>output<a class="headerlink" href="#ngen-simulation-schemas-output" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">NgenOutputConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ngen</p></td>
+<td><p>BaseOutputConfig</p></td>
+<td><p>(“Root directory for the NGEN simulation inputs and outputs, under which sub-directories ‘regionalization/{run_name}<em>{algorithm}/vpu</em>{vpu}/’ will be created for each algorithm and VPU.”,)</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>{‘save’: True, ‘path’: ‘{base_dir}/outputs/ngen’}</p></td>
+</tr>
+<tr class="row-odd"><td><p>config_final</p></td>
+<td><p>BaseOutputConfig</p></td>
+<td><p>Output configuration for the final configuration file after processing, with placeholders resolved.</p></td>
+<td><p>PydanticUndefined</p></td>
+<td><p>{‘save’: True, ‘path’: ‘{base_dir}/outputs/{run_name}/config_ngen_final.yaml’}</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="ngen-simulation-schemas-type-baseoutputconfig">
+<span id="id18"></span><h4>Type: BaseOutputConfig<a class="headerlink" href="#ngen-simulation-schemas-type-baseoutputconfig" title="Link to this heading">#</a></h4>
+<p>Class <code class="docutils literal notranslate"><span class="pre">BaseOutputConfig</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type(s)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Example(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>save</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to save output files</p></td>
+<td><p>True</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>path</p></td>
+<td><p>Path | str</p></td>
+<td><p>Path to save output file or files. If a directory, the ‘stem’ and ‘format’ must be specified.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>stem</p></td>
+<td><p>str | dict[str, str] | NoneType</p></td>
+<td><p>File stem for output files, used to create unique file names based on the path.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-odd"><td><p>stem_suffix</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Suffix for the file stem, used to create unique file names based on the path for specific needs.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>format</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>File format for output files, e.g., ‘parquet’, ‘csv’, ‘yaml’. If not specified, the path must be a file.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-odd"><td><p>plots</p></td>
+<td><p>dict[str, Any] | NoneType</p></td>
+<td><p>Configuration for output plots, if applicable.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>plot_path</p></td>
+<td><p>str | NoneType</p></td>
+<td><p>Path to save output plots, if applicable. If not specified, plots will be saved in a subfolder ‘plots’ in the defined output path.</p></td>
+<td><p>None</p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+<section id="evaluation">
+<span id="id19"></span><h2>Evaluation<a class="headerlink" href="#evaluation" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">config_eval.yaml</span></code>: specific configurations for evaluation. See details at <a class="reference external" href="https://ngwpc.github.io/nwm-eval-mgr/config.html#">nwm-eval-mgr configuration</a></p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../faq.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Frequently Asked Questions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="general.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">General Configuration File</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-of-contents">Table of Contents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-configuration">General Configuration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-configuration-example-file">Example File</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-configuration-schemas">Schemas</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#general-configuration-schemas-general">general</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#general-configuration-schemas-id-col">id_col</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#general-configuration-schemas-layer-name">layer_name</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#general-configuration-schemas-logging">logging</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization">Formulation Regionalization</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-example-file">Example File</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas">Schemas</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas-general">general</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas-general-logging">general.logging</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas-spatial-unit">spatial_unit</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas-spatial-unit-best-formulation">spatial_unit.best_formulation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas-summary-score">summary_score</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas-summary-score-metric-eval-period">summary_score.metric_eval_period</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas-summary-score-metrics">summary_score.metrics</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas-formulation-cost">formulation_cost</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas-output">output</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#formulation-regionalization-schemas-type-baseoutputconfig">Type: BaseOutputConfig</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization">Parameter Regionalization</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-example-file">Example File</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas">Schemas</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-general">general</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-general-logging">general.logging</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-donor">donor</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-donor-metric-eval-period">donor.metric_eval_period</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-donor-metric-threshold">donor.metric_threshold</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-attr-datasets">attr_datasets</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-class-attrdatasetconfig">Class: AttrDatasetConfig</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-snow-cover">snow_cover</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-algorithms">algorithms</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-algorithms-algo-general">algorithms.algo_general</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-algorithms-gower">algorithms.gower</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-algorithms-kmeans">algorithms.kmeans</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-algorithms-kmedoids">algorithms.kmedoids</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-algorithms-birch">algorithms.birch</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-algorithms-hdbscan">algorithms.hdbscan</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-output">output</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-regionalization-schemas-class-baseoutputconfig">Class: BaseOutputConfig</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ngen-simulation">NGEN Simulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ngen-simulation-example-file">Example File</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ngen-simulation-schemas">Schemas</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ngen-simulation-schemas-general">general</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ngen-simulation-schemas-general-logging">general.logging</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ngen-simulation-schemas-output">output</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ngen-simulation-schemas-type-baseoutputconfig">Type: BaseOutputConfig</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluation">Evaluation</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/config_builder/index.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025, RTX.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
