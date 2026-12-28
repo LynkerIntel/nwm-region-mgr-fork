@@ -276,7 +276,10 @@ class ManualPairer:
         return df_manual
 
     def _remove_duplicate_receivers(self, df_manual):
-        """If there are duplicate receiver divides, keep the one with the smallest spatial distance."""
+        """If there are duplicate receiver divides, keep the one with the smallest spatial distance.
+
+        Of equally near donors, the one with the lowest ID is kept.
+        """
         # Check for duplicated receivers
         dup_receivers = df_manual[self.divide_col].duplicated(keep=False)
 
@@ -287,7 +290,7 @@ class ManualPairer:
             )
 
         df_manual = (
-            df_manual.sort_values("distSpatial")
+            df_manual.sort_values(["distSpatial", "donor"])
             .drop_duplicates(subset=self.divide_col, keep="first")
             .reset_index(drop=True)
         )

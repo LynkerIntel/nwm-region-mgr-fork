@@ -874,7 +874,8 @@ def check_gage_formulation_uniqueness(
             df1.groupby("formulation")
             .size()
             .reset_index(name="count")
-            .sort_values(by="count", ascending=False)
+            # stable: of equally frequent formulations, the first in alphabetical order is used
+            .sort_values(by="count", ascending=False, kind="stable")
         )
         most_freq_form = df_count.iloc[0]["formulation"]
         logger.debug(

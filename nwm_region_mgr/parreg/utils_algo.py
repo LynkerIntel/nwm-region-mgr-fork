@@ -248,12 +248,17 @@ def assign_donors(
     df_attr: pd.DataFrame,
     id_col: str = "div_id",
 ) -> pd.DataFrame:
-    """Assign donors based on clusters and spatial distance and apply additional constrains."""
+    """Assign donors based on clusters and spatial distance and apply additional constrains.
+
+    Distances are rounded, so ties are common. Equally near donors are ordered by attribute
+    distance, if there is one, and then by ID.
+    """
     df_donor = pd.DataFrame()
     for receiver in receivers:
-        # get spatial distances
-        dists1 = dist_spatial.loc[receiver, donors].to_numpy()
-        donors1 = donors.copy()
+        # get spatial distances, with the donors in ID order; the sorts below are stable, so they
+        # keep that order for equal distances
+        donors1 = sorted(donors)
+        dists1 = dist_spatial.loc[receiver, donors1].to_numpy()
 
         # apply additional donor constraints1
         if df_attr is not None:
@@ -265,7 +270,7 @@ def assign_donors(
         if dist_attr is not None:
             ix0 = [donors.index(i) for i in donors1]
             dist_attr = [dist_attr.iloc[i] for i in ix0]
-            ix1 = np.argsort(dist_attr)[
+            ix1 = np.argsort(dist_attr, kind="stable")[
                 range(min(len(dist_attr), config["n_donor_max"]))
             ]
             dist_attr1 = np.array(dist_attr)[ix1]
@@ -273,7 +278,7 @@ def assign_donors(
             donors1 = np.array(donors1)[ix1]
 
         # order donors by spatial distance
-        ix1 = np.argsort(dists1)
+        ix1 = np.argsort(dists1, kind="stable")
         # dists1 = dists1.iloc[ix1]
         dists1 = dists1[ix1]
         donors1 = np.array(donors1)[ix1]
