@@ -455,6 +455,16 @@ class AlgoGeneral(BaseModel):
         description="Minimum total variance explained by chosen PCA components",
         examples=0.8,
     )
+    random_seed: int | None = Field(
+        default=None,
+        ge=0,
+        le=2**32 - 1,
+        description=(
+            "Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. "
+            "If not set, the fixed seeds in the code are used."
+        ),
+        examples=1,
+    )
 
 
 class Gower(AlgoGeneral):
@@ -703,7 +713,7 @@ class AlgorithmConfig(BaseModel):
         ]
 
         # an algorithm without its own block still follows these general parameters
-        shared = {k: general[k] for k in ("min_var_pca",) if k in general}
+        shared = {k: general[k] for k in ("min_var_pca", "random_seed") if k in general}
 
         # merge general parameters into each algorithm's parameters
         for key in algo_fields:

@@ -106,3 +106,53 @@ def test_general_settings_reach_algorithms_without_their_own_block():
 def test_min_var_pca_default_is_the_value_always_used():
     """A config that does not set it gives the same pairs as before it had an effect."""
     assert AlgorithmConfig().kmeans.min_var_pca == 0.8
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("algorithm", ["kmeans", "birch", "urf"])
+def test_random_seed_repeats_and_changes_the_pairs(algorithm):
+    """One seed always gives the same pairs; another gives others."""
+    first, again, other = (
+        run_pairer(algorithm, general={"random_seed": seed}) for seed in (1, 1, 2)
+    )
+    pd.testing.assert_frame_equal(first, again)
+    assert not first.equals(other)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "algorithm, seed", [("kmeans", 42), ("kmedoids", 42), ("urf", 5)]
+)
+def test_without_random_seed_the_fixed_seeds_are_used(algorithm, seed):
+    """Leaving the setting out gives the same pairs as before it existed."""
+    pd.testing.assert_frame_equal(
+        run_pairer(algorithm), run_pairer(algorithm, general={"random_seed": seed})
+    )
+
+
+@pytest.mark.unit
+def test_birch_shuffles_differ_by_iteration_and_seed():
+    """Without a seed, the shuffles are the ones used before the setting existed."""
+
+    def shuffle(seed, iteration):
+        pairer = BIRCHPairer.model_construct(config={"random_seed": seed})
+        order = pd.Series(range(50)).sample(
+            frac=1, random_state=pairer.shuffle_seed(iteration)
+        )
+        return tuple(order)
+
+    assert shuffle(None, 3) == tuple(
+        pd.Series(range(50)).sample(frac=1, random_state=3)
+    )
+    shuffles = {shuffle(seed, i) for seed in (None, 1, 2) for i in (1, 2, 3)}
+    assert len(shuffles) == 9
+
+
+@pytest.mark.unit
+def test_random_seed_reaches_every_algorithm():
+    """The seed is set once, for all algorithms, and is off by default."""
+    config = AlgorithmConfig(algo_general={"random_seed": 7}, kmeans={"n_init": 3})
+    assert config.kmeans.random_seed == config.birch.random_seed == 7
+    assert AlgorithmConfig().kmeans.random_seed is None
+    with pytest.raises(ValueError, match="random_seed"):
+        AlgorithmConfig(algo_general={"random_seed": -1})

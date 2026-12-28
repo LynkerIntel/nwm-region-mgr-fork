@@ -98,6 +98,7 @@ algorithms:
     max_spa_dist: 1500   # maximum spatial distance (km) (donors with distance larger than this value are discarded, unless no donor smaller than this threshold is available)
     n_donor_max: 3       # maximum number of donors to keep that satisfy the spatial distance requirement
     min_var_pca: 0.8     # minimum fraction of total variance explained by PCA components
+    # random_seed: 1     # OPTIONAL. seed for the random steps of kmeans, birch, urf, and kmedoids with a random init; run with several to see how much the pairs depend on chance. Default: unset (the fixed seeds in the code)
     
   gower:                   # parameters specific to gower 
     min_attr_dist: 0.1     # minimum attr distance (if one or more donors with distance smaller than this threshold, stop searching)

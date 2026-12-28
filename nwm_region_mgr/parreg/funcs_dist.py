@@ -6,7 +6,6 @@ the distance computed by unsupervised random forest classification (method = "ur
 """
 
 import logging
-import random
 import time
 
 import numpy as np
@@ -192,8 +191,7 @@ class DistancePairer(Pairer):
 
     def pair(self):
         """Perform donor-receiver pairing using Gower's distance or URF approach."""
-        np.random.seed(5)
-        random.seed(5)
+        self.set_random_seed()
 
         processed_receivers_df = pd.DataFrame()
 

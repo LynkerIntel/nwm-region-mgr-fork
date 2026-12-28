@@ -15,7 +15,6 @@ Notes:
 """
 
 import logging
-import random
 import warnings
 
 import numpy as np
@@ -73,8 +72,7 @@ class ClusterPairer(Pairer):
         4.  Apply clustering to pair each receiver catchment with a donor catchment.
         5.  If a receiver is not able to be clustered with a donor, then associate it with the spatially nearest donor in the group.
         """
-        np.random.seed(5)
-        random.seed(5)
+        self.set_random_seed()
         logger.info(
             f"Total number of receivers to be paired with donors: {self.total_number_of_receivers}"
         )
@@ -672,7 +670,7 @@ class KmeansPairer(ClusterPairer):
             n_clusters=2,
             n_init=self.config["n_init"],
             max_iter=self.config["n_iter_max"],
-            random_state=42,
+            random_state=self.seed_or(42),
         ).fit(df_attr_reduced)
 
 
@@ -696,7 +694,7 @@ class KmedoidsPairer(ClusterPairer):
             init=self.config["init"],
             n_clusters=2,
             max_iter=self.config["n_iter_max"],
-            random_state=42,
+            random_state=self.seed_or(42),
         ).fit(df_attr_reduced)
 
 
@@ -735,6 +733,13 @@ class BIRCHPairer(ClusterPairer):
         logger.info("perform clustering using BIRCH approach ...")
         return self._pair()
 
+    def shuffle_seed(self, iteration_count: int) -> int | np.random.RandomState:
+        """Seed of one shuffle: a different one each iteration, and for each random_seed."""
+        seed = self.config.get("random_seed")
+        if seed is None:
+            return iteration_count
+        return np.random.RandomState([seed, iteration_count])
+
     def _apply_algorithm(
         self, df_attr_reduced: pd.DataFrame, receivers: list, donors: list
     ) -> Birch:
@@ -750,7 +755,7 @@ class BIRCHPairer(ClusterPairer):
                 iteration_count += 1
                 kk = kk + 1
                 df_attr_reduced_reordered = df_attr_reduced.sample(
-                    frac=1, random_state=iteration_count
+                    frac=1, random_state=self.shuffle_seed(iteration_count)
                 )  # reorder the data
                 fit = Birch(
                     branching_factor=self.config["branching_factor"],
