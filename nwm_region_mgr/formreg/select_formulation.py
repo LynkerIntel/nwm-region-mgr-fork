@@ -46,6 +46,8 @@ def _get_gages_with_shared_formulations(
 ) -> Tuple[bool, List[str], List[str]]:
     """Identify the largest formulation set shared by at least `min_gages` gages.
 
+    If several sets of that size qualify, the first in alphabetical order is chosen.
+
     Args:
         df (pd.DataFrame): Must contain `gage_col` and 'formulation' columns.
         min_gages (int): Minimum number of gages that must share the same formulations.
@@ -64,8 +66,8 @@ def _get_gages_with_shared_formulations(
     gage_ids = list(gage_to_formulations.index)
     gage_form_sets = gage_to_formulations.tolist()
 
-    # Step 1: Get all unique formulations across gages
-    all_formulations = set().union(*gage_form_sets)
+    # Step 1: Get all unique formulations across gages (sorted, as a set has no fixed order)
+    all_formulations = sorted(set().union(*gage_form_sets))
 
     # Step 2: Loop through combinations of formulations, largest sets first
     for r in range(len(all_formulations), 0, -1):  # Start from largest combos
@@ -80,7 +82,7 @@ def _get_gages_with_shared_formulations(
                 logger.debug(
                     f"Found {len(matching_gages)} gages ({matching_gages}) sharing formulations: {combo_set}."
                 )
-                return True, matching_gages, list(combo_set)
+                return True, matching_gages, list(combo)
 
     return False, [], []
 
