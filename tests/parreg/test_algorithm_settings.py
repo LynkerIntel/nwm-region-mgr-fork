@@ -1,12 +1,14 @@
 """Settings shared by the pairing algorithms must reach them."""
 
 import logging
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
+import yaml
 
-from nwm_region_mgr.parreg.config_schema import AlgorithmConfig
+from nwm_region_mgr.parreg.config_schema import AlgorithmConfig, Config
 from nwm_region_mgr.parreg.funcs_clust import (
     BIRCHPairer,
     HDBSCANPairer,
@@ -91,15 +93,58 @@ def test_min_var_pca_decides_the_number_of_components(
 
 
 @pytest.mark.unit
-def test_general_settings_reach_algorithms_without_their_own_block():
+def test_general_settings_hold_unless_an_algorithm_sets_its_own():
     """min_var_pca holds for all algorithms, unless one sets its own."""
     config = AlgorithmConfig(
         algo_general={"min_var_pca": 0.6}, kmeans={"min_var_pca": 0.7}, gower={}
     )
     assert config.kmeans.min_var_pca == 0.7
     assert config.gower.min_var_pca == 0.6
-    assert config.birch.min_var_pca == 0.6
-    assert config.hdbscan.n_donor_max == 20  # its own default, as before
+
+
+def sample_config(algorithm):
+    """The sample config, set to run one algorithm."""
+    folder = Path(__file__).resolve().parents[2] / "configs"
+    general, config = (
+        yaml.safe_load((folder / f"config_{name}.yaml").read_text())
+        for name in ("general", "parreg")
+    )
+    config["general"] = {
+        **general["general"],
+        **config["general"],
+        "n_procs": 1,
+        "algorithm_list": [algorithm],
+    }
+    return config
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("algorithm", PAIRERS)
+def test_listed_algorithm_without_a_block_is_an_error(algorithm):
+    """An algorithm must not run on defaults because its block is missing or misspelled."""
+    config = sample_config(algorithm)
+    Config(**config)
+
+    config = sample_config(algorithm)
+    del config["algorithms"][algorithm]
+    with pytest.raises(ValueError, match=f"missing from the 'algorithms'.*{algorithm}"):
+        Config(**config)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("value", [0, 1.0, 80, -0.1])
+def test_impossible_min_var_pca_is_rejected_when_the_config_is_loaded(value):
+    """PCA would only fail on these values partway through a run."""
+    with pytest.raises(ValueError, match="min_var_pca"):
+        AlgorithmConfig(algo_general={"min_var_pca": value})
+
+
+@pytest.mark.integration
+def test_min_var_pca_null_keeps_all_components(caplog):
+    """This is the way to ask for all of the variance."""
+    with caplog.at_level(logging.INFO):
+        run_pairer("kmeans", general={"min_var_pca": None})
+    assert f"Number of PCs selected: {len(ATTRS)}" in caplog.messages
 
 
 @pytest.mark.unit
@@ -151,7 +196,9 @@ def test_birch_shuffles_differ_by_iteration_and_seed():
 @pytest.mark.unit
 def test_random_seed_reaches_every_algorithm():
     """The seed is set once, for all algorithms, and is off by default."""
-    config = AlgorithmConfig(algo_general={"random_seed": 7}, kmeans={"n_init": 3})
+    config = AlgorithmConfig(
+        algo_general={"random_seed": 7}, kmeans={"n_init": 3}, birch={}
+    )
     assert config.kmeans.random_seed == config.birch.random_seed == 7
     assert AlgorithmConfig().kmeans.random_seed is None
     with pytest.raises(ValueError, match="random_seed"):

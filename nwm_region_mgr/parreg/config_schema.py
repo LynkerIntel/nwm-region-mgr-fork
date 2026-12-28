@@ -452,7 +452,12 @@ class AlgoGeneral(BaseModel):
     )
     min_var_pca: float | None = Field(
         default=0.8,
-        description="Minimum total variance explained by chosen PCA components",
+        gt=0,
+        lt=1,
+        description=(
+            "Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 "
+            "(both excluded). Set to null to keep all components."
+        ),
         examples=0.8,
     )
     random_seed: int | None = Field(
@@ -461,7 +466,8 @@ class AlgoGeneral(BaseModel):
         le=2**32 - 1,
         description=(
             "Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. "
-            "If not set, the fixed seeds in the code are used."
+            "If not set, the fixed seeds in the code are used. Give each seed its own run_name, "
+            "because pairs that already exist are not computed again."
         ),
         examples=1,
     )
@@ -712,14 +718,10 @@ class AlgorithmConfig(BaseModel):
             )
         ]
 
-        # an algorithm without its own block still follows these general parameters
-        shared = {k: general[k] for k in ("min_var_pca", "random_seed") if k in general}
-
         # merge general parameters into each algorithm's parameters
+        # (do not add blocks that are missing: check_required_algorithms_present looks for them)
         for key in algo_fields:
-            if key not in values:
-                values[key] = dict(shared)
-            elif values[key] is not None:
+            if key in values and values[key] is not None:
                 values[key] = {**general, **values[key]}
 
         return values
