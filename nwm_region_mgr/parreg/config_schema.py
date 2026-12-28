@@ -451,7 +451,7 @@ class AlgoGeneral(BaseModel):
         examples=3,
     )
     min_var_pca: float | None = Field(
-        default=0.9,
+        default=0.8,
         description="Minimum total variance explained by chosen PCA components",
         examples=0.8,
     )
@@ -702,9 +702,14 @@ class AlgorithmConfig(BaseModel):
             )
         ]
 
+        # an algorithm without its own block still follows these general parameters
+        shared = {k: general[k] for k in ("min_var_pca",) if k in general}
+
         # merge general parameters into each algorithm's parameters
         for key in algo_fields:
-            if key in values and values[key] is not None:
+            if key not in values:
+                values[key] = dict(shared)
+            elif values[key] is not None:
                 values[key] = {**general, **values[key]}
 
         return values

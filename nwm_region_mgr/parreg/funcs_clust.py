@@ -104,7 +104,8 @@ class ClusterPairer(Pairer):
 
             # apply principal component analysis to reduce dimensionality
             df_attr_reduced, _ = utils_algo.apply_pca(
-                df_attr.drop(self.config["non_attr_cols"], axis=1)
+                df_attr.drop(self.config["non_attr_cols"], axis=1),
+                self.config["min_var_pca"],
             )
 
             # convert to float32 to save memory for clustering algorithms

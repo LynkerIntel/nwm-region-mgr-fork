@@ -77,6 +77,7 @@ def run_pairer(algorithm, div_col, dist_spatial):
         "non_attr_cols": [div_col, "is_donor", "snowy"],
         "max_spa_dist": 1500,
         "n_donor_max": 3,
+        "min_var_pca": 0.8,
         "njobs": 1,
         **settings,
     }

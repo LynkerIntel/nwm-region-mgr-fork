@@ -150,7 +150,7 @@ def get_valid_attrs(
     return df_attr
 
 
-def apply_pca(data0: pd.DataFrame, min_var: float = 0.8) -> pd.DataFrame:
+def apply_pca(data0: pd.DataFrame, min_var: float | None) -> pd.DataFrame:
     """Apply Principal Component Analysis to the attributes."""
     # standardize the data
     scaled_data = StandardScaler().fit_transform(data0)

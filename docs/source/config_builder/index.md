@@ -628,13 +628,13 @@ Class `AlgorithmConfig`.
 
 | Field | Type(s) | Description | Default | Example(s) |
 | --- | --- | --- | --- | --- |
-| algo_general | AlgoGeneral | General configurations shared by all regionalization algorithms. | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 |
-| gower | Gower | Configurations for the distance-based algorithm Gower. | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 min_attr_dist=0.1 max_attr_dist=0.2 min_spa_dist=100.0 zero_spa_dist=1.0 | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 min_attr_dist=0.1 max_attr_dist=0.2 min_spa_dist=100.0 zero_spa_dist=1.0 |
-| urf | URF | Configurations for the distance-based algorithm Unsupervised Random Forest (URF) | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 pca=False n_trees=500 max_depth=3 min_attr_dist=None max_attr_dist=None min_spa_dist=None zero_spa_dist=None | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 pca=False n_trees=500 max_depth=3 min_attr_dist=None max_attr_dist=None min_spa_dist=None zero_spa_dist=None |
-| kmeans | KMeans | Configurations for the clustering algorithm K-means | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 n_iter_max=100 init='k-means++' n_init=None | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 n_iter_max=100 init='k-means++' n_init=None |
-| kmedoids | KMedoids | Configurations for the clustering algorithm K-medoids | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 n_iter_max=None init='heuristic' | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 n_iter_max=None init='heuristic' |
-| hdbscan | HDBSCAN | ('Configurations for the clustering algorithm Hierarchical Density Based Spatial Clustering of Applications with Noise (HDBSCAN)',) | max_spa_dist=1000.0 n_donor_max=20 min_var_pca=0.9 min_cluster_size=3 | max_spa_dist=1000.0 n_donor_max=20 min_var_pca=0.9 min_cluster_size=3 |
-| birch | Birch | ('Configurations for the clustering algorithm Balanced Iterative Reducing and Clustering using Hierarchies (BIRCH)',) | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 branching_factor=50 min_thresh=1.5 max_thresh=4.0 max_resample=20 | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.9 branching_factor=50 min_thresh=1.5 max_thresh=4.0 max_resample=20 |
+| algo_general | AlgoGeneral | General configurations shared by all regionalization algorithms. | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 |
+| gower | Gower | Configurations for the distance-based algorithm Gower. | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 min_attr_dist=0.1 max_attr_dist=0.2 min_spa_dist=100.0 zero_spa_dist=1.0 | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 min_attr_dist=0.1 max_attr_dist=0.2 min_spa_dist=100.0 zero_spa_dist=1.0 |
+| urf | URF | Configurations for the distance-based algorithm Unsupervised Random Forest (URF) | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 pca=False n_trees=500 max_depth=3 min_attr_dist=None max_attr_dist=None min_spa_dist=None zero_spa_dist=None | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 pca=False n_trees=500 max_depth=3 min_attr_dist=None max_attr_dist=None min_spa_dist=None zero_spa_dist=None |
+| kmeans | KMeans | Configurations for the clustering algorithm K-means | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 n_iter_max=100 init='k-means++' n_init=None | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 n_iter_max=100 init='k-means++' n_init=None |
+| kmedoids | KMedoids | Configurations for the clustering algorithm K-medoids | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 n_iter_max=None init='heuristic' | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 n_iter_max=None init='heuristic' |
+| hdbscan | HDBSCAN | ('Configurations for the clustering algorithm Hierarchical Density Based Spatial Clustering of Applications with Noise (HDBSCAN)',) | max_spa_dist=1000.0 n_donor_max=20 min_var_pca=0.8 min_cluster_size=3 | max_spa_dist=1000.0 n_donor_max=20 min_var_pca=0.8 min_cluster_size=3 |
+| birch | Birch | ('Configurations for the clustering algorithm Balanced Iterative Reducing and Clustering using Hierarchies (BIRCH)',) | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 branching_factor=50 min_thresh=1.5 max_thresh=4.0 max_resample=20 | max_spa_dist=1000.0 n_donor_max=3 min_var_pca=0.8 branching_factor=50 min_thresh=1.5 max_thresh=4.0 max_resample=20 |
 
 (parameter-regionalization-schemas-algorithms-algo-general)=
 
@@ -646,7 +646,7 @@ Class `AlgoGeneral`.
 | --- | --- | --- | --- | --- |
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria | 3 | 3 |
-| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.9 | 0.8 |
+| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.8 | 0.8 |
 
 (parameter-regionalization-schemas-algorithms-gower)=
 
@@ -658,7 +658,7 @@ Class `Gower`. Inherits `AlgoGeneral`.
 | --- | --- | --- | --- | --- |
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria | 3 | 3 |
-| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.9 | 0.8 |
+| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.8 | 0.8 |
 | min_attr_dist | float \| NoneType | Minimum attribute distance. If one or more donors have a distance to receiver smaller than this threshold, stop searching. | 0.1 | 0.1 |
 | max_attr_dist | float \| NoneType | Maximum attribute distance. Donors with distance to receiver larger than this value are discarded, unless no donor smaller than this threshold is available. | 0.2 | 0.25 |
 | min_spa_dist | float \| NoneType | Starting distance (km) to iteratively search for donors in the neighborhood | 100.0 | 200.0 |
@@ -674,7 +674,7 @@ Class `KMeans`. Inherits `AlgoGeneral`.
 | --- | --- | --- | --- | --- |
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria | 3 | 3 |
-| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.9 | 0.8 |
+| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.8 | 0.8 |
 | n_iter_max | int \| NoneType | Maximum number of iterations for the algorithm. | 100 | 100 |
 | init | str = k-means++ \| random \| NoneType | Method for initialization. | k-means++ | k-means++ |
 | n_init | int \| NoneType | Number of times the k-means algorithm will be run with different centroid seeds. | None | 3 |
@@ -689,7 +689,7 @@ Class `KMedoids`. Inherits `AlgoGeneral`.
 | --- | --- | --- | --- | --- |
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria | 3 | 3 |
-| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.9 | 0.8 |
+| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.8 | 0.8 |
 | n_iter_max | int \| NoneType | Maximum number of iterations for the algorithm. | None | 100 |
 | init | str = random \| heuristic \| k-medoids++ \| build \| NoneType | Method for initialization. | heuristic | heuristic |
 
@@ -703,7 +703,7 @@ Class `Birch`. Inherits `AlgoGeneral`.
 | --- | --- | --- | --- | --- |
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria | 3 | 3 |
-| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.9 | 0.8 |
+| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.8 | 0.8 |
 | branching_factor | int \| NoneType | Branching factor for the BIRCH algorithm. | 50 | 50 |
 | min_thresh | float \| NoneType | Minimum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds between min_thresh and max_thresh to identify a suitable threshold. | 1.5 | 1.5 |
 | max_thresh | float \| NoneType | Maximum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds between min_thresh and max_thresh to identify a suitable threshold. | 4.0 | 4.0 |
@@ -719,7 +719,7 @@ Class `HDBSCAN`. Inherits `AlgoGeneral`.
 | --- | --- | --- | --- | --- |
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria. | 20 | 20 |
-| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.9 | 0.8 |
+| min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components | 0.8 | 0.8 |
 | min_cluster_size | int \| NoneType | Minimum size of clusters (to avoid being considered noise) | 3 | 3 |
 
 (parameter-regionalization-schemas-output)=

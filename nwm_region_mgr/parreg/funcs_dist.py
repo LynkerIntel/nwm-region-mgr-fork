@@ -306,7 +306,8 @@ class GowerPairer(DistancePairer):
     ):
         """Process data."""
         df_attr_reduced, weights = utils_algo.apply_pca(
-            df_attr_for_round.drop(self.config["non_attr_cols"], axis=1)
+            df_attr_for_round.drop(self.config["non_attr_cols"], axis=1),
+            self.config["min_var_pca"],
         )
 
         time1 = time.time()
@@ -390,7 +391,8 @@ class URFPairer(DistancePairer):
             )
         else:
             df_attr_reduced, _ = utils_algo.apply_pca(
-                df_attr_for_round.drop(self.config["non_attr_cols"], axis=1)
+                df_attr_for_round.drop(self.config["non_attr_cols"], axis=1),
+                self.config["min_var_pca"],
             )
 
         # Compute row positions for donors & receivers
