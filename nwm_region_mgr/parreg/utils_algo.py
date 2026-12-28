@@ -52,8 +52,9 @@ def compute_pairwise_centroid_distances(
     y = np.array([centroids_b.x.values, centroids_b.y.values]).T / 1000
     del centroids_b
 
-    x = downscale(x)
-    y = downscale(y)
+    # whole km; signed, because x is negative west of 96 degrees W in EPSG:5070
+    x = x.round()
+    y = y.round()
     data = pairwise_distances_chunked(x, y, metric="sqeuclidean")
     del x
     del y
@@ -71,14 +72,6 @@ def compute_pairwise_centroid_distances(
     data = data.sort_index(axis=0)
     data = data.sort_index(axis=1)
     return data
-
-
-def downscale(arr):
-    """Downscale a NumPy array to a smaller integer type if possible."""
-    max_val = arr.flatten().max()
-    for i in [np.uint8, np.uint16, np.uint32]:
-        if max_val <= np.iinfo(i).max:
-            return arr.round().astype(i)
 
 
 def compute_distances_for_a(
