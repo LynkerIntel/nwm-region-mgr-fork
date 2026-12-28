@@ -1113,6 +1113,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
 
             algorithm_config = self.update_algorithm_config(pairer_name, df_attr_all)
             pairer = self.pairers[pairer_name](
+                div_col=self.div_col,
                 config=algorithm_config,
                 df_attr_all=df_attr_all,
                 dist_spatial=dist_spatial,

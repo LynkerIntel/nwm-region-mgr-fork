@@ -99,6 +99,7 @@ class ClusterPairer(Pairer):
                 self.df_attributes,
                 self.attrs["main"],
                 self.config,
+                self.div_col,
             )
 
             # apply principal component analysis to reduce dimensionality

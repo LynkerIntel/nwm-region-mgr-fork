@@ -155,6 +155,7 @@ class DistancePairer(Pairer):
                         attr_distance_to_current_donors,
                         self.dist_spatial,
                         self.df_attr_all,
+                        self.div_col,
                     ),
                 ),
                 axis=0,
@@ -230,6 +231,7 @@ class DistancePairer(Pairer):
                     df_attr0,
                     self.attrs[run],
                     self.config,
+                    self.div_col,
                 )
                 # donors and receivers for this round
                 donors_for_round = df_attr_for_round[df_attr_for_round["is_donor"]][
@@ -448,4 +450,5 @@ class ProximityPairer(Pairer):
             None,
             self.dist_spatial,
             None,
+            self.div_col,
         )
