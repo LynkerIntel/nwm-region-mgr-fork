@@ -31,6 +31,7 @@ Functions:
     - number_of_receiver: Get the number of receivers.
     - dist_file: Build the path for the spatial distance file.
     - dist_spatial: Get the spatial distance DataFrame.
+    - warn_if_distances_impossible: Warn if existing pairs were made with wrong distances of an older version.
     - set_formulation_dict: Set the {formulation: catchments} dictionary.
     - get_base_attr_list_all: Get the base attribute list from all datasets.
     - df_attrs_all: Get the DataFrame containing all attributes.
@@ -102,6 +103,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             logger.info(
                 f"All pair files already exist for VPU {self.vpu}, skipping parameter regionalization."
             )
+            self.warn_if_distances_impossible()
             return
 
         logger.info(
@@ -149,9 +151,9 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             raise ValueError(
                 f"Donor gage file must contain 'longitude' and 'latitude' columns: {gage_file}"
             )
-        if "gage_id" not in donors.columns:
+        if self.gage_col not in donors.columns:
             raise ValueError(
-                f"Donor gage file must contain 'gage_id' column: {gage_file}"
+                f"Donor gage file must contain '{self.gage_col}' column: {gage_file}"
             )
 
         # validate coordinates (skip NaNs)
@@ -254,7 +256,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         # Find donors in the buffered VPU
         donor_basins = self.donor_gdf_3857[
             self.donor_gdf_3857.geometry.within(self.hydrofabric_buffered_polygon)
-        ]["gage_id"].tolist()
+        ][self.gage_col].tolist()
 
         if not donor_basins:
             logger.warning(
@@ -363,7 +365,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         """Determine the VPUs of the donor basins."""
         df_cwt = self.gage_crosswalk
         return (
-            df_cwt[df_cwt["gage_id"].isin(self.donor_basins)]["vpu_id"]
+            df_cwt[df_cwt[self.gage_col].isin(self.donor_basins)][self.vpu_col]
             .unique()
             .tolist()
         )
@@ -400,8 +402,8 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         )
 
         # filter by vpu
-        if "vpu_id" in df_cwt.columns:
-            df_cwt = df_cwt[df_cwt["vpu_id"] == vpu]
+        if self.vpu_col in df_cwt.columns:
+            df_cwt = df_cwt[df_cwt[self.vpu_col] == vpu]
             donors = df_cwt[self.gage_col].unique().tolist()
 
             # further filter donors to those that are in the donor_basins_all list
@@ -419,7 +421,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             )
         else:
             raise ValueError(
-                f"Column 'vpu_id' not found in {self.config.general.gage_divide_cwt_file}. Cannot filter by VPU."
+                f"Column '{self.vpu_col}' not found in {self.config.general.gage_divide_cwt_file}. Cannot filter by VPU."
             )
 
         if not donors:
@@ -543,6 +545,17 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             f"donor_receiver_dist_{self.config.general.domain}_vpu{self.vpu}.{out.format}",
         )
 
+    def warn_if_distances_impossible(self) -> None:
+        """Warn if the existing pairs were made with wrong distances of an older version."""
+        if self.dist_file.is_file() and utils_algo.has_impossible_distances(
+            read_table(self.dist_file).select_dtypes("number")
+        ):
+            logger.warning(
+                f"{self.dist_file} has impossible distances, written by an older version. "
+                "Pairs made with that file may be wrong and are not computed again: "
+                "delete them, or use a new run_name."
+            )
+
     def set_formulation_dict(self, frp: FRP):
         """Get the formulation lookup table."""
         df_form_all = pd.DataFrame()
@@ -595,21 +608,34 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
                 f"These receivers will be paired with donors without considering formulations."
             )
 
-        # add donors and receivers with missing formulation to form_dict, assigning formulation as 'unknown'
-        if donors_missing or receivers_missing:
-            form_dict["unknown"] = list(donors_missing) + list(receivers_missing)
+        # add receivers with missing formulation to form_dict, assigning formulation as 'unknown'
+        # (not the donors: these receivers are paired with the donors that have a formulation)
+        if receivers_missing:
+            form_dict["unknown"] = sorted(receivers_missing)
             logger.info(
-                "Assigning 'unknown' formulation to donors and receivers with missing formulations"
+                "Assigning 'unknown' formulation to receivers with missing formulations"
             )
 
         self.formulation_dict = form_dict
 
     def compute_donor_receiver_spatial_distance(self):
         """Compute spatial distance."""
+        df_spatial_dist = None
         if self.dist_file.exists():
             logger.info(f"Spatial distance file already exists: {self.dist_file}")
             df_spatial_dist = read_table(self.dist_file)
+            reused_donors = df_spatial_dist.columns.intersection(
+                self.gdf_donors[self.div_col]
+            )
+            if utils_algo.has_impossible_distances(df_spatial_dist[reused_donors]):
+                logger.warning(
+                    f"{self.dist_file} has impossible distances, written by an older version. "
+                    "All distances are computed again. Pairs made with that file may be wrong and are "
+                    "not computed again: delete them, or use a new run_name."
+                )
+                df_spatial_dist = None
 
+        if df_spatial_dist is not None:
             # check if the spatial distance data includes all donors and receivers
             # if not, identify the missing donors and receivers, compute the distance for them and add to the existing dataframe
             logger.info(
@@ -702,7 +728,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         df_attrs_all = []
         for dataset_name in self.datasets:
             dataset = getattr(self.config.attr_datasets, dataset_name)
-            df_attrs = dataset.get_attr_data()
+            df_attrs = dataset.get_attr_data(id_name=self.div_col)
 
             df_attrs = df_attrs.rename(
                 columns=lambda x: x if x == self.div_col else f"{dataset_name}_{x}"
@@ -734,14 +760,17 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
 
     @cached_property
     def get_base_attr_list_all(self) -> list:
-        """Get the base attribute list from all datasets."""
+        """Get the base attribute list from all datasets, in the order of the config.
+
+        The order matters: the random forest of urf gives other distances for another order.
+        """
         base_attr_list = []
         for dataset_name in self.datasets:
             attrs = getattr(self.config.attr_datasets, dataset_name).base_attr_list
             if attrs is not None:
                 base_attr_list.extend([dataset_name + "_" + x for x in attrs])
 
-        return list(set(base_attr_list))
+        return list(dict.fromkeys(base_attr_list))
 
     def check_missing_attrs(self, ids: list, list_type: str):
         """Check for missing attributes."""
@@ -1073,6 +1102,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         dist_spatial: pd.DataFrame,
         processed_receivers_df: pd.DataFrame = None,
         receivers_tobe_processed: list = None,
+        donors: list = None,
     ) -> pd.DataFrame:
         """Conduct supplementary donor-receiver pairing.
 
@@ -1080,10 +1110,11 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
 
         Args:
             pairer_name: name of the pairing algorithm to use (e.g., "proximity")
-            df_attr_all: dataframe containing the full attribute data for all receivers and donors
+            df_attr_all: dataframe containing the attribute data of the receivers and the donors to choose from
             dist_spatial: dataframe containing the pair-wise spatial distance between donors and receivers
             processed_receivers_df: dataframe containing the already processed receivers
             receivers_tobe_processed: list of receivers to be processed
+            donors: donors to choose from; if not given, those in df_attr_all
 
         Returns:
             processed_receivers_df: dataframe containing the updated receiver-donor pairs.
@@ -1113,13 +1144,14 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
 
             algorithm_config = self.update_algorithm_config(pairer_name, df_attr_all)
             pairer = self.pairers[pairer_name](
+                div_col=self.div_col,
                 config=algorithm_config,
                 df_attr_all=df_attr_all,
                 dist_spatial=dist_spatial,
             )
 
             # conduct pairing for the remaining receivers
-            df_new = pairer.pair(receivers=receivers_tobe_processed)
+            df_new = pairer.pair(donors=donors, receivers=receivers_tobe_processed)
             new_receivers_df = pd.concat([new_receivers_df, df_new])
 
         return new_receivers_df
@@ -1234,12 +1266,14 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             form_values: list of div_ids in the formulation
 
         Returns:
-            donors_in_form: list of donors in the formulation
-            receivers_in_form: list of receivers in the formulation
+            donors_in_form: sorted list of donors in the formulation
+            receivers_in_form: sorted list of receivers in the formulation
+
+        If the formulation has receivers but no donors, all donors with a formulation are returned.
 
         """
-        donors_in_form = list(set(self.donors) & set(form_values))
-        receivers_in_form = list(set(self.receivers) & set(form_values))
+        donors_in_form = sorted(set(self.donors) & set(form_values))
+        receivers_in_form = sorted(set(self.receivers) & set(form_values))
 
         form_no = list(self.formulation_dict).index(form_key) + 1
         if not receivers_in_form:
@@ -1249,12 +1283,13 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             )
             return [], []
 
-        # use all donors if no donors in the current formulation
+        # use all donors with a formulation if no donors in the current formulation
         if receivers_in_form and not donors_in_form:
             msg = f"No donors found for formulation #{form_no} ['{form_key}'] in VPU {self.vpu}. "
             msg += f"Formulation will not be used for pairing for these receivers ({len(receivers_in_form)})."
             logger.info(msg)
-            donors_in_form = self.donors
+            with_formulation = set().union(*self.formulation_dict.values())
+            donors_in_form = sorted(set(self.donors) & with_formulation)
 
         logger.info(
             f"Processing formulation #{form_no}: "
@@ -1464,24 +1499,34 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
                         by=["is_donor", self.div_col], ascending=[False, True]
                     )
 
-                    # execute pairing function
-                    pairer = self.pairers[pairer_name](
-                        div_col=self.div_col,
-                        config=algorithm_config,
-                        df_attr_all=df_attr_form,
-                        dist_spatial=dist_spatial.loc[
-                            receivers_in_form, donors_in_form
-                        ],
-                    )
-                    processed_receivers_df = pairer.pair()
+                    dist_form = dist_spatial.loc[receivers_in_form, donors_in_form]
 
-                    # supplementary pairing if needed
+                    # execute pairing function
+                    has_attributes = df_attr_form["is_donor"].any()
+                    if has_attributes:
+                        pairer = self.pairers[pairer_name](
+                            div_col=self.div_col,
+                            config=algorithm_config,
+                            df_attr_all=df_attr_form,
+                            dist_spatial=dist_form,
+                        )
+                        processed_receivers_df = pairer.pair()
+                    else:
+                        # proximity, below, needs no attributes
+                        logger.warning(
+                            f"None of the {len(donors_in_form)} donors has attributes. "
+                            f"Their receivers are paired by proximity instead of {pairer_name}."
+                        )
+                        processed_receivers_df = pd.DataFrame()
+
+                    # supplementary pairing if needed, with the donors of the same formulation
                     processed_receivers_df = self.supplementary_pairing(
                         "proximity",
-                        df_attr_all,
-                        dist_spatial,
+                        df_attr_form,
+                        dist_form,
                         processed_receivers_df,
                         receivers_in_form,
+                        donors=None if has_attributes else donors_in_form,
                     )
 
                     # check if all receivers have been processed

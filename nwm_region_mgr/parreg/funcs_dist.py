@@ -6,7 +6,6 @@ the distance computed by unsupervised random forest classification (method = "ur
 """
 
 import logging
-import random
 import time
 
 import numpy as np
@@ -155,6 +154,7 @@ class DistancePairer(Pairer):
                         attr_distance_to_current_donors,
                         self.dist_spatial,
                         self.df_attr_all,
+                        self.div_col,
                     ),
                 ),
                 axis=0,
@@ -191,8 +191,7 @@ class DistancePairer(Pairer):
 
     def pair(self):
         """Perform donor-receiver pairing using Gower's distance or URF approach."""
-        np.random.seed(5)
-        random.seed(5)
+        self.set_random_seed()
 
         processed_receivers_df = pd.DataFrame()
 
@@ -230,6 +229,7 @@ class DistancePairer(Pairer):
                     df_attr0,
                     self.attrs[run],
                     self.config,
+                    self.div_col,
                 )
                 # donors and receivers for this round
                 donors_for_round = df_attr_for_round[df_attr_for_round["is_donor"]][
@@ -304,7 +304,8 @@ class GowerPairer(DistancePairer):
     ):
         """Process data."""
         df_attr_reduced, weights = utils_algo.apply_pca(
-            df_attr_for_round.drop(self.config["non_attr_cols"], axis=1)
+            df_attr_for_round.drop(self.config["non_attr_cols"], axis=1),
+            self.config["min_var_pca"],
         )
 
         time1 = time.time()
@@ -388,7 +389,8 @@ class URFPairer(DistancePairer):
             )
         else:
             df_attr_reduced, _ = utils_algo.apply_pca(
-                df_attr_for_round.drop(self.config["non_attr_cols"], axis=1)
+                df_attr_for_round.drop(self.config["non_attr_cols"], axis=1),
+                self.config["min_var_pca"],
             )
 
         # Compute row positions for donors & receivers
@@ -448,4 +450,5 @@ class ProximityPairer(Pairer):
             None,
             self.dist_spatial,
             None,
+            self.div_col,
         )

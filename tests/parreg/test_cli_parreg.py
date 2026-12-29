@@ -20,7 +20,7 @@ ALGORITHMS = [
 @pytest.mark.slow
 @pytest.mark.parametrize("algorithm", ALGORITHMS)
 def test_cli_parreg_all_algorithms(tmp_path, algorithm, patched_config_dir):
-    """Test nwm_region_mgr parreg CLI command for all algorithms."""
+    """The parreg CLI command writes the pairs of each algorithm."""
     repo_root = Path(__file__).resolve().parents[2]
     cfg_dir = patched_config_dir
 
@@ -37,4 +37,6 @@ def test_cli_parreg_all_algorithms(tmp_path, algorithm, patched_config_dir):
         text=True,
     )
 
-    assert result.returncode == 0
+    assert result.returncode == 0, result.stderr[-2000:]
+    pairs = list(tmp_path.glob(f"outputs/region/*/pairs/pairs_{algorithm}_*.parquet"))
+    assert pairs, "the run ended without an error but wrote no pairs"

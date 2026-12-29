@@ -42,19 +42,23 @@ logger = logging.getLogger(__name__)
 def _get_gages_with_shared_formulations(
     df: pd.DataFrame,
     min_gages: int = 3,
+    gage_col: str = "gage_id",
 ) -> Tuple[bool, List[str], List[str]]:
     """Identify the largest formulation set shared by at least `min_gages` gages.
 
+    If several sets of that size qualify, the first in alphabetical order is chosen.
+
     Args:
-        df (pd.DataFrame): Must contain 'gage_id' and 'formulation' columns.
+        df (pd.DataFrame): Must contain `gage_col` and 'formulation' columns.
         min_gages (int): Minimum number of gages that must share the same formulations.
+        gage_col (str): Column name for gage ID in `df`.
 
     Returns:
         (True, [gages], [shared_formulations]) if found, else (False, [], [])
 
     """
-    # Build mapping from gage_id -> set of formulations
-    gage_to_formulations = df.groupby("gage_id")["formulation"].apply(
+    # Build mapping from gage ID -> set of formulations
+    gage_to_formulations = df.groupby(gage_col)["formulation"].apply(
         lambda x: frozenset(x)
     )
 
@@ -62,8 +66,8 @@ def _get_gages_with_shared_formulations(
     gage_ids = list(gage_to_formulations.index)
     gage_form_sets = gage_to_formulations.tolist()
 
-    # Step 1: Get all unique formulations across gages
-    all_formulations = set().union(*gage_form_sets)
+    # Step 1: Get all unique formulations across gages (sorted, as a set has no fixed order)
+    all_formulations = sorted(set().union(*gage_form_sets))
 
     # Step 2: Loop through combinations of formulations, largest sets first
     for r in range(len(all_formulations), 0, -1):  # Start from largest combos
@@ -78,7 +82,7 @@ def _get_gages_with_shared_formulations(
                 logger.debug(
                     f"Found {len(matching_gages)} gages ({matching_gages}) sharing formulations: {combo_set}."
                 )
-                return True, matching_gages, list(combo_set)
+                return True, matching_gages, list(combo)
 
     return False, [], []
 
@@ -135,7 +139,7 @@ def _find_gages_nearest_neighbor(
         found_gages = False
         if len(gages) >= min_gages:
             found_gages, gages, formulations = _get_gages_with_shared_formulations(
-                df[df[gage_col].isin(gages)], min_gages=min_gages
+                df[df[gage_col].isin(gages)], min_gages=min_gages, gage_col=gage_col
             )
 
         # if no gages are found, increase the buffer size and try again
@@ -211,7 +215,7 @@ def _find_gages_upscaling(
         # if there are enough gages, check if they share the same formulations
         if ngage >= min_gages:
             found_gages, gages, formulations = _get_gages_with_shared_formulations(
-                df[df[gage_col].isin(gages)], min_gages=min_gages
+                df[df[gage_col].isin(gages)], min_gages=min_gages, gage_col=gage_col
             )
 
             if not found_gages:
@@ -270,7 +274,7 @@ def _find_calibration_gages(
 
     if len(gages0) >= nmin_gages:
         found_gages, gages0, formulations = _get_gages_with_shared_formulations(
-            df[df[gage_col].isin(gages0)], min_gages=nmin_gages
+            df[df[gage_col].isin(gages0)], min_gages=nmin_gages, gage_col=gage_col
         )
 
     # if there are enough gages at the current huc_id level, return them
@@ -870,7 +874,8 @@ def check_gage_formulation_uniqueness(
             df1.groupby("formulation")
             .size()
             .reset_index(name="count")
-            .sort_values(by="count", ascending=False)
+            # stable: of equally frequent formulations, the first in alphabetical order is used
+            .sort_values(by="count", ascending=False, kind="stable")
         )
         most_freq_form = df_count.iloc[0]["formulation"]
         logger.debug(

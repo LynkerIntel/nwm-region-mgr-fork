@@ -14,6 +14,18 @@ from sklearn.preprocessing import StandardScaler
 warnings.filterwarnings("ignore", category=FutureWarning, module="sklearn")
 logger = logging.getLogger(__name__)
 
+# Half the Earth's circumference (km). No two places are farther apart.
+MAX_DISTANCE_KM = 20_038
+
+
+def has_impossible_distances(distances: pd.DataFrame) -> bool:
+    """Whether any distance (km) is larger than half the Earth's circumference.
+
+    Older versions wrote about 65,500 km between places on either side of a zero coordinate of
+    EPSG:5070, which are 96 degrees W and a line of northing through Puerto Rico.
+    """
+    return bool((distances > MAX_DISTANCE_KM).to_numpy().any())
+
 
 def compute_pairwise_centroid_distances(
     group_a: gpd.GeoDataFrame,
@@ -52,8 +64,10 @@ def compute_pairwise_centroid_distances(
     y = np.array([centroids_b.x.values, centroids_b.y.values]).T / 1000
     del centroids_b
 
-    x = downscale(x)
-    y = downscale(y)
+    # whole km; signed, because in EPSG:5070 x is negative west of 96 degrees W, and y in the south
+    # of Puerto Rico
+    x = x.round()
+    y = y.round()
     data = pairwise_distances_chunked(x, y, metric="sqeuclidean")
     del x
     del y
@@ -71,14 +85,6 @@ def compute_pairwise_centroid_distances(
     data = data.sort_index(axis=0)
     data = data.sort_index(axis=1)
     return data
-
-
-def downscale(arr):
-    """Downscale a NumPy array to a smaller integer type if possible."""
-    max_val = arr.flatten().max()
-    for i in [np.uint8, np.uint16, np.uint32]:
-        if max_val <= np.iinfo(i).max:
-            return arr.round().astype(i)
 
 
 def compute_distances_for_a(
@@ -157,8 +163,11 @@ def get_valid_attrs(
     return df_attr
 
 
-def apply_pca(data0: pd.DataFrame, min_var: float = 0.8) -> pd.DataFrame:
-    """Apply Principal Component Analysis to the attributes."""
+def apply_pca(data0: pd.DataFrame, min_var: float | None) -> pd.DataFrame:
+    """Apply Principal Component Analysis to the attributes.
+
+    Keeps the components that explain at least the fraction min_var of the variance, or all if it is None.
+    """
     # standardize the data
     scaled_data = StandardScaler().fit_transform(data0)
 
@@ -239,12 +248,18 @@ def assign_donors(
     df_attr: pd.DataFrame,
     id_col: str = "div_id",
 ) -> pd.DataFrame:
-    """Assign donors based on clusters and spatial distance and apply additional constrains."""
+    """Assign donors based on clusters and spatial distance and apply additional constrains.
+
+    With attribute distances, only the n_donor_max most similar donors are kept. The spatially nearest
+    donor is assigned. Distances are rounded, so ties are common: equally near donors are ordered by
+    attribute distance, if there is one, and then by ID.
+    """
     df_donor = pd.DataFrame()
     for receiver in receivers:
-        # get spatial distances
-        dists1 = dist_spatial.loc[receiver, donors].to_numpy()
-        donors1 = donors.copy()
+        # get spatial distances, with the donors in ID order; the sorts below are stable, so they
+        # keep that order for equal distances
+        donors1 = sorted(donors)
+        dists1 = dist_spatial.loc[receiver, donors1].to_numpy()
 
         # apply additional donor constraints1
         if df_attr is not None:
@@ -256,7 +271,7 @@ def assign_donors(
         if dist_attr is not None:
             ix0 = [donors.index(i) for i in donors1]
             dist_attr = [dist_attr.iloc[i] for i in ix0]
-            ix1 = np.argsort(dist_attr)[
+            ix1 = np.argsort(dist_attr, kind="stable")[
                 range(min(len(dist_attr), config["n_donor_max"]))
             ]
             dist_attr1 = np.array(dist_attr)[ix1]
@@ -264,7 +279,7 @@ def assign_donors(
             donors1 = np.array(donors1)[ix1]
 
         # order donors by spatial distance
-        ix1 = np.argsort(dists1)
+        ix1 = np.argsort(dists1, kind="stable")
         # dists1 = dists1.iloc[ix1]
         dists1 = dists1[ix1]
         donors1 = np.array(donors1)[ix1]

@@ -50,6 +50,7 @@ def minimal_config():
         "max_attr_dist": 999,
         "min_attr_dist": 0,
         "njobs": 1,
+        "min_var_pca": 0.8,
         "pca": False,
         "n_trees": 5,
         "max_depth": 3,

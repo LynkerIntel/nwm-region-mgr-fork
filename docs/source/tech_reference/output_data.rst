@@ -612,7 +612,7 @@ Sample file path: ``outputs/region/test/pairs/pairs_kmeans_conus_vpu03S.parquet`
      - object
 
    * - tag
-     - Identifier indicating whether the donor is found using all selected attributes during the "main" run or using basic attributes during the "basic" run.
+     - How the donor was found: "main" (using all selected attributes), "base" (using only the base attributes; distance-based algorithms), "proximity" (nearest donor), or "manual" (manual pairings). "donor" marks calibrated catchments, which are paired with themselves.
      - object
 
    * - donor
@@ -665,7 +665,7 @@ Sample file path: ``outputs/region/test/pairs/pairs_gower_conus_vpu03S.parquet``
      - object
 
    * - tag
-     - Identifier indicating whether the donor is found using all selected attributes during the "main" run or using basic attributes during the "basic" run.
+     - How the donor was found: "main" (using all selected attributes), "base" (using only the base attributes; distance-based algorithms), "proximity" (nearest donor), or "manual" (manual pairings). "donor" marks calibrated catchments, which are paired with themselves.
      - object
 
    * - donor

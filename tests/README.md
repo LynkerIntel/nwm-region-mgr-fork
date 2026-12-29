@@ -44,11 +44,20 @@ tests/
 
 ## Requirements
 
-Install test dependencies:
+Install the package with the parameter regionalization and test dependencies, in the versions of `uv.lock`:
 
 ```
-pip install pytest
+uv sync --locked --python 3.11 --extra parreg --extra dev
 ```
+
+or in the newest versions allowed:
+
+```
+pip install -e .[parreg,dev]
+```
+
+The slow tests also need the static input data. If the folder `LOCAL_STATIC_DATA_DIR` in `conftest.py` exists, they use
+it. Otherwise, first replace the placeholder of `static_data_dir` in `configs/config_general.yaml`. They write only to temporary folders.
 ---
 
 ## Test Markers
@@ -57,6 +66,7 @@ Tests can be marked with custom markers to categorize them. Currently used marke
 include:
 * `@pytest.mark.unit` — for unit tests
 * `@pytest.mark.integration` — for integration tests
+* `@pytest.mark.functional` — for tests that run a full workflow step on small or mocked inputs
 * `@pytest.mark.slow` — for slow end-to-end tests. Currently these include tests that run the full `formreg` and 
   `parreg` pipelines (for each of the seven supported algorithms) using the sample configs defined in `configs/`.
 

@@ -8,7 +8,7 @@ import pytest
 
 @pytest.mark.slow
 def test_cli_formreg(tmp_path, patched_config_dir):
-    """Test nwm_region_mgr formreg CLI command."""
+    """The formreg CLI command writes the formulations."""
     repo_root = Path(__file__).resolve().parents[2]
 
     result = subprocess.run(
@@ -18,4 +18,6 @@ def test_cli_formreg(tmp_path, patched_config_dir):
         text=True,
     )
 
-    assert result.returncode == 0
+    assert result.returncode == 0, result.stderr[-2000:]
+    formulations = list(tmp_path.glob("outputs/region/*/formulations/form_*.parquet"))
+    assert formulations, "the run ended without an error but wrote no formulations"

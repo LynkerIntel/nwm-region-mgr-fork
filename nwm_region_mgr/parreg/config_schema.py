@@ -451,9 +451,24 @@ class AlgoGeneral(BaseModel):
         examples=3,
     )
     min_var_pca: float | None = Field(
-        default=0.9,
-        description="Minimum total variance explained by chosen PCA components",
+        default=0.8,
+        gt=0,
+        lt=1,
+        description=(
+            "Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 "
+            "(both excluded). Set to null to keep all components."
+        ),
         examples=0.8,
+    )
+    random_seed: int | None = Field(
+        default=None,
+        ge=0,
+        le=2**32 - 1,
+        description=(
+            "Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. "
+            "If not set, the fixed seeds in the code are used. Give each seed its own run_name, "
+            "because pairs that already exist are not computed again."
+        ),
     )
 
 
@@ -703,6 +718,7 @@ class AlgorithmConfig(BaseModel):
         ]
 
         # merge general parameters into each algorithm's parameters
+        # (do not add blocks that are missing: check_required_algorithms_present looks for them)
         for key in algo_fields:
             if key in values and values[key] is not None:
                 values[key] = {**general, **values[key]}
