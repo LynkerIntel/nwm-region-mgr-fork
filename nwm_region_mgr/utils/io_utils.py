@@ -28,6 +28,27 @@ _table_cache: dict[Path, pd.DataFrame] = {}
 _file_mtime: dict[Path, float] = {}  # track modification times
 
 
+def keep_set_nulls(data_dict: dict, model: BaseModel) -> dict:
+    """Put back the None values of a model whose default is another value.
+
+    Args:
+        data_dict: The dump of the model, without None values.
+        model: The model the dump was made from.
+
+    Returns:
+        The dictionary, changed in place.
+
+    """
+    for name, field in type(model).model_fields.items():
+        value = getattr(model, name)
+        if value is None:
+            if not field.is_required() and field.get_default() is not None:
+                data_dict[name] = None
+        elif isinstance(value, BaseModel) and name in data_dict:
+            keep_set_nulls(data_dict[name], value)
+    return data_dict
+
+
 def save_data(
     data: Union[pd.DataFrame, BaseModel],
     file_path: Union[str, Path],
@@ -96,8 +117,9 @@ def save_data(
             # Convert Enum values to their string representation for YAML serialization
             data_dict = convert_enum_to_value(data.model_dump())
 
-            # Remove None values from the data dictionary
-            data_dict = remove_nulls(data_dict)
+            # Remove None values from the data dictionary, except those that differ from the default:
+            # without them, a run from the saved config would use the default instead
+            data_dict = keep_set_nulls(remove_nulls(data_dict), data)
 
             # Dump the data to YAML file with inline list formatting
             # and without sorting keys to preserve the order of fields

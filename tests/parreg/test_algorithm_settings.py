@@ -16,6 +16,7 @@ from nwm_region_mgr.parreg.funcs_clust import (
     KmedoidsPairer,
 )
 from nwm_region_mgr.parreg.funcs_dist import GowerPairer, URFPairer
+from nwm_region_mgr.utils.io_utils import save_data
 
 DONORS = [f"d{i:02d}" for i in range(30)]
 RECEIVERS = [f"r{i:03d}" for i in range(150)]
@@ -203,3 +204,17 @@ def test_random_seed_reaches_every_algorithm():
     assert AlgorithmConfig().kmeans.random_seed is None
     with pytest.raises(ValueError, match="random_seed"):
         AlgorithmConfig(algo_general={"random_seed": -1})
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("min_var_pca", [None, 0.5])
+def test_saved_config_gives_the_same_settings(tmp_path, min_var_pca):
+    """A null that is not the default must be saved, or a run from the file differs."""
+    settings = AlgorithmConfig(
+        algo_general={"min_var_pca": min_var_pca}, gower=SETTINGS["gower"]
+    )
+    save_data(settings, tmp_path / "config.yaml")
+
+    saved = yaml.safe_load((tmp_path / "config.yaml").read_text())
+    assert AlgorithmConfig(**saved) == settings
+    assert "random_seed" not in saved["gower"]  # its default is null
