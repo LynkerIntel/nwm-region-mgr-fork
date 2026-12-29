@@ -1095,7 +1095,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
 
         Args:
             pairer_name: name of the pairing algorithm to use (e.g., "proximity")
-            df_attr_all: dataframe containing the full attribute data for all receivers and donors
+            df_attr_all: dataframe containing the attribute data of the receivers and the donors to choose from
             dist_spatial: dataframe containing the pair-wise spatial distance between donors and receivers
             processed_receivers_df: dataframe containing the already processed receivers
             receivers_tobe_processed: list of receivers to be processed
@@ -1480,22 +1480,22 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
                         by=["is_donor", self.div_col], ascending=[False, True]
                     )
 
+                    dist_form = dist_spatial.loc[receivers_in_form, donors_in_form]
+
                     # execute pairing function
                     pairer = self.pairers[pairer_name](
                         div_col=self.div_col,
                         config=algorithm_config,
                         df_attr_all=df_attr_form,
-                        dist_spatial=dist_spatial.loc[
-                            receivers_in_form, donors_in_form
-                        ],
+                        dist_spatial=dist_form,
                     )
                     processed_receivers_df = pairer.pair()
 
-                    # supplementary pairing if needed
+                    # supplementary pairing if needed, with the donors of the same formulation
                     processed_receivers_df = self.supplementary_pairing(
                         "proximity",
-                        df_attr_all,
-                        dist_spatial,
+                        df_attr_form,
+                        dist_form,
                         processed_receivers_df,
                         receivers_in_form,
                     )
