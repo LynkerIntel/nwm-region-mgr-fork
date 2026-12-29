@@ -7,7 +7,7 @@ Introduction
 The parameter regionalization process assigns pairs of divides as donors and receivers. Donor divides are calibrated
 divides. Receiver divides are uncalibrated divides that will have parameters assigned to them from their donor. Donor
 receiver pairings are assigned based on the proximity of divides in both spatial and physiographic parameter space.
-Several methods are provided for pairing, including clustering methods (kmeans, kmedoids, HDBSCAN, URF), distance
+Several methods are provided for pairing, including clustering methods (kmeans, kmedoids, HDBSCAN, BIRCH), distance
 methods (Gower, URF), and spatial proximity. Typically, spatial proximity is used as a fallback method for
 any unpaired receivers after the main pairing (clustering or distance) method is applied.
 
@@ -57,7 +57,8 @@ Process
 
      * Apply a distance or clustering algorithm (see method specifics below) to assign a donor to each receiver.
 
-       * **distance methods** (gower, urf): assign nearest donor in attribute space to each receiver
+       * **distance methods** (gower, urf): keep the ``n_donor_max`` nearest donors in attribute space for each receiver,
+         and assign the spatially nearest of them
 
          * First pass: use all primary attributes.
          * Second pass (if needed): use only ``base attributes``.
@@ -72,8 +73,8 @@ Process
    using the *proximity* method. Only donors with the formulation of the receiver are considered. If there are none,
    any donor with a formulation may be used.
 
-In every step, donors at the same distance (in whole km) are ordered by their attribute distance, if the method has one,
-and then by their ID.
+Spatial distances are in whole km, so a receiver often has several donors at the same distance. These are ordered by
+their attribute distance, if the method has one, and then by their ID.
 
 
 .. figure:: ../_images/parreg/2.jpeg
@@ -102,8 +103,8 @@ for any unpaired receivers after the main pairing method is applied:
 
 * **Gower** This method calculates the `Gower's distance <https://en.wikipedia.org/wiki/Gower%27s_distance>`_ between
   each receiver and all potential donors using the PCA-transformed attribute data, with weights for each principal
-  component set according to the percentage of variance it explains. Each receiver is assigned the donor with
-  the lowest Gower's distance. Donors are identified by iteratively searching in neighborhoods of increasing
+  component set according to the percentage of variance it explains. Of the ``n_donor_max`` donors with the lowest
+  Gower's distance, each receiver is assigned the spatially nearest one. Donors are identified by iteratively searching in neighborhoods of increasing
   radius until a candidate meeting both attribute and spatial distance criteria is found.
 
   * *Type*: attribute distance metric
@@ -130,9 +131,9 @@ for any unpaired receivers after the main pairing method is applied:
 
 * **KMeans** This pairing method clusters the PCA-transformed attribute data using the
   `kmeans <https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html>`_ clustering algorithm. After clustering,
-  receivers with one donor in their cluster select that donor. Receivers with no donors in their cluster, select their
-  nearest donor (in geographical space). Clusters with more than one donor in them are sub-clustered, and the process is
-  repeated until all receivers are paired with donors.
+  receivers with up to ``n_donor_max`` donors in their cluster select the nearest of them (in geographical space).
+  Receivers with no donors in their cluster select the nearest donor of the larger cluster it was split from. Clusters
+  with more donors are sub-clustered, and the process is repeated until all receivers are paired with donors.
 
   * *Type*: Centroid-based, partitioning method
   * *How it works*: Partitions the data into k clusters by minimizing the sum of squared distances between points
@@ -174,7 +175,7 @@ for any unpaired receivers after the main pairing method is applied:
 **Summary of differences**
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Distance vs Clustering**: Distance methods assign donors based on nearest neighbor in attribute space, while
+* **Distance vs Clustering**: Distance methods select donors by their distance in attribute space, while
   clustering methods group catchments in attribute space and assign donors within clusters.
 
 * **Gower vs URF**: Gower uses a weighted distance metric based on PCA components, while URF builds a random forest

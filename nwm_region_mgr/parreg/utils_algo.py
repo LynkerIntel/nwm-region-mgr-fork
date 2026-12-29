@@ -250,8 +250,9 @@ def assign_donors(
 ) -> pd.DataFrame:
     """Assign donors based on clusters and spatial distance and apply additional constrains.
 
-    Distances are rounded, so ties are common. Equally near donors are ordered by attribute
-    distance, if there is one, and then by ID.
+    With attribute distances, only the n_donor_max most similar donors are kept. The spatially nearest
+    donor is assigned. Distances are rounded, so ties are common: equally near donors are ordered by
+    attribute distance, if there is one, and then by ID.
     """
     df_donor = pd.DataFrame()
     for receiver in receivers:

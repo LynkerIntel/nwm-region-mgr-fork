@@ -31,6 +31,7 @@ Functions:
     - number_of_receiver: Get the number of receivers.
     - dist_file: Build the path for the spatial distance file.
     - dist_spatial: Get the spatial distance DataFrame.
+    - warn_if_distances_impossible: Warn if existing pairs were made with wrong distances of an older version.
     - set_formulation_dict: Set the {formulation: catchments} dictionary.
     - get_base_attr_list_all: Get the base attribute list from all datasets.
     - df_attrs_all: Get the DataFrame containing all attributes.
@@ -1267,6 +1268,8 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         Returns:
             donors_in_form: sorted list of donors in the formulation
             receivers_in_form: sorted list of receivers in the formulation
+
+        If the formulation has receivers but no donors, all donors with a formulation are returned.
 
         """
         donors_in_form = sorted(set(self.donors) & set(form_values))

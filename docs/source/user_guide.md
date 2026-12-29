@@ -605,7 +605,7 @@ When developing documentation, regenerate the affected content first, then rebui
   * [StreamCat attributes](<https://www.epa.gov/national-aquatic-resource-surveys/streamcat-dataset>) (only available for conus)
   * [HydroATLAS attributes](<https://www.hydrosheds.org/hydroatlas>) (available for all domains except hi)
 
-  Users can choose to use any combination of these datasets for regionalization, depending on their availability and relevance to the region of interest. For example, for the AK domain, since HLR and StreamCat attributes are not available, users can choose to use NextGen and HydroATLAS attributes for regionalization.
+  Users can choose to use any combination of these datasets for regionalization, depending on their availability and relevance to the region of interest. For example, for the AK domain, since StreamCat attributes are not available, users can choose from NextGen, HLR, and HydroATLAS attributes for regionalization.
 
 - Parameter regionalization is carried out separately for each individual VPU, to avoid potential memory issues and
   algorithm inefficiency. A VPU is equivalent to a HUC2 region, except for HUC-03 and HUC-10 that are divided into 
@@ -658,8 +658,8 @@ update the relevant file paths in the configuration files to point to the new lo
 own calibration statistics and parameters saved in your working directory in `inputs/my_stats.csv` and `inputs/my_params.csv`, you can update the file path in `config_general.yaml` as follows:
 
 ```bash
-general.calib_stats_file: '{base_dir}/inputs/my_stats.csv'
-general.calib_params_file: '{base_dir}/inputs/my_params.csv'
+general.calval_stats_file: '{base_dir}/inputs/my_stats.csv'
+general.calib_param_file: '{base_dir}/inputs/my_params.csv'
 ```
 By default, all outputs from the regionalization workflow will be saved in the `outputs/` folder in your working 
 directory. You can also specify a different output directory in the configuration files if desired, as long as it is 
@@ -831,7 +831,7 @@ s
 #### Pair files from regionalization
   In the first step of the workflow (regionalization), the program will first check if the required pair file already 
   exists for a given run_name, algorithm, and VPU (e.g., `outputs/region/test/pairs/pairs_kmeans_conus_vpu03S.parquet`). 
-  If the file exists, the program will skip the regionalization process (as indicated in the log file) and use the existing pair file for subsequent steps (e.g., NGEN simulation). This allows users to keep the outputs from previous runs of regionalization and reuse them for NGEN simulations or evaluation, without needing to rerun the regionalization step. However, if you want to rerun regionalization for a given run_name/VPU/algorithm/ with different settings, you can simply delete or archive the existing pair file, and the workflow will run regionalization again.
+  If the file exists, the program will skip the regionalization process (as indicated in the log file), even if the settings or inputs have changed, and use the existing pair file for subsequent steps (e.g., NGEN simulation). This allows users to keep the outputs from previous runs of regionalization and reuse them for NGEN simulations or evaluation, without needing to rerun the regionalization step. However, if you want to rerun regionalization for a given run_name/VPU/algorithm/ with different settings, you can simply delete or archive the existing pair file, or use a new run_name, and the workflow will run regionalization again.
 
 #### Intermediate files from NGEN simulations
   In the second step of the workflow (ngen simulation), each run of ngen over a VPU will generate many catchment and nexus csv files in the output folder (e.g., cat-\*.csv, nex-\*.csv), which can take up a lot of storage space. It is recommended to clean up these intermediate files after each run of regionalization, unless if you want to keep them for debugging or other purposes. The followup step `eval` only requires the **t-route** output file from NGEN simulations. The following bash script can be adapted to clean up the intermediate csv files while keeping the t-route files for evaluation. Note that you should run this script separately for each algorithm (e.g., gower and kmeans) if you have run parameter regionalization with multiple algorithms. 
@@ -881,7 +881,7 @@ s
   Manual pairings can be specified in the config file `config_parreg.yaml` to override the algorithm-based donor 
   selection process for certain receiver catchments. This can be useful when users want to enforce specific 
   donor-receiver pairs based on their expert knowledge or other considerations. To specify manual pairings, 
-  set the field `manual_pairs_file` to point to a comma-delimited csv file containing the manual pairings, with 
+  set the field `manual_pairings_file` to point to a comma-delimited csv file containing the manual pairings, with 
   one of the following columns pairs: 
   
   * receiver_div_id, donor_div_id
@@ -890,6 +890,8 @@ s
   * receiver_gage_id, donor_div_id
   
   Each row in the file should be populated with exactly one valid receiver column and one valid donor column. 
+  If a donor gage is given, the nearest of its catchments is used. If a receiver catchment has several donors, the
+  nearest one is used. Of equally near catchments, the one with the lowest ID is used.
   See sample files in `nwm_region_mgr/data/inputs/region/manual_pairs/` for examples of formatting the manual pairings
   file. The following examples are all valid formats for the manual pairings file:
   ```bash
@@ -909,8 +911,8 @@ s
   receiver_gage_id,donor_gage_id
   02207385,02314500
   ```
-  Note that the specified manual pairings will be used to update the final donor-receiver pair files, for each allgorithm 
-  specified in `general.algorithm_list` in `config_parreg.yaml`. A `distSptatial` column will be added to indicate the 
+  Note that the specified manual pairings will be used to update the final donor-receiver pair files, for each algorithm 
+  specified in `general.algorithm_list` in `config_parreg.yaml`. A `distSpatial` column will be added to indicate the 
   spatial distance between the donor and receiver catchments for each manual pair, and a `tag` column will be added to 
   indicate that these pairs are manually specified. The original pair and parameter files will be saved to backup files 
   with `_original` added to the filename. Specifically, the following files will be updated with manual pairings:
