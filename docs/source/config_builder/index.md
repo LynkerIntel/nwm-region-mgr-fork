@@ -471,12 +471,10 @@ algorithms:     # Algorithm configuration class.  See specific algorithms for ad
     max_spa_dist: 1500.0     # Maximum spatial distance (km) to consider a donor suitable
     n_donor_max: 3     # Maximum number of donors to keep that satisfy all criteria
     min_var_pca: 0.8     # Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components.
-    random_seed: 1     # Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again.
   gower:     # Configurations for the distance-based algorithm Gower.
     max_spa_dist: 1500.0     # Maximum spatial distance (km) to consider a donor suitable
     n_donor_max: 3     # Maximum number of donors to keep that satisfy all criteria
     min_var_pca: 0.8     # Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components.
-    random_seed: 1     # Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again.
     min_attr_dist: 0.1     # Minimum attribute distance. If one or more donors have a distance to receiver smaller than this threshold, stop searching.
     max_attr_dist: 0.25     # Maximum attribute distance. Donors with distance to receiver larger than this value are discarded, unless no donor smaller than this threshold is available.
     min_spa_dist: 200.0     # Starting distance (km) to iteratively search for donors in the neighborhood
@@ -485,7 +483,6 @@ algorithms:     # Algorithm configuration class.  See specific algorithms for ad
     max_spa_dist: 1500.0     # Maximum spatial distance (km) to consider a donor suitable
     n_donor_max: 3     # Maximum number of donors to keep that satisfy all criteria
     min_var_pca: 0.8     # Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components.
-    random_seed: 1     # Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again.
     pca: False     # Whether to perform PCA on the attribute data before building the forest. Preliminary testing indicates limited difference in results with/without PCA.
     n_trees: 500     # Number of trees in the random forest.
     max_depth: 3     # Maximum depth of each tree. If None, nodes are expanded until all leaves are pure.
@@ -497,7 +494,6 @@ algorithms:     # Algorithm configuration class.  See specific algorithms for ad
     max_spa_dist: 1500.0     # Maximum spatial distance (km) to consider a donor suitable
     n_donor_max: 3     # Maximum number of donors to keep that satisfy all criteria
     min_var_pca: 0.8     # Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components.
-    random_seed: 1     # Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again.
     n_iter_max: 100     # Maximum number of iterations for the algorithm.
     init: 'k-means++'     # Method for initialization.
     n_init: 3     # Number of times the k-means algorithm will be run with different centroid seeds.
@@ -505,20 +501,17 @@ algorithms:     # Algorithm configuration class.  See specific algorithms for ad
     max_spa_dist: 1500.0     # Maximum spatial distance (km) to consider a donor suitable
     n_donor_max: 3     # Maximum number of donors to keep that satisfy all criteria
     min_var_pca: 0.8     # Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components.
-    random_seed: 1     # Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again.
     n_iter_max: 100     # Maximum number of iterations for the algorithm.
     init: 'heuristic'     # Method for initialization.
   hdbscan:     # ('Configurations for the clustering algorithm Hierarchical Density Based Spatial Clustering of Applications with Noise (HDBSCAN)',)
     max_spa_dist: 1500.0     # Maximum spatial distance (km) to consider a donor suitable
     n_donor_max: 20     # Maximum number of donors to keep that satisfy all criteria.
     min_var_pca: 0.8     # Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components.
-    random_seed: 1     # Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again.
     min_cluster_size: 3     # Minimum size of clusters (to avoid being considered noise)
   birch:     # ('Configurations for the clustering algorithm Balanced Iterative Reducing and Clustering using Hierarchies (BIRCH)',)
     max_spa_dist: 1500.0     # Maximum spatial distance (km) to consider a donor suitable
     n_donor_max: 3     # Maximum number of donors to keep that satisfy all criteria
     min_var_pca: 0.8     # Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components.
-    random_seed: 1     # Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again.
     branching_factor: 50     # Branching factor for the BIRCH algorithm.
     min_thresh: 1.5     # Minimum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds between min_thresh and max_thresh to identify a suitable threshold.
     max_thresh: 4.0     # Maximum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds between min_thresh and max_thresh to identify a suitable threshold.
@@ -654,7 +647,7 @@ Class `AlgoGeneral`.
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria | 3 | 3 |
 | min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components. | 0.8 | 0.8 |
-| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | 1 |
+| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | None |
 
 (parameter-regionalization-schemas-algorithms-gower)=
 
@@ -667,7 +660,7 @@ Class `Gower`. Inherits `AlgoGeneral`.
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria | 3 | 3 |
 | min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components. | 0.8 | 0.8 |
-| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | 1 |
+| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | None |
 | min_attr_dist | float \| NoneType | Minimum attribute distance. If one or more donors have a distance to receiver smaller than this threshold, stop searching. | 0.1 | 0.1 |
 | max_attr_dist | float \| NoneType | Maximum attribute distance. Donors with distance to receiver larger than this value are discarded, unless no donor smaller than this threshold is available. | 0.2 | 0.25 |
 | min_spa_dist | float \| NoneType | Starting distance (km) to iteratively search for donors in the neighborhood | 100.0 | 200.0 |
@@ -684,7 +677,7 @@ Class `KMeans`. Inherits `AlgoGeneral`.
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria | 3 | 3 |
 | min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components. | 0.8 | 0.8 |
-| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | 1 |
+| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | None |
 | n_iter_max | int \| NoneType | Maximum number of iterations for the algorithm. | 100 | 100 |
 | init | str = k-means++ \| random \| NoneType | Method for initialization. | k-means++ | k-means++ |
 | n_init | int \| NoneType | Number of times the k-means algorithm will be run with different centroid seeds. | None | 3 |
@@ -700,7 +693,7 @@ Class `KMedoids`. Inherits `AlgoGeneral`.
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria | 3 | 3 |
 | min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components. | 0.8 | 0.8 |
-| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | 1 |
+| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | None |
 | n_iter_max | int \| NoneType | Maximum number of iterations for the algorithm. | None | 100 |
 | init | str = random \| heuristic \| k-medoids++ \| build \| NoneType | Method for initialization. | heuristic | heuristic |
 
@@ -715,7 +708,7 @@ Class `Birch`. Inherits `AlgoGeneral`.
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria | 3 | 3 |
 | min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components. | 0.8 | 0.8 |
-| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | 1 |
+| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | None |
 | branching_factor | int \| NoneType | Branching factor for the BIRCH algorithm. | 50 | 50 |
 | min_thresh | float \| NoneType | Minimum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds between min_thresh and max_thresh to identify a suitable threshold. | 1.5 | 1.5 |
 | max_thresh | float \| NoneType | Maximum threshold for the BIRCH algorithm. The algorithm will iterate through thresholds between min_thresh and max_thresh to identify a suitable threshold. | 4.0 | 4.0 |
@@ -732,7 +725,7 @@ Class `HDBSCAN`. Inherits `AlgoGeneral`.
 | max_spa_dist | float \| NoneType | Maximum spatial distance (km) to consider a donor suitable | 1000.0 | 1500.0 |
 | n_donor_max | int \| NoneType | Maximum number of donors to keep that satisfy all criteria. | 20 | 20 |
 | min_var_pca | float \| NoneType | Minimum total variance explained by chosen PCA components, as a fraction between 0 and 1 (both excluded). Set to null to keep all components. | 0.8 | 0.8 |
-| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | 1 |
+| random_seed | int \| NoneType | Seed for the random steps of kmeans, birch, urf, and kmedoids with a random init. If not set, the fixed seeds in the code are used. Give each seed its own run_name, because pairs that already exist are not computed again. | None | None |
 | min_cluster_size | int \| NoneType | Minimum size of clusters (to avoid being considered noise) | 3 | 3 |
 
 (parameter-regionalization-schemas-output)=

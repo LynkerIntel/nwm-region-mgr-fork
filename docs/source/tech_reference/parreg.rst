@@ -69,7 +69,11 @@ Process
        for future reference (e.g., for ensemble applications).
 
 4. Any receivers that remain unpaired after the preceding steps are assigned their nearest donor in geographic space
-   using the *proximity* method.
+   using the *proximity* method. Only donors with the formulation of the receiver are considered. If there are none,
+   any donor with a formulation may be used.
+
+In every step, donors at the same distance (in whole km) are ordered by their attribute distance, if the method has one,
+and then by their ID.
 
 
 .. figure:: ../_images/parreg/2.jpeg

@@ -469,7 +469,6 @@ class AlgoGeneral(BaseModel):
             "If not set, the fixed seeds in the code are used. Give each seed its own run_name, "
             "because pairs that already exist are not computed again."
         ),
-        examples=1,
     )
 
 
