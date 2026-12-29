@@ -5,9 +5,11 @@ from types import SimpleNamespace
 
 import geopandas as gpd
 import numpy as np
+import pandas as pd
 import pytest
 from shapely.geometry import Point
 
+from nwm_region_mgr.parreg.manual_pairings import ManualPairer
 from nwm_region_mgr.parreg.process_config import (
     ParameterRegionalizationProcessor as PRP,
 )
@@ -95,3 +97,62 @@ def test_good_file_is_reused(processor, caplog):
     assert not changed
     assert (out == kept).all(axis=None)
     assert not caplog.records
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("distance, warnings", [(65476, 1), (60, 0)])
+def test_finished_run_with_impossible_distances(
+    processor, caplog, monkeypatch, distance, warnings
+):
+    """A run whose pairs exist is skipped, but says so if they may be wrong."""
+    pd.DataFrame({"d1": [distance]}, index=["r_west"]).to_parquet(processor.dist_file)
+    monkeypatch.setattr(PRP, "set_vpu", lambda self, vpu: setattr(self, "vpu", vpu))
+    monkeypatch.setattr(PRP, "pairer_names", ["gower"])
+    processor.config.output = SimpleNamespace(
+        pairs=SimpleNamespace(get_file_path=lambda algorithm: processor.dist_file)
+    )
+
+    with caplog.at_level(logging.WARNING):
+        processor.run_parreg_for_vpu("11", None)
+
+    assert len(caplog.records) == warnings
+    assert caplog.text.count("impossible distances") == warnings
+
+
+@pytest.fixture
+def manual_pairer(tmp_path):
+    """Manual pairs that name a donor gage with two divides."""
+    pairs, crosswalk = tmp_path / "pairs.csv", tmp_path / "crosswalk.csv"
+    pd.DataFrame({"receiver_div_id": ["r"], "donor_gage_id": ["G"]}).to_csv(pairs)
+    pd.DataFrame({"gage_id": ["G", "G"], "div_id": ["cat-9", "cat-2"]}).to_csv(
+        crosswalk
+    )
+    return ManualPairer(
+        SimpleNamespace(
+            general=SimpleNamespace(
+                id_col=SimpleNamespace(divide="div_id", gage="gage_id"),
+                manual_pairings_file=pairs,
+                gage_divide_cwt_file=crosswalk,
+            )
+        )
+    )
+
+
+@pytest.mark.integration
+def test_manual_pairs_do_not_use_impossible_distances(manual_pairer, tmp_path):
+    """The nearest divide of the donor gage cannot be found with them."""
+    file = tmp_path / "distances.parquet"
+    pd.DataFrame({"cat-9": [65476], "cat-2": [40]}, index=["r"]).to_parquet(file)
+
+    with pytest.raises(ValueError, match="impossible distances"):
+        manual_pairer.get_manual_pairs_for_divide(file)
+
+
+@pytest.mark.integration
+def test_manual_pairs_with_equal_distances(manual_pairer, tmp_path):
+    """The divide with the lowest ID is used, not the first one in the crosswalk."""
+    file = tmp_path / "distances.parquet"
+    pd.DataFrame({"cat-9": [40], "cat-2": [40]}, index=["r"]).to_parquet(file)
+
+    pairs = manual_pairer.get_manual_pairs_for_divide(file)
+    assert pairs["donor"].tolist() == ["cat-2"]

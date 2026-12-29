@@ -13,6 +13,7 @@ from nwm_region_mgr.formreg.process_config import (
 from nwm_region_mgr.parreg.process_config import (
     ParameterRegionalizationProcessor as PRP,
 )
+from nwm_region_mgr.parreg.utils_algo import has_impossible_distances
 from nwm_region_mgr.utils import read_table
 
 logger = logging.getLogger(__name__)
@@ -174,7 +175,10 @@ class ManualPairer:
             donor_divides = self.cwt_df.loc[
                 self.cwt_df[self.gage_col] == donor_gage, self.divide_col
             ]
-            donor_divides = [d for d in donor_divides if d in dist_spatial.columns]
+            # sorted: of equally near donors, the one with the lowest ID is used
+            donor_divides = sorted(
+                d for d in donor_divides if d in dist_spatial.columns
+            )
             if not donor_divides:
                 logger.warning(
                     f"Invalid manual pairing for donor gage {donor_gage}. Skipping this pairing."
@@ -210,7 +214,8 @@ class ManualPairer:
             donor_divides = self.cwt_df.loc[
                 self.cwt_df[self.gage_col] == donor_gage, self.divide_col
             ]
-            valid_donors = [d for d in donor_divides if d in dist_spatial.columns]
+            # sorted: of equally near donors, the one with the lowest ID is used
+            valid_donors = sorted(d for d in donor_divides if d in dist_spatial.columns)
 
             if not valid_donors:
                 logger.warning(
@@ -329,6 +334,13 @@ class ManualPairer:
             )
 
         dist_spatial = pd.read_parquet(dist_file, columns=valid_cols)
+        if has_impossible_distances(dist_spatial):
+            msg = (
+                f"{dist_file} has impossible distances, written by an older version, so the nearest donors "
+                "cannot be found. Delete that file and the pairs made with it, or use a new run_name."
+            )
+            logger.error(msg)
+            raise ValueError(msg)
 
         # initialize empty dataframes with correct columns
         df1 = df2 = df3 = df4 = pd.DataFrame(columns=[self.divide_col, "donor"])

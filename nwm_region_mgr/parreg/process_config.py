@@ -102,6 +102,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             logger.info(
                 f"All pair files already exist for VPU {self.vpu}, skipping parameter regionalization."
             )
+            self.warn_if_distances_impossible()
             return
 
         logger.info(
@@ -543,6 +544,17 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             f"donor_receiver_dist_{self.config.general.domain}_vpu{self.vpu}.{out.format}",
         )
 
+    def warn_if_distances_impossible(self) -> None:
+        """Warn if the existing pairs were made with wrong distances of an older version."""
+        if self.dist_file.is_file() and utils_algo.has_impossible_distances(
+            read_table(self.dist_file).select_dtypes("number")
+        ):
+            logger.warning(
+                f"{self.dist_file} has impossible distances, written by an older version. "
+                "Pairs made with that file may be wrong and are not computed again: "
+                "delete them, or use a new run_name."
+            )
+
     def set_formulation_dict(self, frp: FRP):
         """Get the formulation lookup table."""
         df_form_all = pd.DataFrame()
@@ -595,11 +607,12 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
                 f"These receivers will be paired with donors without considering formulations."
             )
 
-        # add donors and receivers with missing formulation to form_dict, assigning formulation as 'unknown'
-        if donors_missing or receivers_missing:
-            form_dict["unknown"] = list(donors_missing) + list(receivers_missing)
+        # add receivers with missing formulation to form_dict, assigning formulation as 'unknown'
+        # (not the donors: these receivers are paired with the donors that have a formulation)
+        if receivers_missing:
+            form_dict["unknown"] = sorted(receivers_missing)
             logger.info(
-                "Assigning 'unknown' formulation to donors and receivers with missing formulations"
+                "Assigning 'unknown' formulation to receivers with missing formulations"
             )
 
         self.formulation_dict = form_dict
@@ -1088,6 +1101,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
         dist_spatial: pd.DataFrame,
         processed_receivers_df: pd.DataFrame = None,
         receivers_tobe_processed: list = None,
+        donors: list = None,
     ) -> pd.DataFrame:
         """Conduct supplementary donor-receiver pairing.
 
@@ -1099,6 +1113,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             dist_spatial: dataframe containing the pair-wise spatial distance between donors and receivers
             processed_receivers_df: dataframe containing the already processed receivers
             receivers_tobe_processed: list of receivers to be processed
+            donors: donors to choose from; if not given, those in df_attr_all
 
         Returns:
             processed_receivers_df: dataframe containing the updated receiver-donor pairs.
@@ -1135,7 +1150,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             )
 
             # conduct pairing for the remaining receivers
-            df_new = pairer.pair(receivers=receivers_tobe_processed)
+            df_new = pairer.pair(donors=donors, receivers=receivers_tobe_processed)
             new_receivers_df = pd.concat([new_receivers_df, df_new])
 
         return new_receivers_df
@@ -1265,12 +1280,13 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
             )
             return [], []
 
-        # use all donors if no donors in the current formulation
+        # use all donors with a formulation if no donors in the current formulation
         if receivers_in_form and not donors_in_form:
             msg = f"No donors found for formulation #{form_no} ['{form_key}'] in VPU {self.vpu}. "
             msg += f"Formulation will not be used for pairing for these receivers ({len(receivers_in_form)})."
             logger.info(msg)
-            donors_in_form = self.donors
+            with_formulation = set().union(*self.formulation_dict.values())
+            donors_in_form = sorted(set(self.donors) & with_formulation)
 
         logger.info(
             f"Processing formulation #{form_no}: "
@@ -1483,13 +1499,22 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
                     dist_form = dist_spatial.loc[receivers_in_form, donors_in_form]
 
                     # execute pairing function
-                    pairer = self.pairers[pairer_name](
-                        div_col=self.div_col,
-                        config=algorithm_config,
-                        df_attr_all=df_attr_form,
-                        dist_spatial=dist_form,
-                    )
-                    processed_receivers_df = pairer.pair()
+                    has_attributes = df_attr_form["is_donor"].any()
+                    if has_attributes:
+                        pairer = self.pairers[pairer_name](
+                            div_col=self.div_col,
+                            config=algorithm_config,
+                            df_attr_all=df_attr_form,
+                            dist_spatial=dist_form,
+                        )
+                        processed_receivers_df = pairer.pair()
+                    else:
+                        # proximity, below, needs no attributes
+                        logger.warning(
+                            f"None of the {len(donors_in_form)} donors has attributes. "
+                            f"Their receivers are paired by proximity instead of {pairer_name}."
+                        )
+                        processed_receivers_df = pd.DataFrame()
 
                     # supplementary pairing if needed, with the donors of the same formulation
                     processed_receivers_df = self.supplementary_pairing(
@@ -1498,6 +1523,7 @@ class ParameterRegionalizationProcessor(BaseConfigProcessor):
                         dist_form,
                         processed_receivers_df,
                         receivers_in_form,
+                        donors=None if has_attributes else donors_in_form,
                     )
 
                     # check if all receivers have been processed

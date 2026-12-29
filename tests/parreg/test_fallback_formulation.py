@@ -21,17 +21,21 @@ class PairsFirstReceiver(ProximityPairer):
 
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    "formulations, expected",
+    "formulations, with_attributes, expected",
     [
-        ({"noah": ["near"], "sac": ["far", "r1", "r2"]}, "far"),
-        # without a donor of the formulation, any donor may be used
-        ({"noah": ["near", "far"], "sac": ["r1", "r2"]}, "near"),
+        ({"noah": ["near"], "sac": ["far", "r1", "r2"]}, ["near", "far"], "far"),
+        # proximity needs no attributes
+        ({"noah": ["near"], "sac": ["far", "r1", "r2"]}, ["near"], "far"),
+        # without a donor of the formulation, any donor with a formulation may be used
+        ({"noah": ["near", "far"], "sac": ["r1", "r2"]}, ["near", "far"], "near"),
+        ({"noah": ["far"], "sac": ["r1", "r2"]}, ["near", "far"], "far"),
     ],
 )
-def test_fallback_donor(monkeypatch, tmp_path, formulations, expected):
+def test_fallback_donor(monkeypatch, tmp_path, formulations, with_attributes, expected):
     """The nearest donor of another formulation is used only if there is no other."""
-    ids = ["near", "far", "r1", "r2"]
-    attrs = pd.DataFrame({"div_id": ids, "is_donor": [True, True, False, False]})
+    ids = [*with_attributes, "r1", "r2"]
+    attrs = pd.DataFrame({"div_id": ids})
+    attrs["is_donor"] = attrs["div_id"].isin(with_attributes)
     distances = pd.DataFrame({"near": [5, 5], "far": [50, 50]}, index=["r1", "r2"])
     saved = []
     for name, value in {
@@ -65,3 +69,28 @@ def test_fallback_donor(monkeypatch, tmp_path, formulations, expected):
         "r1": expected,
         "r2": expected,
     }
+
+
+@pytest.mark.integration
+def test_donors_without_formulation_are_not_used(monkeypatch, tmp_path):
+    """Receivers without a formulation get no donor that lacks one too: it has no parameters."""
+    file = tmp_path / "formulations.csv"
+    pd.DataFrame({"div_id": ["d1", "r1"], "formulation": "noah"}).to_csv(file)
+    for name, value in {
+        "donors": ["d1", "d2"],
+        "receivers": ["r1", "r2"],
+        "donor_vpus": ["03S"],
+        "vpu": "03S",
+    }.items():
+        monkeypatch.setattr(PRP, name, value, raising=False)
+    proc = PRP.__new__(PRP)
+    proc.config = SimpleNamespace(
+        general=SimpleNamespace(id_col=SimpleNamespace(divide="div_id"))
+    )
+
+    proc.set_formulation_dict(
+        SimpleNamespace(get_output_file_path=lambda *_, **__: file)
+    )
+
+    assert proc.formulation_dict == {"noah": ["d1", "r1"], "unknown": ["r2"]}
+    assert proc.get_donors_receivers_by_form("unknown", ["r2"]) == (["d1"], ["r2"])
