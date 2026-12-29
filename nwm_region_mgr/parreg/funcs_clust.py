@@ -23,6 +23,7 @@ from hdbscan import HDBSCAN
 from joblib import Parallel, delayed
 from sklearn.cluster import Birch, KMeans
 from sklearn_extra.cluster import KMedoids
+from threadpoolctl import threadpool_limits
 
 from nwm_region_mgr.parreg import utils_algo
 from nwm_region_mgr.parreg.pairer import Pairer
@@ -664,14 +665,19 @@ class KmeansPairer(ClusterPairer):
     def _apply_algorithm(
         self, df_attr_reduced: pd.DataFrame, receivers: list, donors: list
     ) -> KMeans:
-        """Apply Kmeans alogrithm."""
-        return KMeans(
-            init=self.config["init"],
-            n_clusters=2,
-            n_init=self.config["n_init"],
-            max_iter=self.config["n_iter_max"],
-            random_state=self.seed_or(42),
-        ).fit(df_attr_reduced)
+        """Apply Kmeans alogrithm.
+
+        On one thread: several add up the cluster centers in no fixed order, and the last digits
+        can decide a close call, so the same seed would not always give the same pairs.
+        """
+        with threadpool_limits(1):
+            return KMeans(
+                init=self.config["init"],
+                n_clusters=2,
+                n_init=self.config["n_init"],
+                max_iter=self.config["n_iter_max"],
+                random_state=self.seed_or(42),
+            ).fit(df_attr_reduced)
 
 
 class KmedoidsPairer(ClusterPairer):

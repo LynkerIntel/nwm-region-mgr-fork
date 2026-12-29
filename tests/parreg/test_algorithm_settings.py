@@ -7,7 +7,10 @@ import numpy as np
 import pandas as pd
 import pytest
 import yaml
+from sklearn.cluster import KMeans
+from threadpoolctl import threadpool_info, threadpool_limits
 
+from nwm_region_mgr.parreg import funcs_clust
 from nwm_region_mgr.parreg.config_schema import AlgorithmConfig, Config
 from nwm_region_mgr.parreg.funcs_clust import (
     BIRCHPairer,
@@ -163,6 +166,22 @@ def test_random_seed_repeats_and_changes_the_pairs(algorithm):
     )
     pd.testing.assert_frame_equal(first, again)
     assert not first.equals(other)
+
+
+@pytest.mark.integration
+def test_kmeans_uses_one_thread(monkeypatch):
+    """With several, the same seed can give other pairs, but too rarely to test for that."""
+    threads = []
+
+    class Recorder(KMeans):
+        def fit(self, *args, **kwargs):
+            threads.extend(pool["num_threads"] for pool in threadpool_info())
+            return super().fit(*args, **kwargs)
+
+    monkeypatch.setattr(funcs_clust, "KMeans", Recorder)
+    with threadpool_limits(4):
+        run_pairer("kmeans")
+    assert set(threads) == {1}
 
 
 @pytest.mark.integration

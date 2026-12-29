@@ -706,6 +706,7 @@ parreg = [
     { name = "scikit-learn" },
     { name = "scikit-learn-extra" },
     { name = "scipy" },
+    { name = "threadpoolctl" },
 ]
 
 [package.metadata]
@@ -742,6 +743,7 @@ requires-dist = [
     { name = "sphinx-autodoc-typehints", marker = "extra == 'docs'" },
     { name = "sphinx-design", marker = "extra == 'docs'" },
     { name = "sphinx-rtd-theme", marker = "extra == 'docs'" },
+    { name = "threadpoolctl", marker = "extra == 'parreg'", specifier = "~=3.6.0" },
     { name = "xarray", marker = "extra == 'docs'" },
 ]
 provides-extras = ["parreg", "dev", "docs"]

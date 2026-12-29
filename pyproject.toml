@@ -42,7 +42,8 @@ parreg = [
     "pyproj~=3.7.1",
     "scikit_learn~=1.7.1",
     "scikit_learn_extra~=0.3.0",
-    "scipy~=1.16.1"
+    "scipy~=1.16.1",
+    "threadpoolctl~=3.6.0"
 ]
 dev = ["pytest~=8.4.1", "ruff~=0.12.10", "python-dotenv~=1.2.1"]
 docs = ["sphinx", "numpydoc", "sphinx_rtd_theme", "sphinx_design", "pydata-sphinx-theme", "sphinx-autodoc-typehints", 
